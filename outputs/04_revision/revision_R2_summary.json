@@ -1,0 +1,833 @@
+{
+  "pesto_cutoff_date": "2021-09-07",
+  "leakage_counts_all174": {
+    "Homolog Seen (30-90% ID)": 86,
+    "Exact/Near-Exact Seen (>=90% ID)": 48,
+    "Unseen (<30% ID)": 40
+  },
+  "leakage_counts_bench57": {
+    "Exact/Near-Exact Seen (>=90% ID)": 29,
+    "Homolog Seen (30-90% ID)": 28
+  },
+  "leakage_stratified_3ch_benchmark": {
+    "Exact_Seen_ge90": {
+      "n_proteins": 29,
+      "n_valid_per_prot": 29,
+      "n_pos": 363,
+      "n_total": 12247,
+      "prevalence": 0.0296,
+      "metrics": {
+        "CFIS": {
+          "roc_auc": 0.8765,
+          "roc_ci": [
+            0.8298,
+            0.9351
+          ],
+          "pr_auc": 0.3795,
+          "pr_ci": [
+            0.2894,
+            0.502
+          ],
+          "per_prot_roc_median": 0.9398,
+          "per_prot_pr_median": 0.4437
+        },
+        "PeSTo x ESM-2": {
+          "roc_auc": 0.8746,
+          "roc_ci": [
+            0.8299,
+            0.9323
+          ],
+          "pr_auc": 0.3686,
+          "pr_ci": [
+            0.2837,
+            0.485
+          ],
+          "per_prot_roc_median": 0.9415,
+          "per_prot_pr_median": 0.4345
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.8641,
+          "roc_ci": [
+            0.818,
+            0.9223
+          ],
+          "pr_auc": 0.3642,
+          "pr_ci": [
+            0.281,
+            0.4808
+          ],
+          "per_prot_roc_median": 0.9179,
+          "per_prot_pr_median": 0.3948
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.7367,
+          "roc_ci": [
+            0.6694,
+            0.8267
+          ],
+          "pr_auc": 0.1101,
+          "pr_ci": [
+            0.0829,
+            0.1575
+          ],
+          "per_prot_roc_median": 0.8281,
+          "per_prot_pr_median": 0.253
+        },
+        "pLDDT Only": {
+          "roc_auc": 0.5946,
+          "roc_ci": [
+            0.4914,
+            0.696
+          ],
+          "pr_auc": 0.036,
+          "pr_ci": [
+            0.024,
+            0.0532
+          ],
+          "per_prot_roc_median": 0.6316,
+          "per_prot_pr_median": 0.03
+        }
+      },
+      "paired": {
+        "CFIS vs PeSTo Only": {
+          "delta_roc": 0.0123,
+          "p_roc_cluster": 0.1459,
+          "p_roc_wilcoxon": 0.02247,
+          "delta_pr": 0.0153,
+          "rel_pr_pct": 4.21,
+          "p_pr_cluster": 0.4156,
+          "p_pr_wilcoxon": 0.11838
+        },
+        "PeSTo x ESM-2 vs PeSTo Only": {
+          "delta_roc": 0.0104,
+          "p_roc_cluster": 0.0699,
+          "p_roc_wilcoxon": 0.00586,
+          "delta_pr": 0.0044,
+          "rel_pr_pct": 1.2,
+          "p_pr_cluster": 0.7353,
+          "p_pr_wilcoxon": 0.24784
+        },
+        "CFIS vs ESM-2 Only": {
+          "delta_roc": 0.1398,
+          "p_roc_cluster": 0.002,
+          "p_roc_wilcoxon": 9e-05,
+          "delta_pr": 0.2694,
+          "rel_pr_pct": 244.67,
+          "p_pr_cluster": 0.002,
+          "p_pr_wilcoxon": 0.0
+        },
+        "CFIS vs PeSTo x ESM-2": {
+          "delta_roc": 0.0019,
+          "p_roc_cluster": 0.5135,
+          "p_roc_wilcoxon": 0.39486,
+          "delta_pr": 0.011,
+          "rel_pr_pct": 2.97,
+          "p_pr_cluster": 0.5614,
+          "p_pr_wilcoxon": 0.6026
+        }
+      }
+    },
+    "No_Exact_PDB_lt90": {
+      "n_proteins": 28,
+      "n_valid_per_prot": 28,
+      "n_pos": 582,
+      "n_total": 8853,
+      "prevalence": 0.0657,
+      "metrics": {
+        "CFIS": {
+          "roc_auc": 0.7184,
+          "roc_ci": [
+            0.6408,
+            0.8389
+          ],
+          "pr_auc": 0.2396,
+          "pr_ci": [
+            0.1896,
+            0.3367
+          ],
+          "per_prot_roc_median": 0.9592,
+          "per_prot_pr_median": 0.5212
+        },
+        "PeSTo x ESM-2": {
+          "roc_auc": 0.7152,
+          "roc_ci": [
+            0.6394,
+            0.8362
+          ],
+          "pr_auc": 0.2554,
+          "pr_ci": [
+            0.1974,
+            0.3648
+          ],
+          "per_prot_roc_median": 0.956,
+          "per_prot_pr_median": 0.5108
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.7089,
+          "roc_ci": [
+            0.6323,
+            0.8292
+          ],
+          "pr_auc": 0.2278,
+          "pr_ci": [
+            0.1835,
+            0.3195
+          ],
+          "per_prot_roc_median": 0.9515,
+          "per_prot_pr_median": 0.4896
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.6442,
+          "roc_ci": [
+            0.5644,
+            0.7675
+          ],
+          "pr_auc": 0.1494,
+          "pr_ci": [
+            0.1221,
+            0.1989
+          ],
+          "per_prot_roc_median": 0.8618,
+          "per_prot_pr_median": 0.3184
+        },
+        "pLDDT Only": {
+          "roc_auc": 0.4845,
+          "roc_ci": [
+            0.3998,
+            0.5743
+          ],
+          "pr_auc": 0.0584,
+          "pr_ci": [
+            0.033,
+            0.0981
+          ],
+          "per_prot_roc_median": 0.4516,
+          "per_prot_pr_median": 0.0396
+        }
+      },
+      "paired": {
+        "CFIS vs PeSTo Only": {
+          "delta_roc": 0.0095,
+          "p_roc_cluster": 0.0799,
+          "p_roc_wilcoxon": 0.00155,
+          "delta_pr": 0.0117,
+          "rel_pr_pct": 5.16,
+          "p_pr_cluster": 0.5175,
+          "p_pr_wilcoxon": 0.8489
+        },
+        "PeSTo x ESM-2 vs PeSTo Only": {
+          "delta_roc": 0.0063,
+          "p_roc_cluster": 0.1978,
+          "p_roc_wilcoxon": 0.00022,
+          "delta_pr": 0.0276,
+          "rel_pr_pct": 12.13,
+          "p_pr_cluster": 0.0799,
+          "p_pr_wilcoxon": 0.18578
+        },
+        "CFIS vs ESM-2 Only": {
+          "delta_roc": 0.0743,
+          "p_roc_cluster": 0.018,
+          "p_roc_wilcoxon": 0.00441,
+          "delta_pr": 0.0901,
+          "rel_pr_pct": 60.33,
+          "p_pr_cluster": 0.002,
+          "p_pr_wilcoxon": 1e-05
+        },
+        "CFIS vs PeSTo x ESM-2": {
+          "delta_roc": 0.0033,
+          "p_roc_cluster": 0.1239,
+          "p_roc_wilcoxon": 0.72817,
+          "delta_pr": -0.0159,
+          "rel_pr_pct": -6.22,
+          "p_pr_cluster": 0.1159,
+          "p_pr_wilcoxon": 0.32721
+        }
+      }
+    },
+    "Homolog_Seen_30_90": {
+      "n_proteins": 28,
+      "n_valid_per_prot": 28,
+      "n_pos": 582,
+      "n_total": 8853,
+      "prevalence": 0.0657,
+      "metrics": {
+        "CFIS": {
+          "roc_auc": 0.7184,
+          "roc_ci": [
+            0.6408,
+            0.8389
+          ],
+          "pr_auc": 0.2396,
+          "pr_ci": [
+            0.1896,
+            0.3367
+          ],
+          "per_prot_roc_median": 0.9592,
+          "per_prot_pr_median": 0.5212
+        },
+        "PeSTo x ESM-2": {
+          "roc_auc": 0.7152,
+          "roc_ci": [
+            0.6394,
+            0.8362
+          ],
+          "pr_auc": 0.2554,
+          "pr_ci": [
+            0.1974,
+            0.3648
+          ],
+          "per_prot_roc_median": 0.956,
+          "per_prot_pr_median": 0.5108
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.7089,
+          "roc_ci": [
+            0.6323,
+            0.8292
+          ],
+          "pr_auc": 0.2278,
+          "pr_ci": [
+            0.1835,
+            0.3195
+          ],
+          "per_prot_roc_median": 0.9515,
+          "per_prot_pr_median": 0.4896
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.6442,
+          "roc_ci": [
+            0.5644,
+            0.7675
+          ],
+          "pr_auc": 0.1494,
+          "pr_ci": [
+            0.1221,
+            0.1989
+          ],
+          "per_prot_roc_median": 0.8618,
+          "per_prot_pr_median": 0.3184
+        },
+        "pLDDT Only": {
+          "roc_auc": 0.4845,
+          "roc_ci": [
+            0.3998,
+            0.5743
+          ],
+          "pr_auc": 0.0584,
+          "pr_ci": [
+            0.033,
+            0.0981
+          ],
+          "per_prot_roc_median": 0.4516,
+          "per_prot_pr_median": 0.0396
+        }
+      },
+      "paired": {
+        "CFIS vs PeSTo Only": {
+          "delta_roc": 0.0095,
+          "p_roc_cluster": 0.0799,
+          "p_roc_wilcoxon": 0.00155,
+          "delta_pr": 0.0117,
+          "rel_pr_pct": 5.16,
+          "p_pr_cluster": 0.5175,
+          "p_pr_wilcoxon": 0.8489
+        },
+        "PeSTo x ESM-2 vs PeSTo Only": {
+          "delta_roc": 0.0063,
+          "p_roc_cluster": 0.1978,
+          "p_roc_wilcoxon": 0.00022,
+          "delta_pr": 0.0276,
+          "rel_pr_pct": 12.13,
+          "p_pr_cluster": 0.0799,
+          "p_pr_wilcoxon": 0.18578
+        },
+        "CFIS vs ESM-2 Only": {
+          "delta_roc": 0.0743,
+          "p_roc_cluster": 0.018,
+          "p_roc_wilcoxon": 0.00441,
+          "delta_pr": 0.0901,
+          "rel_pr_pct": 60.33,
+          "p_pr_cluster": 0.002,
+          "p_pr_wilcoxon": 1e-05
+        },
+        "CFIS vs PeSTo x ESM-2": {
+          "delta_roc": 0.0033,
+          "p_roc_cluster": 0.1239,
+          "p_roc_wilcoxon": 0.72817,
+          "delta_pr": -0.0159,
+          "rel_pr_pct": -6.22,
+          "p_pr_cluster": 0.1159,
+          "p_pr_wilcoxon": 0.32721
+        }
+      }
+    }
+  },
+  "lipid_validation_tm_proteins": {
+    "n_proteins": 38,
+    "n_valid_per_prot": 38,
+    "n_pos": 4576,
+    "n_total": 17972,
+    "prevalence": 0.2546,
+    "metrics": {
+      "CFIS": {
+        "roc_auc": 0.8771,
+        "roc_ci": [
+          0.8383,
+          0.9073
+        ],
+        "pr_auc": 0.6825,
+        "pr_ci": [
+          0.6345,
+          0.7243
+        ],
+        "per_prot_roc_median": 0.8895,
+        "per_prot_pr_median": 0.731
+      },
+      "PeSTo x ESM-2": {
+        "roc_auc": 0.8711,
+        "roc_ci": [
+          0.8315,
+          0.9019
+        ],
+        "pr_auc": 0.6573,
+        "pr_ci": [
+          0.6098,
+          0.7014
+        ],
+        "per_prot_roc_median": 0.8834,
+        "per_prot_pr_median": 0.7098
+      },
+      "PeSTo Only": {
+        "roc_auc": 0.8714,
+        "roc_ci": [
+          0.8315,
+          0.9026
+        ],
+        "pr_auc": 0.6759,
+        "pr_ci": [
+          0.6268,
+          0.7185
+        ],
+        "per_prot_roc_median": 0.8934,
+        "per_prot_pr_median": 0.7345
+      },
+      "ESM-2 Only": {
+        "roc_auc": 0.5479,
+        "roc_ci": [
+          0.5152,
+          0.5759
+        ],
+        "pr_auc": 0.2714,
+        "pr_ci": [
+          0.2035,
+          0.3562
+        ],
+        "per_prot_roc_median": 0.5101,
+        "per_prot_pr_median": 0.2529
+      },
+      "pLDDT Only": {
+        "roc_auc": 0.6605,
+        "roc_ci": [
+          0.5962,
+          0.7192
+        ],
+        "pr_auc": 0.3817,
+        "pr_ci": [
+          0.2767,
+          0.4953
+        ],
+        "per_prot_roc_median": 0.6779,
+        "per_prot_pr_median": 0.5234
+      }
+    },
+    "paired": {
+      "CFIS vs PeSTo Only": {
+        "delta_roc": 0.0057,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.06954,
+        "delta_pr": 0.0066,
+        "rel_pr_pct": 0.97,
+        "p_pr_cluster": 0.4276,
+        "p_pr_wilcoxon": 0.98857
+      },
+      "PeSTo x ESM-2 vs PeSTo Only": {
+        "delta_roc": -0.0003,
+        "p_roc_cluster": 0.8072,
+        "p_roc_wilcoxon": 0.08442,
+        "delta_pr": -0.0187,
+        "rel_pr_pct": -2.76,
+        "p_pr_cluster": 0.032,
+        "p_pr_wilcoxon": 0.00044
+      },
+      "CFIS vs ESM-2 Only": {
+        "delta_roc": 0.3292,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.0,
+        "delta_pr": 0.4111,
+        "rel_pr_pct": 151.47,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      },
+      "CFIS vs PeSTo x ESM-2": {
+        "delta_roc": 0.006,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.0,
+        "delta_pr": 0.0253,
+        "rel_pr_pct": 3.84,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      }
+    }
+  },
+  "lipid_validation_all174": {
+    "n_proteins": 174,
+    "n_valid_per_prot": 38,
+    "n_pos": 4576,
+    "n_total": 64997,
+    "prevalence": 0.0704,
+    "metrics": {
+      "CFIS": {
+        "roc_auc": 0.9263,
+        "roc_ci": [
+          0.9101,
+          0.9447
+        ],
+        "pr_auc": 0.5638,
+        "pr_ci": [
+          0.501,
+          0.6151
+        ],
+        "per_prot_roc_median": 0.8895,
+        "per_prot_pr_median": 0.731
+      },
+      "PeSTo x ESM-2": {
+        "roc_auc": 0.9243,
+        "roc_ci": [
+          0.9077,
+          0.9426
+        ],
+        "pr_auc": 0.5465,
+        "pr_ci": [
+          0.4875,
+          0.5956
+        ],
+        "per_prot_roc_median": 0.8834,
+        "per_prot_pr_median": 0.7098
+      },
+      "PeSTo Only": {
+        "roc_auc": 0.9242,
+        "roc_ci": [
+          0.9069,
+          0.9431
+        ],
+        "pr_auc": 0.5756,
+        "pr_ci": [
+          0.5185,
+          0.6244
+        ],
+        "per_prot_roc_median": 0.8934,
+        "per_prot_pr_median": 0.7345
+      },
+      "ESM-2 Only": {
+        "roc_auc": 0.5126,
+        "roc_ci": [
+          0.471,
+          0.5488
+        ],
+        "pr_auc": 0.0696,
+        "pr_ci": [
+          0.0447,
+          0.0969
+        ],
+        "per_prot_roc_median": 0.5101,
+        "per_prot_pr_median": 0.2529
+      },
+      "pLDDT Only": {
+        "roc_auc": 0.4587,
+        "roc_ci": [
+          0.3972,
+          0.5156
+        ],
+        "pr_auc": 0.0589,
+        "pr_ci": [
+          0.0377,
+          0.0806
+        ],
+        "per_prot_roc_median": 0.6779,
+        "per_prot_pr_median": 0.5234
+      }
+    },
+    "paired": {
+      "CFIS vs PeSTo Only": {
+        "delta_roc": 0.0021,
+        "p_roc_cluster": 0.028,
+        "p_roc_wilcoxon": 0.06954,
+        "delta_pr": -0.0118,
+        "rel_pr_pct": -2.05,
+        "p_pr_cluster": 0.3197,
+        "p_pr_wilcoxon": 0.98857
+      },
+      "PeSTo x ESM-2 vs PeSTo Only": {
+        "delta_roc": 0.0001,
+        "p_roc_cluster": 0.9471,
+        "p_roc_wilcoxon": 0.08442,
+        "delta_pr": -0.0291,
+        "rel_pr_pct": -5.06,
+        "p_pr_cluster": 0.016,
+        "p_pr_wilcoxon": 0.00044
+      },
+      "CFIS vs ESM-2 Only": {
+        "delta_roc": 0.4138,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.0,
+        "delta_pr": 0.4942,
+        "rel_pr_pct": 710.22,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      },
+      "CFIS vs PeSTo x ESM-2": {
+        "delta_roc": 0.002,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.0,
+        "delta_pr": 0.0173,
+        "rel_pr_pct": 3.17,
+        "p_pr_cluster": 0.01,
+        "p_pr_wilcoxon": 0.0
+      }
+    }
+  },
+  "ppi_validation_all_complexes": {
+    "n_proteins": 35,
+    "n_valid_per_prot": 35,
+    "n_pos": 2113,
+    "n_total": 8113,
+    "prevalence": 0.2604,
+    "metrics": {
+      "CFIS": {
+        "roc_auc": 0.8683,
+        "roc_ci": [
+          0.8312,
+          0.9015
+        ],
+        "pr_auc": 0.6985,
+        "pr_ci": [
+          0.6007,
+          0.7797
+        ],
+        "per_prot_roc_median": 0.8787,
+        "per_prot_pr_median": 0.7698
+      },
+      "PeSTo x ESM-2": {
+        "roc_auc": 0.8691,
+        "roc_ci": [
+          0.8313,
+          0.9011
+        ],
+        "pr_auc": 0.6948,
+        "pr_ci": [
+          0.5909,
+          0.7772
+        ],
+        "per_prot_roc_median": 0.8764,
+        "per_prot_pr_median": 0.7583
+      },
+      "PeSTo Only": {
+        "roc_auc": 0.8762,
+        "roc_ci": [
+          0.8381,
+          0.9072
+        ],
+        "pr_auc": 0.7309,
+        "pr_ci": [
+          0.6421,
+          0.797
+        ],
+        "per_prot_roc_median": 0.8795,
+        "per_prot_pr_median": 0.7855
+      },
+      "ESM-2 Only": {
+        "roc_auc": 0.487,
+        "roc_ci": [
+          0.4353,
+          0.5371
+        ],
+        "pr_auc": 0.2572,
+        "pr_ci": [
+          0.193,
+          0.3293
+        ],
+        "per_prot_roc_median": 0.4695,
+        "per_prot_pr_median": 0.275
+      },
+      "pLDDT Only": {
+        "roc_auc": 0.4283,
+        "roc_ci": [
+          0.3731,
+          0.4938
+        ],
+        "pr_auc": 0.2239,
+        "pr_ci": [
+          0.175,
+          0.2856
+        ],
+        "per_prot_roc_median": 0.3897,
+        "per_prot_pr_median": 0.1962
+      }
+    },
+    "paired": {
+      "CFIS vs PeSTo Only": {
+        "delta_roc": -0.0079,
+        "p_roc_cluster": 0.022,
+        "p_roc_wilcoxon": 0.03474,
+        "delta_pr": -0.0324,
+        "rel_pr_pct": -4.43,
+        "p_pr_cluster": 0.024,
+        "p_pr_wilcoxon": 0.01368
+      },
+      "PeSTo x ESM-2 vs PeSTo Only": {
+        "delta_roc": -0.0071,
+        "p_roc_cluster": 0.004,
+        "p_roc_wilcoxon": 0.02405,
+        "delta_pr": -0.0361,
+        "rel_pr_pct": -4.94,
+        "p_pr_cluster": 0.006,
+        "p_pr_wilcoxon": 0.01741
+      },
+      "CFIS vs ESM-2 Only": {
+        "delta_roc": 0.3813,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.0,
+        "delta_pr": 0.4414,
+        "rel_pr_pct": 171.62,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      },
+      "CFIS vs PeSTo x ESM-2": {
+        "delta_roc": -0.0008,
+        "p_roc_cluster": 0.5315,
+        "p_roc_wilcoxon": 0.32136,
+        "delta_pr": 0.0037,
+        "rel_pr_pct": 0.53,
+        "p_pr_cluster": 0.7093,
+        "p_pr_wilcoxon": 0.26279
+      }
+    }
+  },
+  "ppi_validation_post2021_only": {
+    "n_proteins": 8,
+    "n_valid_per_prot": 8,
+    "n_pos": 655,
+    "n_total": 2048,
+    "prevalence": 0.3198,
+    "metrics": {
+      "CFIS": {
+        "roc_auc": 0.8093,
+        "roc_ci": [
+          0.7302,
+          0.9
+        ],
+        "pr_auc": 0.6629,
+        "pr_ci": [
+          0.56,
+          0.7922
+        ],
+        "per_prot_roc_median": 0.8086,
+        "per_prot_pr_median": 0.646
+      },
+      "PeSTo x ESM-2": {
+        "roc_auc": 0.8107,
+        "roc_ci": [
+          0.7314,
+          0.8988
+        ],
+        "pr_auc": 0.6686,
+        "pr_ci": [
+          0.5697,
+          0.7887
+        ],
+        "per_prot_roc_median": 0.8031,
+        "per_prot_pr_median": 0.6693
+      },
+      "PeSTo Only": {
+        "roc_auc": 0.8153,
+        "roc_ci": [
+          0.739,
+          0.9016
+        ],
+        "pr_auc": 0.6744,
+        "pr_ci": [
+          0.5627,
+          0.7868
+        ],
+        "per_prot_roc_median": 0.7966,
+        "per_prot_pr_median": 0.6887
+      },
+      "ESM-2 Only": {
+        "roc_auc": 0.4739,
+        "roc_ci": [
+          0.4213,
+          0.5974
+        ],
+        "pr_auc": 0.3063,
+        "pr_ci": [
+          0.2119,
+          0.3988
+        ],
+        "per_prot_roc_median": 0.5508,
+        "per_prot_pr_median": 0.3333
+      },
+      "pLDDT Only": {
+        "roc_auc": 0.4269,
+        "roc_ci": [
+          0.3352,
+          0.5252
+        ],
+        "pr_auc": 0.2843,
+        "pr_ci": [
+          0.16,
+          0.3954
+        ],
+        "per_prot_roc_median": 0.3644,
+        "per_prot_pr_median": 0.2565
+      }
+    },
+    "paired": {
+      "CFIS vs PeSTo Only": {
+        "delta_roc": -0.0061,
+        "p_roc_cluster": 0.4555,
+        "p_roc_wilcoxon": 0.84375,
+        "delta_pr": -0.0115,
+        "rel_pr_pct": -1.7,
+        "p_pr_cluster": 0.6593,
+        "p_pr_wilcoxon": 0.64062
+      },
+      "PeSTo x ESM-2 vs PeSTo Only": {
+        "delta_roc": -0.0046,
+        "p_roc_cluster": 0.3696,
+        "p_roc_wilcoxon": 0.94531,
+        "delta_pr": -0.0059,
+        "rel_pr_pct": -0.87,
+        "p_pr_cluster": 0.6354,
+        "p_pr_wilcoxon": 0.94531
+      },
+      "CFIS vs ESM-2 Only": {
+        "delta_roc": 0.3354,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.00781,
+        "delta_pr": 0.3567,
+        "rel_pr_pct": 116.46,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.00781
+      },
+      "CFIS vs PeSTo x ESM-2": {
+        "delta_roc": -0.0014,
+        "p_roc_cluster": 0.7013,
+        "p_roc_wilcoxon": 0.64062,
+        "delta_pr": -0.0056,
+        "rel_pr_pct": -0.84,
+        "p_pr_cluster": 0.6733,
+        "p_pr_wilcoxon": 0.74219
+      }
+    }
+  }
+}

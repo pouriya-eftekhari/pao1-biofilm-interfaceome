@@ -1,0 +1,182 @@
+{
+  "fpocket_proteins_with_pockets": "174/174",
+  "fpocket_40prot_ligand_benchmark": {
+    "n_proteins": 40,
+    "n_pos": 332,
+    "n_total": 15452,
+    "metrics": {
+      "CFIS": {
+        "roc_auc": 0.8973,
+        "roc_ci": [
+          0.8564,
+          0.9336
+        ],
+        "pr_auc": 0.286,
+        "pr_ci": [
+          0.2029,
+          0.3917
+        ],
+        "per_prot_roc_median": 0.9445,
+        "per_prot_pr_median": 0.3551
+      },
+      "PeSTo x ESM-2": {
+        "roc_auc": 0.8991,
+        "roc_ci": [
+          0.8605,
+          0.933
+        ],
+        "pr_auc": 0.3393,
+        "pr_ci": [
+          0.2379,
+          0.4547
+        ],
+        "per_prot_roc_median": 0.9461,
+        "per_prot_pr_median": 0.3855
+      },
+      "PeSTo Only": {
+        "roc_auc": 0.8863,
+        "roc_ci": [
+          0.8529,
+          0.9202
+        ],
+        "pr_auc": 0.2611,
+        "pr_ci": [
+          0.1717,
+          0.4275
+        ],
+        "per_prot_roc_median": 0.9269,
+        "per_prot_pr_median": 0.2986
+      },
+      "ESM-2 Only": {
+        "roc_auc": 0.8238,
+        "roc_ci": [
+          0.7581,
+          0.8735
+        ],
+        "pr_auc": 0.1534,
+        "pr_ci": [
+          0.1167,
+          0.2012
+        ],
+        "per_prot_roc_median": 0.8768,
+        "per_prot_pr_median": 0.253
+      },
+      "fpocket Druggability": {
+        "roc_auc": 0.6996,
+        "roc_ci": [
+          0.6428,
+          0.7573
+        ],
+        "pr_auc": 0.0554,
+        "pr_ci": [
+          0.0366,
+          0.0851
+        ],
+        "per_prot_roc_median": 0.7599,
+        "per_prot_pr_median": 0.0703
+      },
+      "fpocket Score": {
+        "roc_auc": 0.7559,
+        "roc_ci": [
+          0.7103,
+          0.8027
+        ],
+        "pr_auc": 0.0956,
+        "pr_ci": [
+          0.0607,
+          0.157
+        ],
+        "per_prot_roc_median": 0.7992,
+        "per_prot_pr_median": 0.0945
+      },
+      "fpocket Drug x ESM-2": {
+        "roc_auc": 0.7072,
+        "roc_ci": [
+          0.6499,
+          0.7658
+        ],
+        "pr_auc": 0.0626,
+        "pr_ci": [
+          0.0398,
+          0.1081
+        ],
+        "per_prot_roc_median": 0.792,
+        "per_prot_pr_median": 0.074
+      }
+    },
+    "paired": {
+      "PeSTo x ESM-2 vs fpocket Druggability": {
+        "delta_roc": 0.1995,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 1e-06,
+        "delta_pr": 0.2839,
+        "rel_pr_pct": 512.2,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      },
+      "CFIS vs fpocket Druggability": {
+        "delta_roc": 0.1977,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 1e-06,
+        "delta_pr": 0.2305,
+        "rel_pr_pct": 415.9,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      },
+      "PeSTo Only vs fpocket Druggability": {
+        "delta_roc": 0.1867,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 5e-06,
+        "delta_pr": 0.2057,
+        "rel_pr_pct": 371.1,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 1e-06
+      },
+      "PeSTo x ESM-2 vs fpocket Score": {
+        "delta_roc": 0.1432,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 5e-06,
+        "delta_pr": 0.2438,
+        "rel_pr_pct": 255.0,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.0
+      },
+      "CFIS vs fpocket Score": {
+        "delta_roc": 0.1414,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 5e-06,
+        "delta_pr": 0.1904,
+        "rel_pr_pct": 199.2,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 1e-06
+      },
+      "fpocket Drug x ESM-2 vs fpocket Druggability": {
+        "delta_roc": 0.0076,
+        "p_roc_cluster": 0.002,
+        "p_roc_wilcoxon": 0.0,
+        "delta_pr": 0.0072,
+        "rel_pr_pct": 12.9,
+        "p_pr_cluster": 0.002,
+        "p_pr_wilcoxon": 0.036662
+      }
+    }
+  },
+  "hp_ligand_62_fpocket_summary": {
+    "total_hp_ligand_patches": 62,
+    "with_fpocket_overlap": 60,
+    "druggable_ge_0.5": 20,
+    "moderate_or_druggable_ge_0.2": 29,
+    "median_druggability_overlapping": 0.187,
+    "median_volume_A3_overlapping": 551.5
+  },
+  "human_offtarget_all174_counts": {
+    "None (E>1e-3)": 142,
+    "Low (<30% ID/cov)": 20,
+    "Moderate (30-40% ID)": 12
+  },
+  "essentiality_source": "KEGG_Housekeeping_and_Literature_Audit",
+  "essentiality_all174_counts": {
+    "Non-essential / Anti-virulence": 163,
+    "Housekeeping / Export Pathway": 11
+  }
+}

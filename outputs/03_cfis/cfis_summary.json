@@ -1,0 +1,43 @@
+{
+  "total_proteins": 174,
+  "total_residues": 64997,
+  "hotspot_residues_evaluated": 15139,
+  "known_annotated_residues_total": 945,
+  "patch_clustering_params": {
+    "p_channel_min": 0.7,
+    "ca_dist_cutoff_A": 8.0,
+    "min_patch_size": 3,
+    "known_proximity_buffer_A": 5.0,
+    "high_priority_min_cfis_masked": 0.45,
+    "high_priority_min_masked_cons": 0.55
+  },
+  "total_patches_ge_3": 712,
+  "proteins_with_patches": 174,
+  "patches_by_channel": {
+    "protein": 313,
+    "ligand": 128,
+    "lipid": 114,
+    "ion": 100,
+    "dna_rna": 57
+  },
+  "patches_by_novelty_class": {
+    "Novel_on_unannotated_protein": 477,
+    "Novel_distal_site": 116,
+    "Annotated_direct": 108,
+    "Annotated_proximal_5A": 11
+  },
+  "annotated_or_proximal_patches": 119,
+  "unannotated_patches_total": 593,
+  "novel_distal_patches": 116,
+  "novel_unannotated_protein_patches": 477,
+  "high_priority_novel_patches": 253,
+  "high_priority_novel_proteins": 121,
+  "high_priority_novel_by_channel": {
+    "protein": 89,
+    "ligand": 62,
+    "ion": 49,
+    "lipid": 34,
+    "dna_rna": 19
+  },
+  "high_priority_multichannel_patches": 140
+}

@@ -1,0 +1,19 @@
+{
+  "kegg_unique_genes": 192,
+  "uniprot_unique_mapped": 182,
+  "after_length_filter": 175,
+  "excluded_by_length": 7,
+  "afdb_missing_or_error": 0,
+  "excluded_low_plddt": 1,
+  "excluded_short_after_trim": 0,
+  "final_passed_proteins": 174,
+  "final_total_residues": 64997,
+  "mean_plddt_final_set": 89.6,
+  "proteins_with_known_sites": 57,
+  "total_known_site_records": 313,
+  "pathway_breakdown": {
+    "pae02025": 80,
+    "pae02024": 72,
+    "pae02024;pae02025": 22
+  }
+}

@@ -1,0 +1,1736 @@
+{
+  "created_utc_step1": "2026-12-14T19:12:17.620348+00:00",
+  "afdb_versions_observed": {
+    "6": 175
+  },
+  "environment_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "Bio": "1.88",
+    "matplotlib": "3.10.0",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1"
+  },
+  "benchmarks": {
+    "Global_3ch_Aligned": {
+      "n_proteins": 57,
+      "n_pos": 945,
+      "n_total": 21100,
+      "prevalence": 0.04479,
+      "cluster_bootstrap_metrics": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "roc_auc": 0.786,
+          "roc_ci_low": 0.7206,
+          "roc_ci_high": 0.8692,
+          "pr_auc": 0.2913,
+          "pr_ci_low": 0.234,
+          "pr_ci_high": 0.3756
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "roc_auc": 0.7825,
+          "roc_ci_low": 0.7165,
+          "roc_ci_high": 0.8663,
+          "pr_auc": 0.2927,
+          "pr_ci_low": 0.2341,
+          "pr_ci_high": 0.3781
+        },
+        "PeSTo x pLDDT": {
+          "roc_auc": 0.7773,
+          "roc_ci_low": 0.7118,
+          "roc_ci_high": 0.861,
+          "pr_auc": 0.2747,
+          "pr_ci_low": 0.2204,
+          "pr_ci_high": 0.3574
+        },
+        "ESM-2 x pLDDT": {
+          "roc_auc": 0.669,
+          "roc_ci_low": 0.6156,
+          "roc_ci_high": 0.738,
+          "pr_auc": 0.0788,
+          "pr_ci_low": 0.0645,
+          "pr_ci_high": 0.1009
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.773,
+          "roc_ci_low": 0.7077,
+          "roc_ci_high": 0.8553,
+          "pr_auc": 0.2669,
+          "pr_ci_low": 0.2186,
+          "pr_ci_high": 0.3485
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.6887,
+          "roc_ci_low": 0.6307,
+          "roc_ci_high": 0.7683,
+          "pr_auc": 0.1259,
+          "pr_ci_low": 0.1053,
+          "pr_ci_high": 0.1586
+        },
+        "AlphaFold pLDDT Only": {
+          "roc_auc": 0.5496,
+          "roc_ci_low": 0.4868,
+          "roc_ci_high": 0.6141,
+          "pr_auc": 0.0462,
+          "pr_ci_low": 0.032,
+          "pr_ci_high": 0.0664
+        }
+      },
+      "cluster_paired_tests": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.013,
+          "p_roc_cluster": 0.006,
+          "delta_pr": 0.0243,
+          "rel_pr_pct": 9.12,
+          "p_pr_cluster": 0.1858
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0973,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.1654,
+          "rel_pr_pct": 131.34,
+          "p_pr_cluster": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "delta_roc": 0.0035,
+          "p_roc_cluster": 0.0699,
+          "delta_pr": -0.0014,
+          "rel_pr_pct": -0.48,
+          "p_pr_cluster": 0.8851
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0096,
+          "p_roc_cluster": 0.008,
+          "delta_pr": 0.0258,
+          "rel_pr_pct": 9.65,
+          "p_pr_cluster": 0.1219
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0938,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.1668,
+          "rel_pr_pct": 132.47,
+          "p_pr_cluster": 0.002
+        }
+      },
+      "residue_paired_pvalues": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.004
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.8132
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.006
+        }
+      },
+      "per_protein_summary": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "n_proteins": 57,
+          "roc_mean": 0.8906,
+          "roc_sd": 0.1354,
+          "roc_median": 0.9552,
+          "roc_iqr": [
+            0.852,
+            0.986
+          ],
+          "pr_mean": 0.4975,
+          "pr_sd": 0.2469,
+          "pr_median": 0.4814,
+          "pr_iqr": [
+            0.3382,
+            0.6552
+          ]
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "n_proteins": 57,
+          "roc_mean": 0.8895,
+          "roc_sd": 0.1383,
+          "roc_median": 0.9517,
+          "roc_iqr": [
+            0.8497,
+            0.9892
+          ],
+          "pr_mean": 0.5062,
+          "pr_sd": 0.2708,
+          "pr_median": 0.4814,
+          "pr_iqr": [
+            0.3295,
+            0.6955
+          ]
+        },
+        "PeSTo x pLDDT": {
+          "n_proteins": 57,
+          "roc_mean": 0.8791,
+          "roc_sd": 0.147,
+          "roc_median": 0.9531,
+          "roc_iqr": [
+            0.8409,
+            0.9868
+          ],
+          "pr_mean": 0.4792,
+          "pr_sd": 0.2522,
+          "pr_median": 0.4902,
+          "pr_iqr": [
+            0.2833,
+            0.6304
+          ]
+        },
+        "ESM-2 x pLDDT": {
+          "n_proteins": 57,
+          "roc_mean": 0.7548,
+          "roc_sd": 0.1264,
+          "roc_median": 0.7771,
+          "roc_iqr": [
+            0.7158,
+            0.8171
+          ],
+          "pr_mean": 0.1647,
+          "pr_sd": 0.1466,
+          "pr_median": 0.1046,
+          "pr_iqr": [
+            0.0642,
+            0.1925
+          ]
+        },
+        "PeSTo Only": {
+          "n_proteins": 57,
+          "roc_mean": 0.8776,
+          "roc_sd": 0.1508,
+          "roc_median": 0.9502,
+          "roc_iqr": [
+            0.8421,
+            0.99
+          ],
+          "pr_mean": 0.4939,
+          "pr_sd": 0.2785,
+          "pr_median": 0.4857,
+          "pr_iqr": [
+            0.2651,
+            0.6987
+          ]
+        },
+        "ESM-2 Only": {
+          "n_proteins": 57,
+          "roc_mean": 0.821,
+          "roc_sd": 0.1421,
+          "roc_median": 0.8451,
+          "roc_iqr": [
+            0.7475,
+            0.9391
+          ],
+          "pr_mean": 0.286,
+          "pr_sd": 0.1702,
+          "pr_median": 0.296,
+          "pr_iqr": [
+            0.1622,
+            0.3847
+          ]
+        },
+        "AlphaFold pLDDT Only": {
+          "n_proteins": 57,
+          "roc_mean": 0.5288,
+          "roc_sd": 0.2032,
+          "roc_median": 0.5188,
+          "roc_iqr": [
+            0.3716,
+            0.6764
+          ],
+          "pr_mean": 0.1009,
+          "pr_sd": 0.173,
+          "pr_median": 0.0378,
+          "pr_iqr": [
+            0.0187,
+            0.0683
+          ]
+        }
+      },
+      "per_protein_wilcoxon": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.004,
+          "mean_delta_roc": 0.0131,
+          "wins_roc": "41/57",
+          "p_wilcox_roc": 0.000174,
+          "median_delta_pr": 0.0122,
+          "mean_delta_pr": 0.0036,
+          "wins_pr": "36/57",
+          "p_wilcox_pr": 0.227621
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "median_delta_roc": 0.0668,
+          "mean_delta_roc": 0.0697,
+          "wins_roc": "46/57",
+          "p_wilcox_roc": 4e-06,
+          "median_delta_pr": 0.2095,
+          "mean_delta_pr": 0.2115,
+          "wins_pr": "48/57",
+          "p_wilcox_pr": 0.0
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "median_delta_roc": 0.0,
+          "mean_delta_roc": 0.0012,
+          "wins_roc": "29/57",
+          "p_wilcox_roc": 0.401191,
+          "median_delta_pr": 0.0,
+          "mean_delta_pr": -0.0087,
+          "wins_pr": "28/57",
+          "p_wilcox_pr": 0.733779
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0046,
+          "mean_delta_roc": 0.0119,
+          "wins_roc": "42/57",
+          "p_wilcox_roc": 8e-06,
+          "median_delta_pr": 0.0088,
+          "mean_delta_pr": 0.0123,
+          "wins_pr": "34/57",
+          "p_wilcox_pr": 0.058766
+        }
+      }
+    },
+    "Global_5ch_Original": {
+      "n_proteins": 57,
+      "n_pos": 945,
+      "n_total": 21100,
+      "prevalence": 0.04479,
+      "cluster_bootstrap_metrics": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "roc_auc": 0.7262,
+          "roc_ci_low": 0.6506,
+          "roc_ci_high": 0.8198,
+          "pr_auc": 0.1809,
+          "pr_ci_low": 0.1327,
+          "pr_ci_high": 0.2508
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "roc_auc": 0.7177,
+          "roc_ci_low": 0.6419,
+          "roc_ci_high": 0.8108,
+          "pr_auc": 0.1776,
+          "pr_ci_low": 0.1299,
+          "pr_ci_high": 0.2509
+        },
+        "PeSTo x pLDDT": {
+          "roc_auc": 0.7068,
+          "roc_ci_low": 0.6305,
+          "roc_ci_high": 0.7984,
+          "pr_auc": 0.1214,
+          "pr_ci_low": 0.0918,
+          "pr_ci_high": 0.1685
+        },
+        "ESM-2 x pLDDT": {
+          "roc_auc": 0.669,
+          "roc_ci_low": 0.6156,
+          "roc_ci_high": 0.738,
+          "pr_auc": 0.0788,
+          "pr_ci_low": 0.0645,
+          "pr_ci_high": 0.1009
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.6928,
+          "roc_ci_low": 0.6177,
+          "roc_ci_high": 0.7815,
+          "pr_auc": 0.1082,
+          "pr_ci_low": 0.0817,
+          "pr_ci_high": 0.1508
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.6887,
+          "roc_ci_low": 0.6307,
+          "roc_ci_high": 0.7683,
+          "pr_auc": 0.1259,
+          "pr_ci_low": 0.1053,
+          "pr_ci_high": 0.1586
+        },
+        "AlphaFold pLDDT Only": {
+          "roc_auc": 0.5496,
+          "roc_ci_low": 0.4868,
+          "roc_ci_high": 0.6141,
+          "pr_auc": 0.0462,
+          "pr_ci_low": 0.032,
+          "pr_ci_high": 0.0664
+        }
+      },
+      "cluster_paired_tests": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0334,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.0727,
+          "rel_pr_pct": 67.17,
+          "p_pr_cluster": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0375,
+          "p_roc_cluster": 0.1139,
+          "delta_pr": 0.0549,
+          "rel_pr_pct": 43.64,
+          "p_pr_cluster": 0.008
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "delta_roc": 0.0085,
+          "p_roc_cluster": 0.008,
+          "delta_pr": 0.0033,
+          "rel_pr_pct": 1.85,
+          "p_pr_cluster": 0.8152
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0248,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.0694,
+          "rel_pr_pct": 64.12,
+          "p_pr_cluster": 0.002
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0289,
+          "p_roc_cluster": 0.2398,
+          "delta_pr": 0.0517,
+          "rel_pr_pct": 41.03,
+          "p_pr_cluster": 0.006
+        }
+      },
+      "residue_paired_pvalues": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.6214
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        }
+      },
+      "per_protein_summary": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "n_proteins": 57,
+          "roc_mean": 0.8552,
+          "roc_sd": 0.1509,
+          "roc_median": 0.893,
+          "roc_iqr": [
+            0.7776,
+            0.9816
+          ],
+          "pr_mean": 0.4026,
+          "pr_sd": 0.2629,
+          "pr_median": 0.4104,
+          "pr_iqr": [
+            0.1629,
+            0.6025
+          ]
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "n_proteins": 57,
+          "roc_mean": 0.8502,
+          "roc_sd": 0.1549,
+          "roc_median": 0.8865,
+          "roc_iqr": [
+            0.7742,
+            0.9811
+          ],
+          "pr_mean": 0.4109,
+          "pr_sd": 0.2982,
+          "pr_median": 0.3891,
+          "pr_iqr": [
+            0.1464,
+            0.6417
+          ]
+        },
+        "PeSTo x pLDDT": {
+          "n_proteins": 57,
+          "roc_mean": 0.8315,
+          "roc_sd": 0.1561,
+          "roc_median": 0.8632,
+          "roc_iqr": [
+            0.7535,
+            0.9677
+          ],
+          "pr_mean": 0.3345,
+          "pr_sd": 0.2672,
+          "pr_median": 0.2389,
+          "pr_iqr": [
+            0.0938,
+            0.5492
+          ]
+        },
+        "ESM-2 x pLDDT": {
+          "n_proteins": 57,
+          "roc_mean": 0.7548,
+          "roc_sd": 0.1264,
+          "roc_median": 0.7771,
+          "roc_iqr": [
+            0.7158,
+            0.8171
+          ],
+          "pr_mean": 0.1647,
+          "pr_sd": 0.1466,
+          "pr_median": 0.1046,
+          "pr_iqr": [
+            0.0642,
+            0.1925
+          ]
+        },
+        "PeSTo Only": {
+          "n_proteins": 57,
+          "roc_mean": 0.8191,
+          "roc_sd": 0.1585,
+          "roc_median": 0.8452,
+          "roc_iqr": [
+            0.7584,
+            0.9562
+          ],
+          "pr_mean": 0.3302,
+          "pr_sd": 0.3049,
+          "pr_median": 0.1934,
+          "pr_iqr": [
+            0.0799,
+            0.5132
+          ]
+        },
+        "ESM-2 Only": {
+          "n_proteins": 57,
+          "roc_mean": 0.821,
+          "roc_sd": 0.1421,
+          "roc_median": 0.8451,
+          "roc_iqr": [
+            0.7475,
+            0.9391
+          ],
+          "pr_mean": 0.286,
+          "pr_sd": 0.1702,
+          "pr_median": 0.296,
+          "pr_iqr": [
+            0.1622,
+            0.3847
+          ]
+        },
+        "AlphaFold pLDDT Only": {
+          "n_proteins": 57,
+          "roc_mean": 0.5288,
+          "roc_sd": 0.2032,
+          "roc_median": 0.5188,
+          "roc_iqr": [
+            0.3716,
+            0.6764
+          ],
+          "pr_mean": 0.1009,
+          "pr_sd": 0.173,
+          "pr_median": 0.0378,
+          "pr_iqr": [
+            0.0187,
+            0.0683
+          ]
+        }
+      },
+      "per_protein_wilcoxon": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0315,
+          "mean_delta_roc": 0.036,
+          "wins_roc": "47/57",
+          "p_wilcox_roc": 0.0,
+          "median_delta_pr": 0.0268,
+          "mean_delta_pr": 0.0723,
+          "wins_pr": "42/57",
+          "p_wilcox_pr": 0.002047
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "median_delta_roc": 0.0419,
+          "mean_delta_roc": 0.0342,
+          "wins_roc": "39/57",
+          "p_wilcox_roc": 0.004506,
+          "median_delta_pr": 0.0935,
+          "mean_delta_pr": 0.1165,
+          "wins_pr": "39/57",
+          "p_wilcox_pr": 0.000494
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "median_delta_roc": 0.001,
+          "mean_delta_roc": 0.005,
+          "wins_roc": "33/57",
+          "p_wilcox_roc": 0.056093,
+          "median_delta_pr": 0.0008,
+          "mean_delta_pr": -0.0083,
+          "wins_pr": "30/57",
+          "p_wilcox_pr": 0.906623
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0284,
+          "mean_delta_roc": 0.0311,
+          "wins_roc": "51/57",
+          "p_wilcox_roc": 0.0,
+          "median_delta_pr": 0.0255,
+          "mean_delta_pr": 0.0806,
+          "wins_pr": "45/57",
+          "p_wilcox_pr": 3e-06
+        }
+      }
+    },
+    "Ligand_Active_Sites": {
+      "n_proteins": 40,
+      "n_pos": 332,
+      "n_total": 15452,
+      "prevalence": 0.02149,
+      "cluster_bootstrap_metrics": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "roc_auc": 0.8973,
+          "roc_ci_low": 0.8564,
+          "roc_ci_high": 0.9336,
+          "pr_auc": 0.286,
+          "pr_ci_low": 0.2029,
+          "pr_ci_high": 0.3917
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "roc_auc": 0.8991,
+          "roc_ci_low": 0.8605,
+          "roc_ci_high": 0.933,
+          "pr_auc": 0.3393,
+          "pr_ci_low": 0.2379,
+          "pr_ci_high": 0.4547
+        },
+        "PeSTo x pLDDT": {
+          "roc_auc": 0.8851,
+          "roc_ci_low": 0.8494,
+          "roc_ci_high": 0.9203,
+          "pr_auc": 0.2237,
+          "pr_ci_low": 0.1549,
+          "pr_ci_high": 0.3315
+        },
+        "ESM-2 x pLDDT": {
+          "roc_auc": 0.7274,
+          "roc_ci_low": 0.6618,
+          "roc_ci_high": 0.7812,
+          "pr_auc": 0.0551,
+          "pr_ci_low": 0.0425,
+          "pr_ci_high": 0.0753
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.8863,
+          "roc_ci_low": 0.8529,
+          "roc_ci_high": 0.9202,
+          "pr_auc": 0.2611,
+          "pr_ci_low": 0.1717,
+          "pr_ci_high": 0.4275
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.8238,
+          "roc_ci_low": 0.7581,
+          "roc_ci_high": 0.8735,
+          "pr_auc": 0.1534,
+          "pr_ci_low": 0.1167,
+          "pr_ci_high": 0.2012
+        },
+        "AlphaFold pLDDT Only": {
+          "roc_auc": 0.4905,
+          "roc_ci_low": 0.435,
+          "roc_ci_high": 0.5485,
+          "pr_auc": 0.0201,
+          "pr_ci_low": 0.0163,
+          "pr_ci_high": 0.0254
+        }
+      },
+      "cluster_paired_tests": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0111,
+          "p_roc_cluster": 0.1758,
+          "delta_pr": 0.0248,
+          "rel_pr_pct": 9.5,
+          "p_pr_cluster": 0.7572
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0735,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.1326,
+          "rel_pr_pct": 86.44,
+          "p_pr_cluster": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "delta_roc": -0.0018,
+          "p_roc_cluster": 0.4955,
+          "delta_pr": -0.0534,
+          "rel_pr_pct": -15.73,
+          "p_pr_cluster": 0.006
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0128,
+          "p_roc_cluster": 0.0559,
+          "delta_pr": 0.0782,
+          "rel_pr_pct": 29.94,
+          "p_pr_cluster": 0.002
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0753,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.186,
+          "rel_pr_pct": 121.24,
+          "p_pr_cluster": 0.002
+        }
+      },
+      "residue_paired_pvalues": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.0579
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "p_roc_residue": 0.1259,
+          "p_pr_residue": 0.002
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        }
+      },
+      "per_protein_summary": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "n_proteins": 40,
+          "roc_mean": 0.9104,
+          "roc_sd": 0.0993,
+          "roc_median": 0.9445,
+          "roc_iqr": [
+            0.8757,
+            0.9872
+          ],
+          "pr_mean": 0.3856,
+          "pr_sd": 0.2699,
+          "pr_median": 0.3551,
+          "pr_iqr": [
+            0.1547,
+            0.6304
+          ]
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "n_proteins": 40,
+          "roc_mean": 0.9117,
+          "roc_sd": 0.0981,
+          "roc_median": 0.9461,
+          "roc_iqr": [
+            0.8747,
+            0.9885
+          ],
+          "pr_mean": 0.415,
+          "pr_sd": 0.304,
+          "pr_median": 0.3855,
+          "pr_iqr": [
+            0.1485,
+            0.6694
+          ]
+        },
+        "PeSTo x pLDDT": {
+          "n_proteins": 40,
+          "roc_mean": 0.8914,
+          "roc_sd": 0.1122,
+          "roc_median": 0.9237,
+          "roc_iqr": [
+            0.8398,
+            0.9835
+          ],
+          "pr_mean": 0.3451,
+          "pr_sd": 0.2775,
+          "pr_median": 0.2983,
+          "pr_iqr": [
+            0.1007,
+            0.6191
+          ]
+        },
+        "ESM-2 x pLDDT": {
+          "n_proteins": 40,
+          "roc_mean": 0.7782,
+          "roc_sd": 0.1192,
+          "roc_median": 0.7994,
+          "roc_iqr": [
+            0.7268,
+            0.8393
+          ],
+          "pr_mean": 0.1009,
+          "pr_sd": 0.077,
+          "pr_median": 0.0748,
+          "pr_iqr": [
+            0.0545,
+            0.1242
+          ]
+        },
+        "PeSTo Only": {
+          "n_proteins": 40,
+          "roc_mean": 0.8913,
+          "roc_sd": 0.1127,
+          "roc_median": 0.9269,
+          "roc_iqr": [
+            0.8423,
+            0.9841
+          ],
+          "pr_mean": 0.3654,
+          "pr_sd": 0.3097,
+          "pr_median": 0.2986,
+          "pr_iqr": [
+            0.0847,
+            0.6309
+          ]
+        },
+        "ESM-2 Only": {
+          "n_proteins": 40,
+          "roc_mean": 0.8656,
+          "roc_sd": 0.1001,
+          "roc_median": 0.8768,
+          "roc_iqr": [
+            0.8279,
+            0.939
+          ],
+          "pr_mean": 0.2473,
+          "pr_sd": 0.1366,
+          "pr_median": 0.253,
+          "pr_iqr": [
+            0.1311,
+            0.3579
+          ]
+        },
+        "AlphaFold pLDDT Only": {
+          "n_proteins": 40,
+          "roc_mean": 0.4843,
+          "roc_sd": 0.1827,
+          "roc_median": 0.4819,
+          "roc_iqr": [
+            0.3482,
+            0.6343
+          ],
+          "pr_mean": 0.0299,
+          "pr_sd": 0.0189,
+          "pr_median": 0.0242,
+          "pr_iqr": [
+            0.0162,
+            0.0455
+          ]
+        }
+      },
+      "per_protein_wilcoxon": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.01,
+          "mean_delta_roc": 0.0191,
+          "wins_roc": "31/40",
+          "p_wilcox_roc": 2.8e-05,
+          "median_delta_pr": 0.0248,
+          "mean_delta_pr": 0.0202,
+          "wins_pr": "29/40",
+          "p_wilcox_pr": 0.068224
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "median_delta_roc": 0.0403,
+          "mean_delta_roc": 0.0448,
+          "wins_roc": "29/40",
+          "p_wilcox_roc": 0.001049,
+          "median_delta_pr": 0.107,
+          "mean_delta_pr": 0.1383,
+          "wins_pr": "28/40",
+          "p_wilcox_pr": 0.000798
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "median_delta_roc": -0.0003,
+          "mean_delta_roc": -0.0013,
+          "wins_roc": "17/40",
+          "p_wilcox_roc": 0.566445,
+          "median_delta_pr": -0.0038,
+          "mean_delta_pr": -0.0294,
+          "wins_pr": "16/40",
+          "p_wilcox_pr": 0.091305
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0119,
+          "mean_delta_roc": 0.0204,
+          "wins_roc": "37/40",
+          "p_wilcox_roc": 0.0,
+          "median_delta_pr": 0.0222,
+          "mean_delta_pr": 0.0495,
+          "wins_pr": "30/40",
+          "p_wilcox_pr": 0.000298
+        }
+      }
+    },
+    "Metal_Ion_Sites": {
+      "n_proteins": 21,
+      "n_pos": 97,
+      "n_total": 9810,
+      "prevalence": 0.00989,
+      "cluster_bootstrap_metrics": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "roc_auc": 0.9418,
+          "roc_ci_low": 0.8618,
+          "roc_ci_high": 0.9957,
+          "pr_auc": 0.554,
+          "pr_ci_low": 0.434,
+          "pr_ci_high": 0.7235
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "roc_auc": 0.9408,
+          "roc_ci_low": 0.8604,
+          "roc_ci_high": 0.9959,
+          "pr_auc": 0.5672,
+          "pr_ci_low": 0.46,
+          "pr_ci_high": 0.7087
+        },
+        "PeSTo x pLDDT": {
+          "roc_auc": 0.9394,
+          "roc_ci_low": 0.8555,
+          "roc_ci_high": 0.9965,
+          "pr_auc": 0.5647,
+          "pr_ci_low": 0.4226,
+          "pr_ci_high": 0.7361
+        },
+        "ESM-2 x pLDDT": {
+          "roc_auc": 0.8054,
+          "roc_ci_low": 0.7419,
+          "roc_ci_high": 0.8644,
+          "pr_auc": 0.0369,
+          "pr_ci_low": 0.0249,
+          "pr_ci_high": 0.0673
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.9385,
+          "roc_ci_low": 0.8536,
+          "roc_ci_high": 0.9968,
+          "pr_auc": 0.5745,
+          "pr_ci_low": 0.4492,
+          "pr_ci_high": 0.7285
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.8573,
+          "roc_ci_low": 0.7726,
+          "roc_ci_high": 0.9321,
+          "pr_auc": 0.1013,
+          "pr_ci_low": 0.0644,
+          "pr_ci_high": 0.1724
+        },
+        "AlphaFold pLDDT Only": {
+          "roc_auc": 0.6388,
+          "roc_ci_low": 0.5555,
+          "roc_ci_high": 0.7081,
+          "pr_auc": 0.0142,
+          "pr_ci_low": 0.0094,
+          "pr_ci_high": 0.021
+        }
+      },
+      "cluster_paired_tests": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0034,
+          "p_roc_cluster": 0.3716,
+          "delta_pr": -0.0205,
+          "rel_pr_pct": -3.56,
+          "p_pr_cluster": 0.6354
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0845,
+          "p_roc_cluster": 0.0659,
+          "delta_pr": 0.4527,
+          "rel_pr_pct": 447.11,
+          "p_pr_cluster": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "delta_roc": 0.0011,
+          "p_roc_cluster": 0.1738,
+          "delta_pr": -0.0132,
+          "rel_pr_pct": -2.33,
+          "p_pr_cluster": 0.7433
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0023,
+          "p_roc_cluster": 0.4995,
+          "delta_pr": -0.0072,
+          "rel_pr_pct": -1.26,
+          "p_pr_cluster": 0.8671
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.0835,
+          "p_roc_cluster": 0.0679,
+          "delta_pr": 0.466,
+          "rel_pr_pct": 460.19,
+          "p_pr_cluster": 0.002
+        }
+      },
+      "residue_paired_pvalues": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.1159,
+          "p_pr_residue": 0.6873
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "p_roc_residue": 0.004,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "p_roc_residue": 0.034,
+          "p_pr_residue": 0.7433
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.2118,
+          "p_pr_residue": 0.7852
+        }
+      },
+      "per_protein_summary": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "n_proteins": 21,
+          "roc_mean": 0.9701,
+          "roc_sd": 0.0807,
+          "roc_median": 0.9949,
+          "roc_iqr": [
+            0.9905,
+            0.9986
+          ],
+          "pr_mean": 0.677,
+          "pr_sd": 0.2786,
+          "pr_median": 0.7467,
+          "pr_iqr": [
+            0.5556,
+            0.8875
+          ]
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "n_proteins": 21,
+          "roc_mean": 0.9692,
+          "roc_sd": 0.0824,
+          "roc_median": 0.9968,
+          "roc_iqr": [
+            0.9902,
+            0.998
+          ],
+          "pr_mean": 0.6586,
+          "pr_sd": 0.2707,
+          "pr_median": 0.6792,
+          "pr_iqr": [
+            0.5,
+            0.8875
+          ]
+        },
+        "PeSTo x pLDDT": {
+          "n_proteins": 21,
+          "roc_mean": 0.9685,
+          "roc_sd": 0.088,
+          "roc_median": 0.9966,
+          "roc_iqr": [
+            0.9921,
+            0.9986
+          ],
+          "pr_mean": 0.6765,
+          "pr_sd": 0.2664,
+          "pr_median": 0.747,
+          "pr_iqr": [
+            0.5833,
+            0.8875
+          ]
+        },
+        "ESM-2 x pLDDT": {
+          "n_proteins": 21,
+          "roc_mean": 0.7817,
+          "roc_sd": 0.124,
+          "roc_median": 0.7859,
+          "roc_iqr": [
+            0.6994,
+            0.8765
+          ],
+          "pr_mean": 0.1119,
+          "pr_sd": 0.1724,
+          "pr_median": 0.0459,
+          "pr_iqr": [
+            0.038,
+            0.0842
+          ]
+        },
+        "PeSTo Only": {
+          "n_proteins": 21,
+          "roc_mean": 0.9679,
+          "roc_sd": 0.0914,
+          "roc_median": 0.9968,
+          "roc_iqr": [
+            0.9942,
+            0.998
+          ],
+          "pr_mean": 0.6905,
+          "pr_sd": 0.2583,
+          "pr_median": 0.7333,
+          "pr_iqr": [
+            0.5833,
+            0.8875
+          ]
+        },
+        "ESM-2 Only": {
+          "n_proteins": 21,
+          "roc_mean": 0.8821,
+          "roc_sd": 0.144,
+          "roc_median": 0.9723,
+          "roc_iqr": [
+            0.8367,
+            0.9818
+          ],
+          "pr_mean": 0.2405,
+          "pr_sd": 0.2367,
+          "pr_median": 0.1619,
+          "pr_iqr": [
+            0.0922,
+            0.3355
+          ]
+        },
+        "AlphaFold pLDDT Only": {
+          "n_proteins": 21,
+          "roc_mean": 0.5225,
+          "roc_sd": 0.1996,
+          "roc_median": 0.5823,
+          "roc_iqr": [
+            0.3724,
+            0.6764
+          ],
+          "pr_mean": 0.0222,
+          "pr_sd": 0.0154,
+          "pr_median": 0.0162,
+          "pr_iqr": [
+            0.011,
+            0.0349
+          ]
+        }
+      },
+      "per_protein_wilcoxon": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0,
+          "mean_delta_roc": 0.0022,
+          "wins_roc": "7/21",
+          "p_wilcox_roc": 0.492459,
+          "median_delta_pr": 0.0,
+          "mean_delta_pr": -0.0135,
+          "wins_pr": "7/21",
+          "p_wilcox_pr": 0.586174
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "median_delta_roc": 0.0226,
+          "mean_delta_roc": 0.088,
+          "wins_roc": "20/21",
+          "p_wilcox_roc": 6.7e-05,
+          "median_delta_pr": 0.4426,
+          "mean_delta_pr": 0.4365,
+          "wins_pr": "21/21",
+          "p_wilcox_pr": 1e-06
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "median_delta_roc": 0.0,
+          "mean_delta_roc": 0.0009,
+          "wins_roc": "8/21",
+          "p_wilcox_roc": 0.82028,
+          "median_delta_pr": 0.0,
+          "mean_delta_pr": 0.0183,
+          "wins_pr": "9/21",
+          "p_wilcox_pr": 0.679116
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0,
+          "mean_delta_roc": 0.0013,
+          "wins_roc": "5/21",
+          "p_wilcox_roc": 0.722108,
+          "median_delta_pr": 0.0,
+          "mean_delta_pr": -0.0318,
+          "wins_pr": "5/21",
+          "p_wilcox_pr": 0.213223
+        }
+      }
+    },
+    "DNA_Binding_Sites": {
+      "n_proteins": 13,
+      "n_pos": 520,
+      "n_total": 3319,
+      "prevalence": 0.15667,
+      "cluster_bootstrap_metrics": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "roc_auc": 0.7489,
+          "roc_ci_low": 0.6891,
+          "roc_ci_high": 0.8369,
+          "pr_auc": 0.43,
+          "pr_ci_low": 0.3759,
+          "pr_ci_high": 0.5328
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "roc_auc": 0.7438,
+          "roc_ci_low": 0.682,
+          "roc_ci_high": 0.831,
+          "pr_auc": 0.4176,
+          "pr_ci_low": 0.3597,
+          "pr_ci_high": 0.5161
+        },
+        "PeSTo x pLDDT": {
+          "roc_auc": 0.7403,
+          "roc_ci_low": 0.679,
+          "roc_ci_high": 0.8288,
+          "pr_auc": 0.4162,
+          "pr_ci_low": 0.3593,
+          "pr_ci_high": 0.5198
+        },
+        "ESM-2 x pLDDT": {
+          "roc_auc": 0.6482,
+          "roc_ci_low": 0.5761,
+          "roc_ci_high": 0.7151,
+          "pr_auc": 0.23,
+          "pr_ci_low": 0.1707,
+          "pr_ci_high": 0.3029
+        },
+        "PeSTo Only": {
+          "roc_auc": 0.7348,
+          "roc_ci_low": 0.6715,
+          "roc_ci_high": 0.8233,
+          "pr_auc": 0.3946,
+          "pr_ci_low": 0.3309,
+          "pr_ci_high": 0.4977
+        },
+        "ESM-2 Only": {
+          "roc_auc": 0.6193,
+          "roc_ci_low": 0.556,
+          "roc_ci_high": 0.6818,
+          "pr_auc": 0.2007,
+          "pr_ci_low": 0.1342,
+          "pr_ci_high": 0.2768
+        },
+        "AlphaFold pLDDT Only": {
+          "roc_auc": 0.6384,
+          "roc_ci_low": 0.5398,
+          "roc_ci_high": 0.7274,
+          "pr_auc": 0.2336,
+          "pr_ci_low": 0.161,
+          "pr_ci_high": 0.3255
+        }
+      },
+      "cluster_paired_tests": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0141,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.0354,
+          "rel_pr_pct": 8.97,
+          "p_pr_cluster": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.1295,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.2293,
+          "rel_pr_pct": 114.28,
+          "p_pr_cluster": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "delta_roc": 0.005,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.0124,
+          "rel_pr_pct": 2.96,
+          "p_pr_cluster": 0.002
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "delta_roc": 0.0091,
+          "p_roc_cluster": 0.008,
+          "delta_pr": 0.023,
+          "rel_pr_pct": 5.83,
+          "p_pr_cluster": 0.002
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs ESM-2 Only": {
+          "delta_roc": 0.1245,
+          "p_roc_cluster": 0.002,
+          "delta_pr": 0.217,
+          "rel_pr_pct": 108.12,
+          "p_pr_cluster": 0.002
+        }
+      },
+      "residue_paired_pvalues": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.002
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "p_roc_residue": 0.002,
+          "p_pr_residue": 0.004
+        }
+      },
+      "per_protein_summary": {
+        "CFIS (PeSTo x ESM-2 x pLDDT)": {
+          "n_proteins": 13,
+          "roc_mean": 0.8142,
+          "roc_sd": 0.1699,
+          "roc_median": 0.8551,
+          "roc_iqr": [
+            0.7853,
+            0.9487
+          ],
+          "pr_mean": 0.5924,
+          "pr_sd": 0.2123,
+          "pr_median": 0.6385,
+          "pr_iqr": [
+            0.5159,
+            0.7348
+          ]
+        },
+        "PeSTo x ESM-2 (no pLDDT)": {
+          "n_proteins": 13,
+          "roc_mean": 0.8089,
+          "roc_sd": 0.1733,
+          "roc_median": 0.8531,
+          "roc_iqr": [
+            0.7805,
+            0.9465
+          ],
+          "pr_mean": 0.5646,
+          "pr_sd": 0.2077,
+          "pr_median": 0.5847,
+          "pr_iqr": [
+            0.5159,
+            0.7216
+          ]
+        },
+        "PeSTo x pLDDT": {
+          "n_proteins": 13,
+          "roc_mean": 0.8082,
+          "roc_sd": 0.1774,
+          "roc_median": 0.8485,
+          "roc_iqr": [
+            0.7843,
+            0.9416
+          ],
+          "pr_mean": 0.6069,
+          "pr_sd": 0.226,
+          "pr_median": 0.6808,
+          "pr_iqr": [
+            0.5548,
+            0.7476
+          ]
+        },
+        "ESM-2 x pLDDT": {
+          "n_proteins": 13,
+          "roc_mean": 0.6716,
+          "roc_sd": 0.1268,
+          "roc_median": 0.7299,
+          "roc_iqr": [
+            0.6063,
+            0.7652
+          ],
+          "pr_mean": 0.2718,
+          "pr_sd": 0.1201,
+          "pr_median": 0.2423,
+          "pr_iqr": [
+            0.1895,
+            0.3858
+          ]
+        },
+        "PeSTo Only": {
+          "n_proteins": 13,
+          "roc_mean": 0.8017,
+          "roc_sd": 0.1789,
+          "roc_median": 0.8478,
+          "roc_iqr": [
+            0.7794,
+            0.9345
+          ],
+          "pr_mean": 0.558,
+          "pr_sd": 0.22,
+          "pr_median": 0.6251,
+          "pr_iqr": [
+            0.5055,
+            0.7082
+          ]
+        },
+        "ESM-2 Only": {
+          "n_proteins": 13,
+          "roc_mean": 0.6421,
+          "roc_sd": 0.1166,
+          "roc_median": 0.674,
+          "roc_iqr": [
+            0.6346,
+            0.7007
+          ],
+          "pr_mean": 0.2253,
+          "pr_sd": 0.1164,
+          "pr_median": 0.1737,
+          "pr_iqr": [
+            0.1455,
+            0.3373
+          ]
+        },
+        "AlphaFold pLDDT Only": {
+          "n_proteins": 13,
+          "roc_mean": 0.6851,
+          "roc_sd": 0.2073,
+          "roc_median": 0.6785,
+          "roc_iqr": [
+            0.4851,
+            0.8869
+          ],
+          "pr_mean": 0.3375,
+          "pr_sd": 0.252,
+          "pr_median": 0.3513,
+          "pr_iqr": [
+            0.1332,
+            0.4123
+          ]
+        }
+      },
+      "per_protein_wilcoxon": {
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0073,
+          "mean_delta_roc": 0.0125,
+          "wins_roc": "12/13",
+          "p_wilcox_roc": 0.008057,
+          "median_delta_pr": 0.01,
+          "mean_delta_pr": 0.0344,
+          "wins_pr": "12/13",
+          "p_wilcox_pr": 0.003418
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs ESM-2 Only": {
+          "median_delta_roc": 0.2194,
+          "mean_delta_roc": 0.1721,
+          "wins_roc": "11/13",
+          "p_wilcox_roc": 0.026611,
+          "median_delta_pr": 0.4254,
+          "mean_delta_pr": 0.3671,
+          "wins_pr": "11/13",
+          "p_wilcox_pr": 0.001221
+        },
+        "CFIS (PeSTo x ESM-2 x pLDDT) vs PeSTo x ESM-2 (no pLDDT)": {
+          "median_delta_roc": 0.0049,
+          "mean_delta_roc": 0.0053,
+          "wins_roc": "12/13",
+          "p_wilcox_roc": 0.000732,
+          "median_delta_pr": 0.0162,
+          "mean_delta_pr": 0.0278,
+          "wins_pr": "12/13",
+          "p_wilcox_pr": 0.000732
+        },
+        "PeSTo x ESM-2 (no pLDDT) vs PeSTo Only": {
+          "median_delta_roc": 0.0066,
+          "mean_delta_roc": 0.0071,
+          "wins_roc": "10/13",
+          "p_wilcox_roc": 0.057373,
+          "median_delta_pr": 0.0001,
+          "mean_delta_pr": 0.0066,
+          "wins_pr": "7/13",
+          "p_wilcox_pr": 0.786865
+        }
+      }
+    }
+  },
+  "sasa_conservation_rsa20": {
+    "rsa_cutoff": 0.2,
+    "backgrounds": {
+      "All_Non_Interface": {
+        "n": 44446,
+        "median": 0.877,
+        "mean": 0.8037
+      },
+      "Exposed_Non_Interface": {
+        "n": 22230,
+        "median": 0.7921,
+        "mean": 0.7483
+      },
+      "Buried_Core_Non_Interface": {
+        "n": 22216,
+        "median": 0.9413,
+        "mean": 0.8592
+      }
+    },
+    "exposed_vs_buried_core": {
+      "median_diff": -0.1492,
+      "rank_biserial_r": -0.362,
+      "p_value": 0.0
+    },
+    "groups": {
+      "Pooled_Hotspots_p_ge_0.7": {
+        "n": 15139,
+        "pct_exposed_rsa": 72.2,
+        "median_wt_cons": 0.8918,
+        "mean_wt_cons": 0.8122,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.0997,
+          "rank_biserial_r": 0.2213,
+          "p_value": 1.2621232944797122e-289
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0495,
+          "rank_biserial_r": -0.1202,
+          "p_value": 7.37107296021308e-87
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.0149,
+          "rank_biserial_r": 0.0506,
+          "p_value": 1.2589326169876699e-20
+        }
+      },
+      "PPI": {
+        "n": 9092,
+        "pct_exposed_rsa": 84.3,
+        "median_wt_cons": 0.8697,
+        "mean_wt_cons": 0.7931,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.0776,
+          "rank_biserial_r": 0.1599,
+          "p_value": 1.0434974051449507e-109
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0716,
+          "rank_biserial_r": -0.1868,
+          "p_value": 6.950651737368869e-149
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": -0.0073,
+          "rank_biserial_r": -0.0134,
+          "p_value": 0.04421698307118357
+        }
+      },
+      "DNA/RNA": {
+        "n": 770,
+        "pct_exposed_rsa": 74.8,
+        "median_wt_cons": 0.9096,
+        "mean_wt_cons": 0.8153,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.1175,
+          "rank_biserial_r": 0.249,
+          "p_value": 5.755385740638137e-32
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0317,
+          "rank_biserial_r": -0.0732,
+          "p_value": 0.0005432360335630152
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.0326,
+          "rank_biserial_r": 0.088,
+          "p_value": 2.7645302935619363e-05
+        }
+      },
+      "Ion": {
+        "n": 930,
+        "pct_exposed_rsa": 42.7,
+        "median_wt_cons": 0.9972,
+        "mean_wt_cons": 0.9239,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.2051,
+          "rank_biserial_r": 0.6655,
+          "p_value": 6.424484434599162e-260
+        },
+        "vs_Buried_Core": {
+          "median_diff": 0.0559,
+          "rank_biserial_r": 0.4754,
+          "p_value": 1.310800985790356e-133
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.1202,
+          "rank_biserial_r": 0.5705,
+          "p_value": 2.0312438531554293e-195
+        }
+      },
+      "Ligand": {
+        "n": 1849,
+        "pct_exposed_rsa": 46.5,
+        "median_wt_cons": 0.984,
+        "mean_wt_cons": 0.8918,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.1919,
+          "rank_biserial_r": 0.524,
+          "p_value": 1.1314474716702525e-307
+        },
+        "vs_Buried_Core": {
+          "median_diff": 0.0427,
+          "rank_biserial_r": 0.2676,
+          "p_value": 1.0313112313440054e-81
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.107,
+          "rank_biserial_r": 0.3958,
+          "p_value": 1.9105610668769365e-183
+        }
+      },
+      "Lipid": {
+        "n": 4164,
+        "pct_exposed_rsa": 63.8,
+        "median_wt_cons": 0.8662,
+        "mean_wt_cons": 0.8068,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.0741,
+          "rank_biserial_r": 0.1693,
+          "p_value": 1.5315653124073946e-67
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0752,
+          "rank_biserial_r": -0.219,
+          "p_value": 1.0699221359986574e-111
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": -0.0108,
+          "rank_biserial_r": -0.0248,
+          "p_value": 0.008107604718341281
+        }
+      }
+    }
+  },
+  "sasa_conservation_rsa25": {
+    "rsa_cutoff": 0.25,
+    "backgrounds": {
+      "All_Non_Interface": {
+        "n": 44446,
+        "median": 0.877,
+        "mean": 0.8037
+      },
+      "Exposed_Non_Interface": {
+        "n": 19715,
+        "median": 0.7857,
+        "mean": 0.7443
+      },
+      "Buried_Core_Non_Interface": {
+        "n": 24731,
+        "median": 0.9357,
+        "mean": 0.8511
+      }
+    },
+    "exposed_vs_buried_core": {
+      "median_diff": -0.1501,
+      "rank_biserial_r": -0.3519,
+      "p_value": 0.0
+    },
+    "groups": {
+      "Pooled_Hotspots_p_ge_0.7": {
+        "n": 15139,
+        "pct_exposed_rsa": 65.7,
+        "median_wt_cons": 0.8918,
+        "mean_wt_cons": 0.8122,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.1062,
+          "rank_biserial_r": 0.2353,
+          "p_value": 0.0
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0439,
+          "rank_biserial_r": -0.0967,
+          "p_value": 3.2440183600182202e-59
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.0149,
+          "rank_biserial_r": 0.0506,
+          "p_value": 1.2589326169876699e-20
+        }
+      },
+      "PPI": {
+        "n": 9092,
+        "pct_exposed_rsa": 78.6,
+        "median_wt_cons": 0.8697,
+        "mean_wt_cons": 0.7931,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.084,
+          "rank_biserial_r": 0.1741,
+          "p_value": 4.657560924274329e-125
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.066,
+          "rank_biserial_r": -0.1628,
+          "p_value": 5.479054120425606e-117
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": -0.0073,
+          "rank_biserial_r": -0.0134,
+          "p_value": 0.04421698307118357
+        }
+      },
+      "DNA/RNA": {
+        "n": 770,
+        "pct_exposed_rsa": 67.7,
+        "median_wt_cons": 0.9096,
+        "mean_wt_cons": 0.8153,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.1239,
+          "rank_biserial_r": 0.2623,
+          "p_value": 3.9782737378768255e-35
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0261,
+          "rank_biserial_r": -0.051,
+          "p_value": 0.015830481607763288
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.0326,
+          "rank_biserial_r": 0.088,
+          "p_value": 2.7645302935619363e-05
+        }
+      },
+      "Ion": {
+        "n": 930,
+        "pct_exposed_rsa": 34.2,
+        "median_wt_cons": 0.9972,
+        "mean_wt_cons": 0.9239,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.2115,
+          "rank_biserial_r": 0.6736,
+          "p_value": 6.727012870774417e-265
+        },
+        "vs_Buried_Core": {
+          "median_diff": 0.0615,
+          "rank_biserial_r": 0.4882,
+          "p_value": 2.1203406777744763e-141
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.1202,
+          "rank_biserial_r": 0.5705,
+          "p_value": 2.0312438531554293e-195
+        }
+      },
+      "Ligand": {
+        "n": 1849,
+        "pct_exposed_rsa": 37.9,
+        "median_wt_cons": 0.984,
+        "mean_wt_cons": 0.8918,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.1983,
+          "rank_biserial_r": 0.5348,
+          "p_value": 0.0
+        },
+        "vs_Buried_Core": {
+          "median_diff": 0.0483,
+          "rank_biserial_r": 0.285,
+          "p_value": 3.724372597291936e-93
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": 0.107,
+          "rank_biserial_r": 0.3958,
+          "p_value": 1.9105610668769365e-183
+        }
+      },
+      "Lipid": {
+        "n": 4164,
+        "pct_exposed_rsa": 56.7,
+        "median_wt_cons": 0.8662,
+        "mean_wt_cons": 0.8068,
+        "vs_Exposed_Non_Interface": {
+          "median_diff": 0.0805,
+          "rank_biserial_r": 0.1854,
+          "p_value": 4.4531153977737466e-79
+        },
+        "vs_Buried_Core": {
+          "median_diff": -0.0696,
+          "rank_biserial_r": -0.1923,
+          "p_value": 5.433834672662955e-88
+        },
+        "vs_All_Non_Interface": {
+          "median_diff": -0.0108,
+          "rank_biserial_r": -0.0248,
+          "p_value": 0.008107604718341281
+        }
+      }
+    }
+  },
+  "excluded_proteins_count": 8
+}

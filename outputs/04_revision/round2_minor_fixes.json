@@ -1,0 +1,214 @@
+{
+  "fix1_tier2_vs_fpocket": {
+    "PeSTo_x_Cmask_vs_fpocket_Score": {
+      "roc1": 0.9127,
+      "roc2": 0.7559,
+      "delta_roc": 0.1568,
+      "p_roc_cluster": 0.002,
+      "p_roc_wilcoxon": 4.47e-08,
+      "pr1": 0.3626,
+      "pr2": 0.0956,
+      "delta_pr": 0.2671,
+      "rel_pr_pct": 279.4,
+      "p_pr_cluster": 0.002,
+      "p_pr_wilcoxon": 7.84e-09
+    },
+    "PeSTo_x_Cmask_vs_fpocket_Drug": {
+      "roc1": 0.9127,
+      "roc2": 0.6996,
+      "delta_roc": 0.2131,
+      "p_roc_cluster": 0.002,
+      "p_roc_wilcoxon": 1.2e-08,
+      "pr1": 0.3626,
+      "pr2": 0.0554,
+      "delta_pr": 0.3072,
+      "rel_pr_pct": 554.25,
+      "p_pr_cluster": 0.002,
+      "p_pr_wilcoxon": 5.58e-10
+    },
+    "CFIS_mask_vs_fpocket_Score": {
+      "roc1": 0.9107,
+      "roc2": 0.7559,
+      "delta_roc": 0.1548,
+      "p_roc_cluster": 0.002,
+      "p_roc_wilcoxon": 4.47e-08,
+      "pr1": 0.3264,
+      "pr2": 0.0956,
+      "delta_pr": 0.2308,
+      "rel_pr_pct": 241.51,
+      "p_pr_cluster": 0.002,
+      "p_pr_wilcoxon": 1.2e-08
+    },
+    "CFIS_mask_vs_fpocket_Drug": {
+      "roc1": 0.9107,
+      "roc2": 0.6996,
+      "delta_roc": 0.2111,
+      "p_roc_cluster": 0.002,
+      "p_roc_wilcoxon": 1.58e-08,
+      "pr1": 0.3264,
+      "pr2": 0.0554,
+      "delta_pr": 0.271,
+      "rel_pr_pct": 488.92,
+      "p_pr_cluster": 0.002,
+      "p_pr_wilcoxon": 6.75e-10
+    }
+  },
+  "fix2_post2021_ppi_breakdown": {
+    "All_8_Post2021": {
+      "n_prots": 8,
+      "n_pos": 655,
+      "n_tot": 2048,
+      "prev": 0.3198,
+      "PeSTo_ROC": 0.8153,
+      "PeSTo_PR": 0.6744,
+      "CFIS_ROC": 0.8093,
+      "CFIS_PR": 0.6629,
+      "ESM2_ROC": 0.4739,
+      "ESM2_PR": 0.3063
+    },
+    "No_Exact_5_Post2021_lt90": {
+      "n_prots": 5,
+      "n_pos": 558,
+      "n_tot": 1519,
+      "prev": 0.3673,
+      "PeSTo_ROC": 0.7694,
+      "PeSTo_PR": 0.6348,
+      "CFIS_ROC": 0.761,
+      "CFIS_PR": 0.6182,
+      "ESM2_ROC": 0.459,
+      "ESM2_PR": 0.3436
+    },
+    "Strictly_Unseen_2_Post2021_lt30": {
+      "n_prots": 2,
+      "n_pos": 402,
+      "n_tot": 888,
+      "prev": 0.4527,
+      "PeSTo_ROC": 0.7152,
+      "PeSTo_PR": 0.6698,
+      "CFIS_ROC": 0.6953,
+      "CFIS_PR": 0.6217,
+      "ESM2_ROC": 0.4448,
+      "ESM2_PR": 0.4252
+    },
+    "per_protein": [
+      {
+        "uniprot_id": "G3XD98",
+        "gene": "gacS",
+        "pdb_id": "7QZO",
+        "release_date": "2022-07-06",
+        "pre2021_stratum": "Exact/Near-Exact Seen (>=90% ID)",
+        "n_pos": 18,
+        "n_tot": 132,
+        "pesto_roc": 0.444,
+        "pesto_pr": 0.1812,
+        "cfis_roc": 0.4678,
+        "cfis_pr": 0.1381
+      },
+      {
+        "uniprot_id": "P29248",
+        "gene": "fliA",
+        "pdb_id": "9WSF",
+        "release_date": "2026-02-25",
+        "pre2021_stratum": "Homolog Seen (30-90% ID)",
+        "n_pos": 48,
+        "n_tot": 222,
+        "pesto_roc": 0.7481,
+        "pesto_pr": 0.4212,
+        "cfis_roc": 0.7792,
+        "cfis_pr": 0.5536
+      },
+      {
+        "uniprot_id": "P55222",
+        "gene": "vfr",
+        "pdb_id": "7FEW",
+        "release_date": "2022-07-27",
+        "pre2021_stratum": "Exact/Near-Exact Seen (>=90% ID)",
+        "n_pos": 50,
+        "n_tot": 205,
+        "pesto_roc": 0.9801,
+        "pesto_pr": 0.9459,
+        "cfis_roc": 0.9786,
+        "cfis_pr": 0.9356
+      },
+      {
+        "uniprot_id": "Q9HUV7",
+        "gene": "retS",
+        "pdb_id": "7N0E",
+        "release_date": "2022-03-09",
+        "pre2021_stratum": "Exact/Near-Exact Seen (>=90% ID)",
+        "n_pos": 29,
+        "n_tot": 192,
+        "pesto_roc": 0.9471,
+        "pesto_pr": 0.889,
+        "cfis_roc": 0.945,
+        "cfis_pr": 0.9206
+      },
+      {
+        "uniprot_id": "Q9HW35",
+        "gene": "bifA",
+        "pdb_id": "8ARV",
+        "release_date": "2023-04-12",
+        "pre2021_stratum": "Homolog Seen (30-90% ID)",
+        "n_pos": 25,
+        "n_tot": 255,
+        "pesto_roc": 0.8877,
+        "pesto_pr": 0.3353,
+        "cfis_roc": 0.8906,
+        "cfis_pr": 0.337
+      },
+      {
+        "uniprot_id": "Q9HZE6",
+        "gene": "pelC",
+        "pdb_id": "9H80",
+        "release_date": "2025-06-11",
+        "pre2021_stratum": "Homolog Seen (30-90% ID)",
+        "n_pos": 83,
+        "n_tot": 154,
+        "pesto_roc": 0.8451,
+        "pesto_pr": 0.8753,
+        "cfis_roc": 0.8379,
+        "cfis_pr": 0.8634
+      },
+      {
+        "uniprot_id": "Q9I1N4",
+        "gene": "pslE",
+        "pdb_id": "9V75",
+        "release_date": "2026-06-03",
+        "pre2021_stratum": "Unseen (<30% ID)",
+        "n_pos": 255,
+        "n_tot": 654,
+        "pesto_roc": 0.7328,
+        "pesto_pr": 0.5919,
+        "cfis_roc": 0.7228,
+        "cfis_pr": 0.5722
+      },
+      {
+        "uniprot_id": "Q9I1N5",
+        "gene": "pslD",
+        "pdb_id": "9V75",
+        "release_date": "2026-06-03",
+        "pre2021_stratum": "Unseen (<30% ID)",
+        "n_pos": 147,
+        "n_tot": 234,
+        "pesto_roc": 0.6517,
+        "pesto_pr": 0.7855,
+        "cfis_roc": 0.609,
+        "cfis_pr": 0.7198
+      }
+    ]
+  },
+  "fix3_human_risk_counts_fixed": {
+    "None (E>1e-3)": 142,
+    "Low (<30% ID/cov)": 20,
+    "Moderate (30-40% ID)": 12
+  },
+  "fix3_tier_changes_count": 0,
+  "fix4_ligand62_concordance": {
+    "weighted_spearman_rho": 0.9558,
+    "weighted_kendall_tau": 0.8234,
+    "unweighted_spearman_rho": 0.7427,
+    "unweighted_kendall_tau": 0.5766,
+    "top5_overlap": "2/5",
+    "top10_overlap": "6/10"
+  }
+}

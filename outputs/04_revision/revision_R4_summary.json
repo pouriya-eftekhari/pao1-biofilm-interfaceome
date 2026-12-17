@@ -1,0 +1,277 @@
+{
+  "clustering_sensitivity": [
+    {
+      "p_thresh": 0.7,
+      "method": "cc",
+      "cutoff_A": 8.0,
+      "total_patches": 712,
+      "proteins_with_patches": 174,
+      "median_size": 10.0,
+      "iqr_size": [
+        5.0,
+        27.0
+      ],
+      "max_size": 245,
+      "patches_gt_50aa": 80,
+      "patches_gt_100aa": 28,
+      "regime": "Baseline_CC_8A_p0.7",
+      "spearman_vs_baseline": 1.0,
+      "top25_overlap": "25/25",
+      "top25_jaccard": 1.0
+    },
+    {
+      "p_thresh": 0.7,
+      "method": "average",
+      "cutoff_A": 10.0,
+      "total_patches": 2881,
+      "proteins_with_patches": 174,
+      "median_size": 5.0,
+      "iqr_size": [
+        4.0,
+        6.0
+      ],
+      "max_size": 19,
+      "patches_gt_50aa": 0,
+      "patches_gt_100aa": 0,
+      "regime": "AvgLinkage_10A_p0.7",
+      "spearman_vs_baseline": 0.7648,
+      "top25_overlap": "14/25",
+      "top25_jaccard": 0.389
+    },
+    {
+      "p_thresh": 0.7,
+      "method": "average",
+      "cutoff_A": 12.0,
+      "total_patches": 2282,
+      "proteins_with_patches": 174,
+      "median_size": 6.0,
+      "iqr_size": [
+        4.0,
+        9.0
+      ],
+      "max_size": 23,
+      "patches_gt_50aa": 0,
+      "patches_gt_100aa": 0,
+      "regime": "AvgLinkage_12A_p0.7",
+      "spearman_vs_baseline": 0.795,
+      "top25_overlap": "13/25",
+      "top25_jaccard": 0.351
+    },
+    {
+      "p_thresh": 0.7,
+      "method": "dbscan",
+      "cutoff_A": 8.0,
+      "total_patches": 712,
+      "proteins_with_patches": 174,
+      "median_size": 10.0,
+      "iqr_size": [
+        5.0,
+        27.0
+      ],
+      "max_size": 245,
+      "patches_gt_50aa": 80,
+      "patches_gt_100aa": 28,
+      "regime": "DBSCAN_8A_min3_p0.7",
+      "spearman_vs_baseline": 1.0,
+      "top25_overlap": "25/25",
+      "top25_jaccard": 1.0
+    },
+    {
+      "p_thresh": 0.7,
+      "method": "cc",
+      "cutoff_A": 6.0,
+      "total_patches": 1121,
+      "proteins_with_patches": 171,
+      "median_size": 7.0,
+      "iqr_size": [
+        4.0,
+        15.0
+      ],
+      "max_size": 186,
+      "patches_gt_50aa": 40,
+      "patches_gt_100aa": 8,
+      "regime": "CC_6A_p0.7",
+      "spearman_vs_baseline": 0.893,
+      "top25_overlap": "19/25",
+      "top25_jaccard": 0.613
+    },
+    {
+      "p_thresh": 0.7,
+      "method": "cc",
+      "cutoff_A": 10.0,
+      "total_patches": 598,
+      "proteins_with_patches": 174,
+      "median_size": 13.0,
+      "iqr_size": [
+        6.0,
+        31.8
+      ],
+      "max_size": 246,
+      "patches_gt_50aa": 94,
+      "patches_gt_100aa": 34,
+      "regime": "CC_10A_p0.7",
+      "spearman_vs_baseline": 0.976,
+      "top25_overlap": "24/25",
+      "top25_jaccard": 0.923
+    },
+    {
+      "p_thresh": 0.6,
+      "method": "cc",
+      "cutoff_A": 8.0,
+      "total_patches": 842,
+      "proteins_with_patches": 174,
+      "median_size": 9.0,
+      "iqr_size": [
+        5.0,
+        25.0
+      ],
+      "max_size": 256,
+      "patches_gt_50aa": 101,
+      "patches_gt_100aa": 36,
+      "regime": "CC_8A_p0.6",
+      "spearman_vs_baseline": 0.7907,
+      "top25_overlap": "16/25",
+      "top25_jaccard": 0.471
+    },
+    {
+      "p_thresh": 0.8,
+      "method": "cc",
+      "cutoff_A": 8.0,
+      "total_patches": 599,
+      "proteins_with_patches": 171,
+      "median_size": 11.0,
+      "iqr_size": [
+        5.0,
+        25.0
+      ],
+      "max_size": 231,
+      "patches_gt_50aa": 61,
+      "patches_gt_100aa": 15,
+      "regime": "CC_8A_p0.8",
+      "spearman_vs_baseline": 0.9772,
+      "top25_overlap": "25/25",
+      "top25_jaccard": 1.0
+    }
+  ],
+  "chaining_mitigation_examples": [
+    {
+      "gene": "PA1658",
+      "uniprot_id": "Q9I367",
+      "channel": "PPI",
+      "Baseline_CC_8A_p0.7": "3 patches (max=165, sizes=[165, 8, 6])",
+      "AvgLinkage_10A_p0.7": "34 patches (max=10, sizes=[10, 8, 8, 8])",
+      "AvgLinkage_12A_p0.7": "26 patches (max=13, sizes=[13, 10, 9, 9])",
+      "DBSCAN_8A_min3_p0.7": "3 patches (max=165, sizes=[165, 8, 6])"
+    },
+    {
+      "gene": "tssC1",
+      "uniprot_id": "Q9I748",
+      "channel": "PPI",
+      "Baseline_CC_8A_p0.7": "2 patches (max=161, sizes=[161, 3])",
+      "AvgLinkage_10A_p0.7": "30 patches (max=11, sizes=[11, 9, 8, 8])",
+      "AvgLinkage_12A_p0.7": "22 patches (max=16, sizes=[16, 14, 13, 11])",
+      "DBSCAN_8A_min3_p0.7": "2 patches (max=161, sizes=[161, 3])"
+    },
+    {
+      "gene": "pslK",
+      "uniprot_id": "Q9I1M8",
+      "channel": "Lipid",
+      "Baseline_CC_8A_p0.7": "1 patches (max=143, sizes=[143])",
+      "AvgLinkage_10A_p0.7": "24 patches (max=11, sizes=[11, 11, 10, 9])",
+      "AvgLinkage_12A_p0.7": "17 patches (max=14, sizes=[14, 12, 11, 11])",
+      "DBSCAN_8A_min3_p0.7": "1 patches (max=143, sizes=[143])"
+    },
+    {
+      "gene": "secY",
+      "uniprot_id": "Q9HWF5",
+      "channel": "Lipid",
+      "Baseline_CC_8A_p0.7": "1 patches (max=139, sizes=[139])",
+      "AvgLinkage_10A_p0.7": "24 patches (max=10, sizes=[10, 8, 8, 7])",
+      "AvgLinkage_12A_p0.7": "17 patches (max=16, sizes=[16, 13, 12, 12])",
+      "DBSCAN_8A_min3_p0.7": "1 patches (max=139, sizes=[139])"
+    },
+    {
+      "gene": "csrA",
+      "uniprot_id": "O69078",
+      "channel": "DNA/RNA",
+      "Baseline_CC_8A_p0.7": "1 patches (max=39, sizes=[39])",
+      "AvgLinkage_10A_p0.7": "6 patches (max=11, sizes=[11, 8, 7, 6])",
+      "AvgLinkage_12A_p0.7": "5 patches (max=13, sizes=[13, 11, 8, 4])",
+      "DBSCAN_8A_min3_p0.7": "1 patches (max=39, sizes=[39])"
+    }
+  ],
+  "formula_sensitivity": {
+    "all_593_novel_spearman_rho": 0.783,
+    "all_593_novel_kendall_tau": 0.5899,
+    "high_priority_253_spearman_rho": 0.1313,
+    "high_priority_top20_overlap": "1/20",
+    "per_channel_top3_comparison": {
+      "PPI": {
+        "weighted_top3": [
+          "PA1658",
+          "hcpA",
+          "tssC1"
+        ],
+        "unweighted_top3": [
+          "PA4913",
+          "hfq",
+          "PA3347"
+        ],
+        "overlap_count": 0
+      },
+      "DNA/RNA": {
+        "weighted_top3": [
+          "csrA",
+          "pslH",
+          "mucR"
+        ],
+        "unweighted_top3": [
+          "hfq",
+          "hfq",
+          "pslC"
+        ],
+        "overlap_count": 0
+      },
+      "Ion": {
+        "weighted_top3": [
+          "pelA",
+          "cpdA",
+          "stp1"
+        ],
+        "unweighted_top3": [
+          "cpdA",
+          "wbpW",
+          "pelA"
+        ],
+        "overlap_count": 2
+      },
+      "Ligand": {
+        "weighted_top3": [
+          "pqsH",
+          "algA",
+          "fadD1"
+        ],
+        "unweighted_top3": [
+          "pelA",
+          "fimW",
+          "pelF"
+        ],
+        "overlap_count": 0
+      },
+      "Lipid": {
+        "weighted_top3": [
+          "pslK",
+          "secY",
+          "yidC"
+        ],
+        "unweighted_top3": [
+          "PA4913",
+          "braC",
+          "lasI"
+        ],
+        "overlap_count": 0
+      }
+    }
+  },
+  "canonical_targets_count": 16
+}
