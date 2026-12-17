@@ -1,8 +1,7 @@
 # PAO1 Biofilm Interfaceome (`PeSTo × ESM-2`)
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308277.svg)](https://doi.org/10.5281/zenodo.25308277)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B365D.svg)](LICENSE)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-2B6CB0.svg)](requirements.txt)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308277.svg)](https://doi.org/10.5281/zenodo.25308277)
 
 **Integrative Geometric and Evolutionary Mapping of the *Pseudomonas aeruginosa* PAO1 Biofilm Interfaceome Using PeSTo and ESM-2 to Prioritize Anti-Biofilm Targets**
 
