@@ -1,0 +1,175 @@
+uniprot_id,gene_name,locus_tag,pre2021_pdb_ge30,pre2021_pdb_ge90,leakage_stratum,top_pre2021_hit_30,top_pre2021_hit_90,in_57_benchmark
+G3XCV0,fleQ,PA1097,True,True,Exact/Near-Exact Seen (>=90% ID),5EXX_1,5EXX_1,True
+G3XCV4,phzG1,PA4216,True,True,Exact/Near-Exact Seen (>=90% ID),1T9M_1,1T9M_1,True
+G3XD98,gacS,PA0928,True,True,Exact/Near-Exact Seen (>=90% ID),5O7J_1,5O7J_1,True
+P0DPB9,phzD1,PA4213,True,True,Exact/Near-Exact Seen (>=90% ID),1NF9_1,1NF9_1,True
+P0DPC1,phzD2,PA1902,True,True,Exact/Near-Exact Seen (>=90% ID),1NF9_1,1NF9_1,True
+P14756,lasB,PA3724,True,True,Exact/Near-Exact Seen (>=90% ID),1EZM_1,1EZM_1,True
+P14789,lasA,PA1871,True,True,Exact/Near-Exact Seen (>=90% ID),3IT5_1,3IT5_1,True
+P20581,pqsE,PA1000,True,True,Exact/Near-Exact Seen (>=90% ID),2Q0I_1,2Q0I_1,True
+P20582,pqsD,PA0999,True,True,Exact/Near-Exact Seen (>=90% ID),3H76_1,3H76_1,True
+P25084,lasR,PA1430,True,True,Exact/Near-Exact Seen (>=90% ID),6MWH_1,6MWH_1,True
+P26993,exsA,PA1713,True,True,Exact/Near-Exact Seen (>=90% ID),4ZUA_1,4ZUA_1,True
+P55222,vfr,PA0652,True,True,Exact/Near-Exact Seen (>=90% ID),2OZ6_1,2OZ6_1,True
+Q7DC82,phzC1,PA4212,True,True,Exact/Near-Exact Seen (>=90% ID),6BMC_1,6BMC_1,True
+Q820A5,phzG2,PA1905,True,True,Exact/Near-Exact Seen (>=90% ID),1T9M_1,1T9M_1,True
+Q9HUK6,fimX,PA4959,True,True,Exact/Near-Exact Seen (>=90% ID),4J40_1,4J40_1,True
+Q9HXT9,wspR,PA3702,True,True,Exact/Near-Exact Seen (>=90% ID),3BRE_1,3BRE_1,True
+Q9HYN5,lecB,PA3361,True,True,Exact/Near-Exact Seen (>=90% ID),1GZT_1,1GZT_1,True
+Q9HZ23,cyaB,PA3217,True,True,Exact/Near-Exact Seen (>=90% ID),3R5G_1,3R5G_1,True
+Q9HZE7,pelD,PA3061,True,True,Exact/Near-Exact Seen (>=90% ID),4ETX_1,4ETX_1,True
+Q9I000,,PA2843,True,True,Exact/Near-Exact Seen (>=90% ID),5UXM_1,5UXM_1,True
+Q9I310,mucR,PA1727,True,True,Exact/Near-Exact Seen (>=90% ID),5M1T_1,5M1T_1,True
+Q9I3B1,,PA1611,True,True,Exact/Near-Exact Seen (>=90% ID),7C1J_1,7C1J_1,True
+Q9I4L5,tpbB,PA1120,True,True,Exact/Near-Exact Seen (>=90% ID),7A7E_1,7A7E_1,True
+Q9I4X0,mvfR,PA1003,True,True,Exact/Near-Exact Seen (>=90% ID),6Q7U_1,6Q7U_1,True
+Q9I4X1,pqsC,PA0998,True,True,Exact/Near-Exact Seen (>=90% ID),6ESZ_1,6ESZ_1,True
+Q9I4X3,pqsA,PA0996,True,True,Exact/Near-Exact Seen (>=90% ID),5OE3_1,5OE3_1,True
+Q9I742,clpV1,PA0090,True,True,Exact/Near-Exact Seen (>=90% ID),4D2Q_1,4UQW_1,True
+Q9I757,pppA,PA0075,True,True,Exact/Near-Exact Seen (>=90% ID),6JKV_1,6JKV_1,True
+Q9LCT3,secA,PA4403,True,True,Exact/Near-Exact Seen (>=90% ID),2FSF_1,1OZB_2,True
+O69754,phzF1,PA4215,True,False,Homolog Seen (30-90% ID),1T6K_1,,True
+P09785,phnA,PA1001,True,False,Homolog Seen (30-90% ID),1I1Q_1,,True
+P09786,phnB,PA1002,True,False,Homolog Seen (30-90% ID),1I1Q_2,,True
+P20576,trpG,PA0649,True,False,Homolog Seen (30-90% ID),6QUR_1,,True
+P20580,trpE,PA0609,True,False,Homolog Seen (30-90% ID),5CWA_1,,True
+P21629,braF,PA1071,True,False,Homolog Seen (30-90% ID),1G6H_1,,True
+P21630,braG,PA1070,True,False,Homolog Seen (30-90% ID),1JI0_1,,True
+P29248,fliA,PA1455,True,False,Homolog Seen (30-90% ID),6PMI_5,,True
+P54292,rhlR,PA3477,True,False,Homolog Seen (30-90% ID),4LFU_1,,True
+Q51373,gacA,PA2586,True,False,Homolog Seen (30-90% ID),5HEV_1,,True
+Q7DC81,phzE1,PA4214,True,False,Homolog Seen (30-90% ID),3R74_1,,True
+Q9HT74,np20,PA5499,True,False,Homolog Seen (30-90% ID),7DH7_1,,True
+Q9HUQ3,,PA4910,True,False,Homolog Seen (30-90% ID),1G6H_1,,True
+Q9HUQ4,,PA4909,True,False,Homolog Seen (30-90% ID),1JI0_1,,True
+Q9HV32,pmrA,PA4776,True,False,Homolog Seen (30-90% ID),4S04_1,,True
+Q9HW35,bifA,PA4367,True,False,Homolog Seen (30-90% ID),5M3C_1,,True
+Q9HWX2,ribD,PA4056,True,False,Homolog Seen (30-90% ID),2G6V_1,,True
+Q9HWY1,ribA,PA4047,True,False,Homolog Seen (30-90% ID),2BZ0_1,,True
+Q9HXP8,ffh,PA3746,True,False,Homolog Seen (30-90% ID),2XXA_1,,True
+Q9HYY6,,PA3254,True,False,Homolog Seen (30-90% ID),7CAD_1,,True
+Q9HZQ4,,PA2943,True,False,Homolog Seen (30-90% ID),6AGL_1,,True
+Q9I103,,PA2479,True,False,Homolog Seen (30-90% ID),4S04_1,,True
+Q9I2Y7,,PA1750,True,False,Homolog Seen (30-90% ID),6AGL_1,,True
+Q9I388,kdpE,PA1637,True,False,Homolog Seen (30-90% ID),4KNY_1,,True
+Q9I4J9,,PA1136,True,False,Homolog Seen (30-90% ID),6MVN_1,,True
+Q9I5T5,potA,PA0603,True,False,Homolog Seen (30-90% ID),2YYZ_1,,True
+Q9I6C1,ftsY,PA0373,True,False,Homolog Seen (30-90% ID),2YHS_1,,True
+Q9I6L5,,PA0275,True,False,Homolog Seen (30-90% ID),4EV0_1,,True
+O69078,csrA,PA0905,True,True,Exact/Near-Exact Seen (>=90% ID),1VPZ_1,1VPZ_1,False
+O69753,phzB1,PA4211,True,True,Exact/Near-Exact Seen (>=90% ID),3FF0_1,3FF0_1,False
+P27017,amiC,PA3364,True,True,Exact/Near-Exact Seen (>=90% ID),1PEA_1,1PEA_1,False
+P33883,lasI,PA1432,True,True,Exact/Near-Exact Seen (>=90% ID),1RO5_1,1RO5_1,False
+Q05097,lecA,PA2570,True,True,Exact/Near-Exact Seen (>=90% ID),3ZYB_1,3ZYB_1,False
+Q51487,oprM,PA0427,True,True,Exact/Near-Exact Seen (>=90% ID),1WP1_1,1WP1_1,False
+Q9HI36,hcpA,PA5267,True,True,Exact/Near-Exact Seen (>=90% ID),3HE1_1,3HE1_1,False
+Q9HUM0,hfq,PA4944,True,True,Exact/Near-Exact Seen (>=90% ID),1U1S_1,1U1S_1,False
+Q9HUV7,retS,PA4856,True,True,Exact/Near-Exact Seen (>=90% ID),6DK8_1,6DK8_1,False
+Q9HY69,alg44,PA3542,True,True,Exact/Near-Exact Seen (>=90% ID),4RT0_1,4RT0_1,False
+Q9HYQ0,,PA3345,True,True,Exact/Near-Exact Seen (>=90% ID),7C1I_1,7C1I_1,False
+Q9HZE4,pelA,PA3064,True,True,Exact/Near-Exact Seen (>=90% ID),5TCB_1,5TCB_1,False
+Q9I1N2,pslG,PA2237,True,True,Exact/Near-Exact Seen (>=90% ID),4ZN2_1,4ZN2_1,False
+Q9I4X2,pqsB,PA0997,True,True,Exact/Near-Exact Seen (>=90% ID),5DWZ_2,5DWZ_2,False
+Q9I747,hcp1,PA0085,True,True,Exact/Near-Exact Seen (>=90% ID),1Y12_1,1Y12_1,False
+Q9I748,tssC1,PA0084,True,True,Exact/Near-Exact Seen (>=90% ID),5N8N_2,5N8N_2,False
+Q9I749,tssB1,PA0083,True,True,Exact/Near-Exact Seen (>=90% ID),4UQZ_2,4UQZ_2,False
+Q9I756,,PA0076,True,True,Exact/Near-Exact Seen (>=90% ID),2QNU_1,2QNU_1,False
+Q9S508,phzB2,PA1900,True,True,Exact/Near-Exact Seen (>=90% ID),3FF0_1,3FF0_1,False
+P07874,algA,PA3551,True,False,Homolog Seen (30-90% ID),2X5S_1,,False
+P21175,braC,PA1074,True,False,Homolog Seen (30-90% ID),1USG_1,,False
+P42257,pilJ,PA0411,True,False,Homolog Seen (30-90% ID),6S18_1,,False
+P43501,pilH,PA0409,True,False,Homolog Seen (30-90% ID),1W25_1,,False
+P43502,pilI,PA0410,True,False,Homolog Seen (30-90% ID),2QDL_1,,False
+P46384,pilG,PA0408,True,False,Homolog Seen (30-90% ID),1MVO_1,,False
+P54291,rhlI,PA3476,True,False,Homolog Seen (30-90% ID),3P2F_1,,False
+Q9HT06,yidC,PA5568,True,False,Homolog Seen (30-90% ID),3WVF_1,,False
+Q9HTB7,wbpW,PA5452,True,False,Homolog Seen (30-90% ID),2X5S_1,,False
+Q9HU26,,PA5158,True,False,Homolog Seen (30-90% ID),1YC9_1,,False
+Q9HU56,secB,PA5128,True,False,Homolog Seen (30-90% ID),1FX3_1,,False
+Q9HUI0,,PA4985,True,False,Homolog Seen (30-90% ID),4EQ7_1,,False
+Q9HUQ0,,PA4913,True,False,Homolog Seen (30-90% ID),3IP5_1,,False
+Q9HV31,pmrB,PA4777,True,False,Homolog Seen (30-90% ID),3JZ3_1,,False
+Q9HWC3,secE,PA4276,True,False,Homolog Seen (30-90% ID),5GAE_34,,False
+Q9HWF5,secY,PA4243,True,False,Homolog Seen (30-90% ID),5ABB_1,,False
+Q9HWH1,phzA1,PA4210,True,False,Homolog Seen (30-90% ID),3FF0_1,,False
+Q9HX42,ladS,PA3974,True,False,Homolog Seen (30-90% ID),7C1J_1,,False
+Q9HXB9,,PA3894,True,False,Homolog Seen (30-90% ID),1YC9_1,,False
+Q9HXT3,wspA,PA3708,True,False,Homolog Seen (30-90% ID),3G6B_1,,False
+Q9HXT7,wspE,PA3704,True,False,Homolog Seen (30-90% ID),3JA6_2,,False
+Q9HYD1,rhlB,PA3478,True,False,Homolog Seen (30-90% ID),4LDP_1,,False
+Q9HYE4,,PA3462,True,False,Homolog Seen (30-90% ID),6QRJ_1,,False
+Q9HYP9,,PA3346,True,False,Homolog Seen (30-90% ID),1W25_1,,False
+Q9HYU3,fadD2,PA3300,True,False,Homolog Seen (30-90% ID),5BSM_1,,False
+Q9HYU4,fadD1,PA3299,True,False,Homolog Seen (30-90% ID),4FUQ_1,,False
+Q9HYZ0,,PA3250,True,False,Homolog Seen (30-90% ID),5T1P_1,,False
+Q9HZE6,pelC,PA3062,True,False,Homolog Seen (30-90% ID),5T10_1,,False
+Q9HZE9,pelF,PA3059,True,False,Homolog Seen (30-90% ID),2JJM_1,,False
+Q9I019,,PA2824,True,False,Homolog Seen (30-90% ID),6QRJ_1,,False
+Q9I0V8,,PA2525,True,False,Homolog Seen (30-90% ID),6U94_1,,False
+Q9I102,,PA2480,True,False,Homolog Seen (30-90% ID),3JZ3_1,,False
+Q9I189,opmQ,PA2391,True,False,Homolog Seen (30-90% ID),1WP1_1,,False
+Q9I1A8,,PA2371,True,False,Homolog Seen (30-90% ID),1QVR_1,,False
+Q9I1B2,,PA2367,True,False,Homolog Seen (30-90% ID),1Y12_1,,False
+Q9I1B3,,PA2366,True,False,Homolog Seen (30-90% ID),5N8N_2,,False
+Q9I1B4,,PA2365,True,False,Homolog Seen (30-90% ID),4UQZ_2,,False
+Q9I1B6,,PA2363,True,False,Homolog Seen (30-90% ID),5Y0E_1,,False
+Q9I1B9,,PA2360,True,False,Homolog Seen (30-90% ID),6HS5_1,,False
+Q9I1N1,pslH,PA2238,True,False,Homolog Seen (30-90% ID),6KIH_1,,False
+Q9I1N7,pslB,PA2232,True,False,Homolog Seen (30-90% ID),2X5S_1,,False
+Q9I2C9,ercS',PA1976,True,False,Homolog Seen (30-90% ID),6QRJ_1,,False
+Q9I2J9,phzA2,PA1899,True,False,Homolog Seen (30-90% ID),3FF0_1,,False
+Q9I355,stp1,PA1670,True,False,Homolog Seen (30-90% ID),6JKV_1,,False
+Q9I358,,PA1667,True,False,Homolog Seen (30-90% ID),5Y0E_1,,False
+Q9I363,,PA1662,True,False,Homolog Seen (30-90% ID),1QVR_1,,False
+Q9I367,,PA1658,True,False,Homolog Seen (30-90% ID),5MXN_2,,False
+Q9I368,,PA1657,True,False,Homolog Seen (30-90% ID),5URW_1,,False
+Q9I3A5,,PA1617,True,False,Homolog Seen (30-90% ID),6H1B_1,,False
+Q9I4M8,,PA1107,True,False,Homolog Seen (30-90% ID),3IGN_1,,False
+Q9I5L9,,PA0709,True,False,Homolog Seen (30-90% ID),2GFF_1,,False
+Q9I5T2,,PA0606,True,False,Homolog Seen (30-90% ID),2ONK_2,,False
+Q9I5T4,,PA0604,True,False,Homolog Seen (30-90% ID),4EQ7_1,,False
+Q9I5T6,,PA0602,True,False,Homolog Seen (30-90% ID),4I1D_1,,False
+Q9I6R6,,PA0222,True,False,Homolog Seen (30-90% ID),6DGV_1,,False
+Q9I6W3,,PA0169,True,False,Homolog Seen (30-90% ID),6ZXM_1,,False
+Q9I750,tssA1,PA0082,True,False,Homolog Seen (30-90% ID),6HS5_1,,False
+Q9I753,tssK1,PA0079,True,False,Homolog Seen (30-90% ID),5Y0E_1,,False
+G3XD95,chpC,PA0415,False,False,Unseen (<30% ID),,,False
+P06200,plcH,PA0844,False,False,Unseen (<30% ID),,,False
+P15713,plcN,PA3319,False,False,Unseen (<30% ID),,,False
+P21627,braD,PA1073,False,False,Unseen (<30% ID),,,False
+P21628,braE,PA1072,False,False,Unseen (<30% ID),,,False
+Q51559,rhlA,PA3479,False,False,Unseen (<30% ID),,,False
+Q9HUJ6,cpdA,PA4969,False,False,Unseen (<30% ID),,,False
+Q9HUK7,fimW,PA4958,False,False,Unseen (<30% ID),,,False
+Q9HUQ1,,PA4912,False,False,Unseen (<30% ID),,,False
+Q9HUQ2,,PA4911,False,False,Unseen (<30% ID),,,False
+Q9HUZ5,,PA4815,False,False,Unseen (<30% ID),,,False
+Q9HV05,,PA4804,False,False,Unseen (<30% ID),,,False
+Q9HWH5,mexH,PA4206,False,False,Unseen (<30% ID),,,False
+Q9HXI0,,PA3822,False,False,Unseen (<30% ID),,,False
+Q9HXT4,wspB,PA3707,False,False,Unseen (<30% ID),,,False
+Q9HXT6,wspD,PA3705,False,False,Unseen (<30% ID),,,False
+Q9HYP5,flgM,PA3351,False,False,Unseen (<30% ID),,,False
+Q9HYP8,,PA3347,False,False,Unseen (<30% ID),,,False
+Q9HYS5,,PA3320,False,False,Unseen (<30% ID),,,False
+Q9HYY7,,PA3253,False,False,Unseen (<30% ID),,,False
+Q9HYY8,,PA3252,False,False,Unseen (<30% ID),,,False
+Q9HZE8,pelE,PA3060,False,False,Unseen (<30% ID),,,False
+Q9HZF0,pelG,PA3058,False,False,Unseen (<30% ID),,,False
+Q9I0Q0,pqsH,PA2587,False,False,Unseen (<30% ID),,,False
+Q9I0R6,,PA2569,False,False,Unseen (<30% ID),,,False
+Q9I1A9,,PA2370,False,False,Unseen (<30% ID),,,False
+Q9I1M7,pslL,PA2242,False,False,Unseen (<30% ID),,,False
+Q9I1M8,pslK,PA2241,False,False,Unseen (<30% ID),,,False
+Q9I1M9,pslJ,PA2240,False,False,Unseen (<30% ID),,,False
+Q9I1N0,pslI,PA2239,False,False,Unseen (<30% ID),,,False
+Q9I1N3,pslF,PA2236,False,False,Unseen (<30% ID),,,False
+Q9I1N4,pslE,PA2235,False,False,Unseen (<30% ID),,,False
+Q9I1N5,pslD,PA2234,False,False,Unseen (<30% ID),,,False
+Q9I1N6,pslC,PA2233,False,False,Unseen (<30% ID),,,False
+Q9I1N8,pslA,PA2231,False,False,Unseen (<30% ID),,,False
+Q9I364,,PA1661,False,False,Unseen (<30% ID),,,False
+Q9I4K5,rhlC,PA1130,False,False,Unseen (<30% ID),,,False
+Q9I5T3,,PA0605,False,False,Unseen (<30% ID),,,False
+Q9I743,,PA0089,False,False,Unseen (<30% ID),,,False
+Q9I751,fha1,PA0081,False,False,Unseen (<30% ID),,,False

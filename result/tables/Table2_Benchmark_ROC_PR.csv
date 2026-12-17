@@ -1,0 +1,14 @@
+benchmark_scope,predictor,roc_auc,roc_ci_low,roc_ci_high,pr_auc,pr_ci_low,pr_ci_high
+"Global (57 proteins, 945 known sites)",CFIS_WT (PeSTo × ESM-2 × pLDDT),0.7262,0.706,0.7446,0.1809,0.1603,0.2082
+"Global (57 proteins, 945 known sites)",PeSTo Only (p_max),0.6928,0.6725,0.7111,0.1082,0.0975,0.125
+"Global (57 proteins, 945 known sites)",ESM-2 Only (WT Conservation),0.6887,0.6701,0.7081,0.1259,0.1124,0.1429
+"Global (57 proteins, 945 known sites)",AlphaFold Only (pLDDT),0.5496,0.5336,0.5665,0.0462,0.0444,0.0484
+"Ligand_Active_Sites (40 proteins, 332 pos)",CFIS_WT,0.8973,0.8786,0.9169,0.286,0.246,0.3379
+"Ligand_Active_Sites (40 proteins, 332 pos)",PeSTo,0.8863,0.8683,0.9052,0.2611,0.2233,0.3072
+"Ligand_Active_Sites (40 proteins, 332 pos)",ESM2,0.8238,0.7967,0.8496,0.1534,0.1289,0.1867
+"Metal_Ion_Sites (21 proteins, 97 pos)",CFIS_WT,0.9418,0.8967,0.9775,0.554,0.4488,0.6655
+"Metal_Ion_Sites (21 proteins, 97 pos)",PeSTo,0.9385,0.8897,0.9769,0.5745,0.4814,0.6775
+"Metal_Ion_Sites (21 proteins, 97 pos)",ESM2,0.8573,0.8112,0.9027,0.1013,0.0765,0.1434
+"DNA_Binding_Sites (13 proteins, 520 pos)",CFIS_WT,0.7489,0.7243,0.7713,0.43,0.3914,0.4716
+"DNA_Binding_Sites (13 proteins, 520 pos)",PeSTo,0.7348,0.7098,0.7577,0.3946,0.3557,0.4353
+"DNA_Binding_Sites (13 proteins, 520 pos)",ESM2,0.6193,0.594,0.6432,0.2007,0.187,0.2187

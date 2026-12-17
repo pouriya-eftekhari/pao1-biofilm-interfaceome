@@ -1,0 +1,9 @@
+uniprot_id,locus_tag,gene_name,protein_name,pathways,reviewed,length,mean_plddt,exclusion_stage,exclusion_reason
+Q9I696,PA0413,chpA,Chemotaxis protein CheA,pae02025,False,2472,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9I2M3,PA1874,,BapA prefix-like domain-containing protein,pae02024,False,2468,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9I1B8,PA2361,,Type VI secretion system component TssM1 N-terminal domain-containing protein,pae02025,False,1271,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9HZE5,PA3063,pelB,PelB,pae02025,False,1193,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9I356,PA1669,,Type VI secretion system membrane subunit TssM,pae02025,False,1175,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9I758,PA0074,ppkA,non-specific serine/threonine protein kinase,pae02025,False,1032,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9HWH4,PA4207,mexI,Probable Resistance-Nodulation-Cell Division (RND) efflux transporter,pae02024,False,1029,,"Length Filter (outside 50-1,022 aa)","Sequence length > 1,022 aa (exceeds ESM-2 1,024-token window)"
+Q9HV52,PA4747,secG,Protein-export membrane protein SecG,pae02024,True,129,64.47,Structural QC (AlphaFold pLDDT),Global mean pLDDT < 70.0

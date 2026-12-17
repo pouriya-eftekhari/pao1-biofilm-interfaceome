@@ -1,0 +1,175 @@
+uniprot_id,locus_tag,gene_name,protein_name,pathways,length,human_uniprot,human_gene,pident,qcov_pct,evalue,human_offtarget_risk,essentiality_class,housekeeping_pathway
+Q9I757,PA0075,pppA,PppA,pae02025,242,Q8WY54,PPM1E,26.4,95.9,0.00011,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9I756,PA0076,,Type VI secretion system-associated protein TagF,pae02025,226,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I753,PA0079,tssK1,Type VI secretion system baseplate component TssK1,pae02025,444,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I751,PA0081,fha1,Fha1,pae02025,497,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I750,PA0082,tssA1,Type VI secretion system component TssA1,pae02025,344,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I749,PA0083,tssB1,Type VI secretion system sheath protein TssB1,pae02025,172,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I748,PA0084,tssC1,Type VI secretion system sheath protein TssC1,pae02025,498,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I747,PA0085,hcp1,Protein hcp1,pae02025,162,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I743,PA0089,,Type VI secretion system baseplate subunit TssG,pae02025,348,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I742,PA0090,clpV1,AAA+ ATPase ClpV1,pae02025,902,Q9H078,CLPB,30.8,33.0,8.75e-39,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9I6W3,PA0169,,diguanylate cyclase,pae02025,235,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I6R6,PA0222,,Gamma-aminobutyric acid-binding protein,pae02024,352,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I6L5,PA0275,,Probable transcriptional regulator,pae02024;pae02025,228,P29973,CNGA1,25.2,49.6,0.00013,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9I6C1,PA0373,ftsY,Signal recognition particle receptor FtsY,pae02024,455,P61011,SRP54,33.1,60.2,8.390000000000001e-35,Moderate (30-40% ID),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+P46384,PA0408,pilG,Protein PilG,pae02025,135,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P43501,PA0409,pilH,Protein PilH,pae02025,121,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P43502,PA0410,pilI,Protein PilI,pae02025,178,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P42257,PA0411,pilJ,Protein PilJ,pae02025,682,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+G3XD95,PA0415,chpC,Probable chemotaxis protein,pae02025,168,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q51487,PA0427,oprM,Outer membrane protein OprM,pae02024,485,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I5T6,PA0602,,Probable binding protein component of ABC transporter,pae02024,344,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I5T5,PA0603,potA,Spermidine/putrescine import ATP-binding protein PotA,pae02024,369,Q86UQ4,ABCA13,31.3,62.3,1.92e-27,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9I5T4,PA0604,,Probable binding protein component of ABC transporter,pae02024,348,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I5T3,PA0605,,Probable permease of ABC transporter,pae02024,415,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I5T2,PA0606,,Probable permease of ABC transporter,pae02024,276,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P20580,PA0609,trpE,Anthranilate synthase component 1,pae02024;pae02025,492,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P20576,PA0649,trpG,Anthranilate synthase component 2,pae02024;pae02025,201,P27708,CAD,28.0,88.6,2.8e-09,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+P55222,PA0652,vfr,cAMP-activated global transcriptional regulator Vfr,pae02024;pae02025,214,Q9H252,KCNH6,34.1,37.9,6.37e-05,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9I5L9,PA0709,,ABM domain-containing protein,pae02024,98,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P06200,PA0844,plcH,Hemolytic phospholipase C,pae02024,730,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+O69078,PA0905,csrA,Translational regulator CsrA,pae02025,61,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+G3XD98,PA0928,gacS,histidine kinase,pae02025,925,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I4X3,PA0996,pqsA,Anthranilate--CoA ligase,pae02024;pae02025,517,Q08AH3,ACSM2A,26.1,89.4,7.7e-29,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9I4X2,PA0997,pqsB,2-heptyl-4(1H)-quinolone synthase subunit PqsB,pae02024;pae02025,283,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I4X1,PA0998,pqsC,2-heptyl-4(1H)-quinolone synthase subunit PqsC,pae02024;pae02025,348,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P20582,PA0999,pqsD,Anthraniloyl-CoA anthraniloyltransferase,pae02024;pae02025,337,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P20581,PA1000,pqsE,2-aminobenzoylacetyl-CoA thioesterase,pae02024;pae02025,301,Q68D91,MBLAC2,29.4,51.2,0.000358,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+P09785,PA1001,phnA,"Anthranilate synthase component 1, pyocyanine specific",pae02024;pae02025,530,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P09786,PA1002,phnB,"Anthranilate synthase component 2, pyocyanine specific",pae02024;pae02025,200,P49915,GMPS,29.8,76.0,2.35e-09,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9I4X0,PA1003,mvfR,Multiple virulence factor regulator MvfR,pae02024;pae02025,332,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P21630,PA1070,braG,High-affinity branched-chain amino acid transport ATP-binding protein BraG,pae02024,233,O94911,ABCA8,32.0,85.4,8.65e-23,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+P21629,PA1071,braF,High-affinity branched-chain amino acid transport ATP-binding protein BraF,pae02024,255,Q86UK0,ABCA12,28.6,91.8,1.52e-24,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+P21628,PA1072,braE,High-affinity branched-chain amino acid transport system permease protein BraE,pae02024,417,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P21627,PA1073,braD,High-affinity branched-chain amino acid transport system permease protein BraD,pae02024,307,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P21175,PA1074,braC,"Leucine-, isoleucine-, valine-, threonine-, and alanine-binding protein",pae02024,373,O75899,GABBR2,24.3,77.2,2.53e-05,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+G3XCV0,PA1097,fleQ,Transcriptional regulator FleQ,pae02025,490,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I4M8,PA1107,,diguanylate cyclase,pae02025,398,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I4L5,PA1120,tpbB,Diguanylate cyclase TpbB,pae02025,435,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I4K5,PA1130,rhlC,Rhamnosyltransferase 2,pae02024;pae02025,325,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I4J9,PA1136,,Probable transcriptional regulator,pae02024,243,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P25084,PA1430,lasR,Transcriptional activator protein LasR,pae02024;pae02025,239,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P33883,PA1432,lasI,Acyl-homoserine-lactone synthase,pae02024;pae02025,201,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P29248,PA1455,fliA,RNA polymerase sigma factor FliA,pae02025,247,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I3B1,PA1611,,Sensory/regulatory protein RpfC,pae02025,651,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I3A5,PA1617,,Probable AMP-binding enzyme,pae02024,555,Q9ULC5,ACSL5,27.9,92.1,6.76e-53,Low (<30% ID/cov),Housekeeping / Export Pathway,Fatty acid biosynthesis
+Q9I388,PA1637,kdpE,Two-component response regulator KdpE,pae02024,230,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I368,PA1657,,Type VI secretion system contractile sheath small subunit,pae02025,168,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I367,PA1658,,Type VI secretion system contractile sheath large subunit,pae02025,491,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I364,PA1661,,Type VI secretion system baseplate subunit TssG,pae02025,335,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I363,PA1662,,Probable ClpA/B-type protease,pae02025,877,Q9H078,CLPB,35.8,25.9,5.79e-40,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9I358,PA1667,,Type VI secretion system baseplate subunit TssK,pae02025,443,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I355,PA1670,stp1,Serine/threonine phosphoprotein phosphatase Stp1,pae02025,242,Q8N3J5,PPM1K,26.3,91.7,0.000299,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+P26993,PA1713,exsA,HTH-type transcriptional regulator ExsA,pae02025,278,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I310,PA1727,mucR,Bifunctional diguanylate cyclase/cyclic di-GMP phosphodiesterase MucR,pae02025,685,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I2Y7,PA1750,,Phospho-2-dehydro-3-deoxyheptonate aldolase,pae02024,358,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P14789,PA1871,lasA,Protease LasA,pae02024,418,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I2J9,PA1899,phzA2,Phenazine biosynthesis protein PhzA2,pae02024,162,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9S508,PA1900,phzB2,Phenazine biosynthesis protein PhzB2,pae02024,162,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P0DPC1,PA1902,phzD2,Phenazine biosynthesis protein PhzD2,pae02024,207,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q820A5,PA1905,phzG2,Probable pyridoxamine 5'-phosphate oxidase,pae02024,215,Q9NVS9,PNPO,32.2,91.2,2.05e-28,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9I2C9,PA1976,ercS',histidine kinase,pae02025,881,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N8,PA2231,pslA,PslA,pae02025,478,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N7,PA2232,pslB,Alginate biosynthesis protein AlgA,pae02025,488,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N6,PA2233,pslC,"dTDP-Rha:alpha-D-Gal-diphosphoundecaprenol alpha-1,3-rhamnosyltransferase",pae02025,303,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N5,PA2234,pslD,PslD,pae02025,256,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N4,PA2235,pslE,PslE,pae02025,662,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N3,PA2236,pslF,PslF,pae02025,395,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N2,PA2237,pslG,PslG,pae02025,442,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N1,PA2238,pslH,PslH,pae02025,402,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1N0,PA2239,pslI,PslI,pae02025,367,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1M9,PA2240,pslJ,PslJ,pae02025,478,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1M8,PA2241,pslK,PslL,pae02025,469,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1M7,PA2242,pslL,Acyltransferase 3 domain-containing protein,pae02025,355,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1B9,PA2360,,ImpA N-terminal domain-containing protein,pae02025,366,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1B6,PA2363,,Type VI secretion system baseplate subunit TssK,pae02025,443,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1B4,PA2365,,Type VI secretion system contractile sheath small subunit,pae02025,181,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1B3,PA2366,,Uricase PuuD,pae02025,494,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1B2,PA2367,,Type VI secretion system effector Hcp domain-containing protein,pae02025,165,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1A9,PA2370,,Type VI secretion system baseplate subunit TssG,pae02025,338,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I1A8,PA2371,,Probable ClpA/B-type protease,pae02025,849,Q9H078,CLPB,30.5,31.6,2.43e-33,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9I189,PA2391,opmQ,Pyoverdine export outer membrane protein OpmQ,pae02024,474,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I103,PA2479,,Probable two-component response regulator,pae02024,226,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I102,PA2480,,histidine kinase,pae02024,440,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I0V8,PA2525,,Probable outer membrane protein,pae02024,498,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I0R6,PA2569,,Secreted protein,pae02024;pae02025,113,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q05097,PA2570,lecA,PA-I galactophilic lectin,pae02024;pae02025,122,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q51373,PA2586,gacA,Response regulator GacA,pae02025,214,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I0Q0,PA2587,pqsH,2-heptyl-3-hydroxy-4(1H)-quinolone synthase,pae02024;pae02025,382,Q9Y2Z9,COQ6,28.9,45.5,0.000126,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9I019,PA2824,,histidine kinase,pae02025,786,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9I000,PA2843,,Phospho-2-dehydro-3-deoxyheptonate aldolase,pae02024,448,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZQ4,PA2943,,Phospho-2-dehydro-3-deoxyheptonate aldolase,pae02024,364,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZF0,PA3058,pelG,PelG,pae02025,456,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZE9,PA3059,pelF,PelF,pae02025,507,P37287,PIGA,29.0,32.5,3.86e-06,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9HZE8,PA3060,pelE,PelE,pae02025,329,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZE7,PA3061,pelD,PelD,pae02025,455,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZE6,PA3062,pelC,PelC,pae02025,172,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZE4,PA3064,pelA,PelA,pae02025,948,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HZ23,PA3217,cyaB,CyaB,pae02025,463,O60266,ADCY3,25.1,49.9,1.48e-15,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9HYZ0,PA3250,,ABC transporter substrate-binding protein,pae02024,352,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYY8,PA3252,,Probable permease of ABC transporter,pae02024,279,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYY7,PA3253,,Probable permease of ABC transporter,pae02024,265,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYY6,PA3254,,Probable ATP-binding component of ABC transporter,pae02024,331,Q9NRK6,ABCB10,32.4,64.0,1.06e-23,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9HYU4,PA3299,fadD1,Long-chain-fatty-acid--CoA ligase,pae02024,562,Q96CM8,ACSF2,29.5,93.4,6.5e-53,Low (<30% ID/cov),Housekeeping / Export Pathway,Fatty acid biosynthesis
+Q9HYU3,PA3300,fadD2,Long-chain-fatty-acid--CoA ligase,pae02024,562,Q96CM8,ACSF2,30.9,95.6,9.64e-64,Moderate (30-40% ID),Housekeeping / Export Pathway,Fatty acid biosynthesis
+P15713,PA3319,plcN,Non-hemolytic phospholipase C,pae02024,692,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYS5,PA3320,,DMT family transporter,pae02024,151,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYQ0,PA3345,,HPt domain-containing protein,pae02025,116,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYP9,PA3346,,Probable two-component response regulator,pae02025,571,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYP8,PA3347,,STAS domain-containing protein,pae02025,101,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYP5,PA3351,flgM,Negative regulator of flagellin synthesis,pae02025,107,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYN5,PA3361,lecB,Fucose-binding lectin PA-IIL,pae02024,115,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P27017,PA3364,amiC,Aliphatic amidase expression-regulating protein,pae02024,385,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYE4,PA3462,,histidine kinase,pae02025,919,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P54291,PA3476,rhlI,Acyl-homoserine-lactone synthase,pae02024;pae02025,201,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P54292,PA3477,rhlR,HTH-type quorum-sensing regulator RhlR,pae02024;pae02025,241,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HYD1,PA3478,rhlB,Rhamnosyltransferase chain B,pae02024;pae02025,426,P22310,UGT1A4,26.3,42.5,5.92e-07,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q51559,PA3479,rhlA,3-(3-hydroxydecanoyloxy)decanoate synthase,pae02024;pae02025,295,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HY69,PA3542,alg44,Mannuronan synthase,pae02025,389,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P07874,PA3551,algA,Alginate biosynthesis protein AlgA,pae02025,481,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HXT9,PA3702,wspR,diguanylate cyclase,pae02025,347,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HXT7,PA3704,wspE,Chemotaxis protein CheA,pae02025,769,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HXT6,PA3705,wspD,Chemotaxis protein CheW,pae02025,229,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HXT4,PA3707,wspB,CheW-like domain-containing protein,pae02025,171,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HXT3,PA3708,wspA,Probable chemotaxis transducer,pae02025,542,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P14756,PA3724,lasB,Elastase,pae02024,498,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HXP8,PA3746,ffh,Signal recognition particle protein,pae02024,457,P61011,SRP54,32.4,96.7,2.89e-65,Moderate (30-40% ID),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+Q9HXI0,PA3822,,Sec translocon accessory complex subunit YajC,pae02024,112,None,—,0.0,0.0,,None (E>1e-3),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+Q9HXB9,PA3894,,Probable outer membrane protein,pae02024,496,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HX42,PA3974,ladS,histidine kinase,pae02025,795,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HWY1,PA4047,ribA,GTP cyclohydrolase-2,pae02024,205,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HWX2,PA4056,ribD,Riboflavin biosynthesis protein RibD,pae02024,373,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HWH5,PA4206,mexH,Probable Resistance-Nodulation-Cell Division (RND) efflux membrane fusion protein,pae02024,370,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HWH1,PA4210,phzA1,Phenazine biosynthesis protein PhzA1,pae02024,162,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+O69753,PA4211,phzB1,Phenazine biosynthesis protein PhzB1,pae02024,162,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q7DC82,PA4212,phzC1,Phospho-2-dehydro-3-deoxyheptonate aldolase,pae02024,405,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+P0DPB9,PA4213,phzD1,Phenazine biosynthesis protein PhzD1,pae02024,207,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q7DC81,PA4214,phzE1,anthranilate synthase,pae02024,627,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+O69754,PA4215,phzF1,"Trans-2,3-dihydro-3-hydroxyanthranilate isomerase",pae02024,278,P30039,PBLD,28.0,79.1,7.62e-11,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+G3XCV4,PA4216,phzG1,Probable pyridoxamine 5'-phosphate oxidase,pae02024,214,Q9NVS9,PNPO,32.2,91.6,2.4799999999999998e-28,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9HWF5,PA4243,secY,Protein translocase subunit SecY,pae02024,442,None,—,0.0,0.0,,None (E>1e-3),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+Q9HWC3,PA4276,secE,Protein translocase subunit SecE,pae02024,122,None,—,0.0,0.0,,None (E>1e-3),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+Q9HW35,PA4367,bifA,cyclic-guanylate-specific phosphodiesterase,pae02025,687,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9LCT3,PA4403,secA,Protein translocase subunit SecA,pae02024,916,None,—,0.0,0.0,,None (E>1e-3),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+Q9HV32,PA4776,pmrA,Response regulator protein PmrA,pae02024,221,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HV31,PA4777,pmrB,Sensor protein kinase PmrB,pae02024,477,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HV05,PA4804,,Probable amino acid permease,pae02024,465,Q9UPY5,SLC7A11,24.0,61.9,2.12e-08,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9HUZ5,PA4815,,DMT family transporter,pae02024,149,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUV7,PA4856,retS,histidine kinase,pae02025,942,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUQ4,PA4909,,High-affinity branched-chain amino acid transport ATP-binding protein,pae02024,238,Q2M3G0,ABCB5,30.9,94.5,6.199999999999999e-24,Moderate (30-40% ID),Non-essential / Anti-virulence,—
+Q9HUQ3,PA4910,,Branched chain amino acid ABC transporter ATP binding protein,pae02024,290,Q86UQ4,ABCA13,27.3,87.6,2.39e-18,Low (<30% ID/cov),Non-essential / Anti-virulence,—
+Q9HUQ2,PA4911,,Probable permease of ABC branched-chain amino acid transporter,pae02024,425,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUQ1,PA4912,,Branched chain amino acid ABC transporter membrane protein,pae02024,304,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUQ0,PA4913,,Amino acid binding protein,pae02024,374,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUM0,PA4944,hfq,RNA-binding protein Hfq,pae02024,82,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUK7,PA4958,fimW,Cyclic-di-GMP receptor FimW,pae02025,607,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUK6,PA4959,fimX,FimX,pae02025,691,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUJ6,PA4969,cpdA,"Cyclic AMP (cAMP) Phosphodiesterase, CpdA",pae02025,272,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HUI0,PA4985,,ABC transporter substrate-binding protein,pae02024,363,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HU56,PA5128,secB,Protein-export protein SecB,pae02024,163,None,—,0.0,0.0,,None (E>1e-3),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
+Q9HU26,PA5158,,Probable outer membrane protein,pae02024,492,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HI36,PA5267,hcpA,Major exported protein,pae02025,172,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HTB7,PA5452,wbpW,Alginate biosynthesis protein AlgA,pae02025,479,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HT74,PA5499,np20,Transcriptional regulator np20,pae02024,167,None,—,0.0,0.0,,None (E>1e-3),Non-essential / Anti-virulence,—
+Q9HT06,PA5568,yidC,Membrane protein insertase YidC,pae02024,578,Q15070,OXA1L,28.3,31.8,1.56e-11,Low (<30% ID/cov),Housekeeping / Export Pathway,Protein export (Sec/SRP/YidC)
