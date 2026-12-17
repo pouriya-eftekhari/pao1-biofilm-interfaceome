@@ -142,10 +142,9 @@ If you use this codebase, methodology, or curated dataset in your research, plea
   version      = {v1.0.0},
   publisher    = {Zenodo},
   url          = {https://github.com/pouriya-eftekhari/pao1-biofilm-interfaceome},
-  doi          = {10.5281/zenodo.XXXXXXX}
+  doi          = {(https://doi.org/10.5281/zenodo.25308277)}
 }
 ```
-*(Replace `10.5281/zenodo.XXXXXXX` with the minted Zenodo DOI after publishing release `v1.0.0`.)*
 
 ---
 
