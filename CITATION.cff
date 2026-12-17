@@ -11,7 +11,7 @@ url: "https://doi.org/10.5281/zenodo.25308277"
 authors:
   - family-names: "Eftekhari"
     given-names: "Pouriya"
-      orcid: "https://orcid.org/0009-0008-7240-7172"
+    orcid: "https://orcid.org/0009-0008-7240-7172"
 keywords:
   - "Pseudomonas aeruginosa"
   - "biofilm interfaceome"
