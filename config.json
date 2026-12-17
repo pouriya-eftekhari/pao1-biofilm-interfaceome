@@ -1,0 +1,34 @@
+{
+  "project_name": "PAO1_Biofilm_Interfaceome",
+  "version": "v1.0.0",
+  "created_utc": "2026-12-14T19:12:17.620348+00:00",
+  "organism": "Pseudomonas aeruginosa PAO1",
+  "kegg_pathways": [
+    "pae02025",
+    "pae02024"
+  ],
+  "qc_thresholds": {
+    "min_length": 50,
+    "max_length": 1022,
+    "min_mean_plddt": 70.0,
+    "terminal_trim_plddt": 50.0
+  },
+  "models": {
+    "geometric": "PeSTo (i_v4_1_2021-09-07_11-21, 5-channel)",
+    "evolutionary": "facebook/esm2_t33_650M_UR50D"
+  },
+  "paths": {
+    "scripts": "scripts",
+    "data_01_metadata": "data/01_metadata",
+    "data_02_pdb_raw": "data/02_pdb_raw",
+    "data_03_pdb_clean": "data/03_pdb_clean",
+    "outputs_01_pesto": "outputs/01_pesto",
+    "outputs_02_esm2": "outputs/02_esm2",
+    "outputs_03_cfis": "outputs/03_cfis",
+    "outputs_04_revision": "outputs/04_revision",
+    "results_figures": "results/figures",
+    "results_tables": "results/tables",
+    "results_pymol_structures": "results/pymol_structures",
+    "manuscript": "manuscript"
+  }
+}

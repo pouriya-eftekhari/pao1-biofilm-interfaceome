@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or curated dataset, please cite it using the metadata below."
+title: "PAO1 Biofilm Interfaceome: Integrative Geometric and Evolutionary Mapping Using PeSTo and ESM-2"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: "MIT"
+repository-code: "https://github.com/pouriya-eftekhari/pao1-biofilm-interfaceome"
+authors:
+  - family-names: "Eftekhari"
+    given-names: "Pouriya"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # Uncomment and add your ORCID before release
+keywords:
+  - "Pseudomonas aeruginosa"
+  - "biofilm interfaceome"
+  - "PeSTo"
+  - "ESM-2"
+  - "AlphaFold"
+  - "anti-virulence drug discovery"
+  - "structural proteomics"
+  - "fpocket"
