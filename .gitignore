@@ -1,0 +1,30 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Upstream biological databases & raw structural caches (DO NOT redistribute)
+data/01_metadata/kegg_raw*
+data/01_metadata/uniprot_raw*
+data/02_pdb_raw/
+data/03_pdb_clean/
+outputs/04_revision/pdb_assemblies_cache/
+*.pdb
+*.cif
+*.cif.gz
+*.fasta
+*.faa
+*.pin
+*.phr
+*.psq
+
+# Large binary / intermediate files & local tool binaries
+*.parquet
+*.pt
+*.pth
+p2rank_*/
+fpocket_env/
+/tmp/

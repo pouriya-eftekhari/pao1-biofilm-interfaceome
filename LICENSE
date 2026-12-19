@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Pouriya Eftekhari
+Copyright (c) 2026 Pouriya Eftekhari, Maryam Mobarak Qamsari, Yunes Ghasempour Ghezelbolaghi, Hakim MohammadRassoul Jamshidi Borkhani, and Mahdi Jafari Kangi
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+Note on Upstream Biological Data:
+This MIT License applies strictly to the original source code, scripts, and
+configuration templates authored in this repository. Primary biological inputs
+and records retrieved from KEGG, UniProtKB, AlphaFold DB v6, and RCSB PDB are
+not redistributed under this license and remain governed by their respective
+upstream database terms of use.

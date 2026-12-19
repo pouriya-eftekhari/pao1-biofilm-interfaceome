@@ -1,15 +1,12 @@
-# Core scientific & deep learning stack (verified on Python 3.13.18)
-torch>=2.1.0
-transformers>=4.40.0
-numpy>=1.26.0
-pandas>=2.2.0
+# Tested environment (Python 3.13)
+torch==2.14.0
+transformers==5.24.0
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+biopython==1.88
+matplotlib==3.10.0
 pyarrow>=15.0.0
-scipy>=1.13.0
-scikit-learn>=1.5.0
-biopython>=1.84
-matplotlib>=3.9.0
-openpyxl>=3.1.2
+openpyxl>=3.1.0
 requests>=2.31.0
-tqdm>=4.66.0
-pillow>=10.0.0
-python-docx>=1.1.0
