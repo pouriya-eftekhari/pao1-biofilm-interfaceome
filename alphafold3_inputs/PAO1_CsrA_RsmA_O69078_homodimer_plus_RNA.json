@@ -1,0 +1,20 @@
+[
+  {
+    "name": "PAO1_CsrA_RsmA_O69078_homodimer_plus_RNA",
+    "modelSeeds": [],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MLILTRRVGETLMVGDDVTVTVLGVKGNQVRIGVNAPKEVAVHREEIYQRIQKEKDQEPNH",
+          "count": 2
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "ACAGGAGGU",
+          "count": 2
+        }
+      }
+    ]
+  }
+]
