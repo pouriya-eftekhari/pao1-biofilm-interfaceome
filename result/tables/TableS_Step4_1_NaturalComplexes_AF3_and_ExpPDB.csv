@@ -1,0 +1,6 @@
+target,uniprot_id,exp_pdb_id,pdb_homolog_source,seq_id_pct,core_fold_ca_rmsd_A,core_aligned_res,partner_interface,matched_channel,n_exp_contacts_4_5A,recovered_p05,recovered_p07,contact_median_wcfis,protein_median_wcfis
+PqsH,Q9I0Q0,2X3N,P. aeruginosa PqsL homolog (FAD holo),27.4,1.36,130,FAD_cofactor,ligand,34,27,25,0.607,0.03
+CsrA/RsmA,O69078,2MF0,P. protegens CsrA1/RsmA homolog (RNA holo),69.0,0.7,53,RNA_binding,dna_rna,23,23,23,0.337,0.269
+CsrA/RsmA,O69078,2MF0,P. protegens CsrA1/RsmA homolog (RNA holo),69.0,0.7,53,Homodimer_PPI,protein,38,38,37,0.969,0.955
+PhzE1,Q7DC81,3R75,B. lata PhzE domain-swapped homodimer (BEZ+PYR+MG),56.8,0.93,364,Mg2_catalytic_site,ion,11,11,8,0.775,0.122
+PhzE1,Q7DC81,3R75,B. lata PhzE domain-swapped homodimer (BEZ+PYR+MG),56.8,0.93,364,Benzoate_Pyruvate_site,ligand,20,20,20,0.772,0.066

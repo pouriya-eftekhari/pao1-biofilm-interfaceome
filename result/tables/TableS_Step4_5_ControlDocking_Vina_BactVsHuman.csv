@@ -1,0 +1,5 @@
+Target_Pair,PAO1_Gene,Human_Homolog,Ligand_Probe,Box_Size_A,PAO1_dG_mean_kcal,PAO1_dG_sd,PAO1_dG_best,Human_dG_mean_kcal,Human_dG_sd,Human_dG_best,ddG_Bact_minus_Hum_kcal,Pose_MinDist_Core_A,Pose_MinDist_Handles_A
+phzE1_vs_Human_P27708,phzE1,P27708,Chorismate (natural substrate),22.0,-7.33,0.01,-7.34,-5.28,0.04,-5.32,-2.06,3.12,3.12
+pelA_vs_Human_P52849,pelA,P52849,GalNAc (Pel matrix substrate),22.0,-6.15,0.01,-6.16,-5.2,0.0,-5.2,-0.95,2.8,2.8
+rhlB_vs_Human_O75310,rhlB,O75310,dTDP-L-rhamnose (natural donor),24.0,-10.0,0.02,-10.01,-9.53,0.0,-9.53,-0.47,2.8,4.16
+PqsH_PositiveControl,PqsH,Control_Only,HHQ (natural substrate),22.0,-6.21,0.1,-6.3,,,,,3.51,

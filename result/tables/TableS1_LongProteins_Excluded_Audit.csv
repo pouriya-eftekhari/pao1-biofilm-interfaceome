@@ -1,0 +1,8 @@
+gene,locus,length_aa,included_in_v2
+chpA,PA0413,2472,False
+PA1874,PA1874,2468,False
+tssM1,PA2361,1271,False
+pelB,PA3063,1193,False
+tssM,PA1669,1175,False
+ppkA,PA0074,1032,False
+mexI,PA4207,1029,False

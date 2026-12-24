@@ -1,0 +1,7 @@
+control_name,uniprot_id,locus_tag,biological_role,n_subpockets_10A,top_subpatch_id,top_channel,top_mean_wcfis,top_mean_delta_func,max_p2rank_prob,max_fpocket_drug,curated_known_res,known_res_recovered_p07,invivo_cf_cpm,invivo_cf_pct,invivo_regions_of_5,log2fc_invivo_vs_invitro
+LasR,P25084,PA1430,Classic QS Master Regulator (3-oxo-C12-HSL),14,P25084_carb_S1,carb,0.864,0.452,0.888,0.771,30,19,434.68,92.6,5,-0.56
+PqsR/MvfR,Q9I4X0,PA1003,Classic PQS/HHQ Receptor (Anti-Virulence Benchmark),13,Q9I4X0_ion_S1,ion,0.746,-0.117,0.343,0.217,20,15,36.31,47.7,5,-0.5
+PqsD,P20582,PA0999,Classic HHQ Biosynthesis Synthase,11,P20582_carb_S1,carb,0.704,0.475,0.847,0.957,10,0,3.3,7.6,4,-0.7
+PqsH,Q9I0Q0,PA2587,FAD-Dependent HHQ Monooxygenase (Flagship),22,Q9I0Q0_carb_S1,carb,0.849,0.638,0.979,0.952,0,0,19.75,34.8,5,-0.23
+MucR,Q9I310,PA1727,Bifunctional GGDEF-EAL c-di-GMP Regulator,40,Q9I310_ion_S1,ion,0.934,0.601,0.438,0.943,13,9,48.8,54.3,5,-0.48
+CsrA/RsmA,O69078,PA0905,Post-Transcriptional RNA-Binding Regulator,12,O69078_dna_rna_S1,dna_rna,0.547,0.623,0.022,0.091,0,0,5635.37,99.8,5,0.65

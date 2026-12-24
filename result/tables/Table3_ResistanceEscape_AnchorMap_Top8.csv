@@ -1,0 +1,9 @@
+subpatch_id,uniprot_id,gene_label,locus_tag,channel,tier,n_residues,total_substitutions,escape_prone_pct,func_lock_pct,dual_lock_pct,n_anchor_residues,anchor_residues
+Q9I1N8_carb_S1,Q9I1N8,pslA,PA2231,carb,Tier_1A_HumanClean_Druggable,3,57,0.0,61.4,38.6,3,"K336,D373,E374"
+Q9I1M7_lipid_S1,Q9I1M7,pslL,PA2242,lipid,Tier_1A_HumanClean_Druggable,3,57,7.0,40.4,50.9,1,L280
+Q9HI36_protein_S3,Q9HI36,hcpA,PA5267,protein,Tier_1A_HumanClean_Druggable,3,57,0.0,52.6,47.4,3,"S163,D164,W166"
+Q9I748_protein_S8,Q9I748,tssC1,PA0084,protein,Tier_1A_HumanClean_Druggable,6,114,3.5,6.1,88.6,6,"V164,G165,D166,Y167,Y284,A287"
+Q9HZE4_carb_S1,Q9HZE4,pelA,PA3064,carb,Tier_1B_SelectivityHandle_Candidate,3,57,0.0,26.3,73.7,3,"D528,D530,H761"
+Q7DC81_ion_S1,Q7DC81,phzE1,PA4214,ion,Tier_1B_SelectivityHandle_Candidate,3,57,0.0,73.7,26.3,3,"T364,E374,E377"
+Q9HZF0_lipid_S22,Q9HZF0,pelG,PA3058,lipid,Tier_1B_SelectivityHandle_Candidate,4,76,0.0,56.6,43.4,4,"M285,F288,L289,E293"
+Q9HXT7_carb_S2,Q9HXT7,wspE,PA3704,carb,Tier_1B_SelectivityHandle_Candidate,3,57,0.0,82.5,17.5,3,"H351,N355,H359"

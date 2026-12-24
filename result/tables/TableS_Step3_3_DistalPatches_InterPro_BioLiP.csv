@@ -1,0 +1,489 @@
+subpatch_id,uniprot_id,locus_tag,gene_name,channel,n_residues,mean_wcfis,min_dist_to_known_A,mapped_pfam,mapped_interpro,has_biolip_holo,pfam_domains,interpro_entries
+Q9HYN5_protein_S2,Q9HYN5,PA3361,lecB,protein,3,0.984,16.42,True,True,True,PF07472:Fucose-binding lectin II (PA-IIL)(7-113),"IPR010907:Calcium-mediated lectin(7-113); IPR016927:Lectin, sugar-binding(1-115); IPR036684:Calcium-mediated lectin superfamily(2-115)"
+P26993_protein_S1,P26993,PA1713,exsA,protein,3,0.976,21.26,True,True,False,PF22200:ExsA N-terminal regulatory domain(31-161),"IPR054015:ExsA-like, N-terminal regulatory domain(31-161)"
+Q9I6L5_protein_S1,Q9I6L5,PA0275,,protein,4,0.972,29.82,False,True,False,,"IPR000595:Cyclic nucleotide-binding domain(16-134); IPR014710:PpnP-like, jelly roll fold(1-150); IPR018490:Cyclic nucleotide-binding domain superfamily(11-141)"
+Q9I4X1_protein_S1,Q9I4X1,PA0998,pqsC,protein,4,0.967,20.2,True,True,True,PF08545:3-Oxoacyl-[acyl-carrier-protein (ACP)] synthase III(123-200),"IPR013751:Beta-ketoacyl-[acyl-carrier-protein] synthase III, N-terminal(123-200); IPR016039:Thiolase-like(1-348)"
+P26993_protein_S2,P26993,PA1713,exsA,protein,4,0.963,22.71,True,True,False,PF22200:ExsA N-terminal regulatory domain(31-161),"IPR054015:ExsA-like, N-terminal regulatory domain(31-161)"
+Q9I4L5_protein_S1,Q9I4L5,PA1120,tpbB,protein,3,0.962,54.39,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HT74_protein_S3,Q9HT74,PA5499,np20,protein,10,0.96,23.01,True,True,False,PF01475:Ferric uptake regulator family(35-154),"IPR002481:Ferric-uptake regulator(14-165); IPR036390:Winged helix DNA-binding domain superfamily(29-159); IPR043135:Ferric-uptake regulator, C-terminal domain(106-166)"
+O69754_protein_S1,O69754,PA4215,phzF1,protein,4,0.959,19.59,True,True,False,PF02567:Phenazine biosynthesis-like protein(7-274),IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q9I4L5_protein_S2,Q9I4L5,PA1120,tpbB,protein,4,0.958,64.61,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HXT9_protein_S1,Q9HXT9,PA3702,wspR,protein,5,0.957,21.21,False,True,True,,"IPR000160:GGDEF domain(160-339); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(156-339); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+P20582_protein_S4,P20582,PA0999,pqsD,protein,8,0.954,18.84,True,True,True,PF08545:3-Oxoacyl-[acyl-carrier-protein (ACP)] synthase III(107-188),"IPR013751:Beta-ketoacyl-[acyl-carrier-protein] synthase III, N-terminal(107-188); IPR016039:Thiolase-like(1-337)"
+P20582_protein_S5,P20582,PA0999,pqsD,protein,7,0.954,20.05,False,True,True,,IPR016039:Thiolase-like(1-337)
+Q9I4L5_protein_S3,Q9I4L5,PA1120,tpbB,protein,4,0.953,76.19,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I6L5_protein_S3,Q9I6L5,PA0275,,protein,10,0.952,12.31,False,True,False,,"IPR014710:PpnP-like, jelly roll fold(1-150); IPR018490:Cyclic nucleotide-binding domain superfamily(11-141)"
+Q9I3B1_protein_S1,Q9I3B1,PA1611,,protein,4,0.949,47.68,False,False,False,,
+G3XD98_protein_S1,G3XD98,PA0928,gacS,protein,3,0.947,138.88,False,False,False,,
+Q9I4L5_protein_S4,Q9I4L5,PA1120,tpbB,protein,5,0.944,86.11,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I4L5_protein_S5,Q9I4L5,PA1120,tpbB,protein,4,0.943,43.82,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HZE7_protein_S1,Q9HZE7,PA3061,pelD,protein,8,0.943,69.98,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HXT9_protein_S2,Q9HXT9,PA3702,wspR,protein,5,0.942,13.94,True,True,True,PF00072:Response regulator receiver domain(21-134),"IPR001789:Signal transduction response regulator, receiver domain(19-137); IPR011006:CheY-like superfamily(19-151); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+Q9I4L5_protein_S6,Q9I4L5,PA1120,tpbB,protein,7,0.941,98.11,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HZE7_protein_S2,Q9HZE7,PA3061,pelD,protein,4,0.941,59.73,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9I4L5_protein_S7,Q9I4L5,PA1120,tpbB,protein,6,0.941,45.62,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I4J9_protein_S1,Q9I4J9,PA1136,,protein,6,0.94,45.65,False,True,False,,"IPR019941:Transcription regulator LuxR, chaperone HchA-associated(5-241); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(6-171)"
+Q820A5_protein_S9,Q820A5,PA1905,phzG2,protein,4,0.939,13.64,True,True,False,PF01243:Pyridoxamine 5'-phosphate oxidase(42-163),"IPR000659:Pyridoxamine 5'-phosphate oxidase(6-215); IPR011576:Pyridoxamine 5'-phosphate oxidase, N-terminal(42-163); IPR012349:FMN-binding split barrel(2-215)"
+Q9HW35_protein_S1,Q9HW35,PA4367,bifA,protein,3,0.939,164.47,False,False,False,,
+Q9I3B1_protein_S2,Q9I3B1,PA1611,,protein,4,0.939,87.28,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+G3XD98_protein_S2,G3XD98,PA0928,gacS,protein,4,0.939,134.32,False,False,False,,
+Q9I6L5_protein_S4,Q9I6L5,PA0275,,protein,5,0.939,20.33,True,True,False,PF00027:Cyclic nucleotide-binding domain(35-121),"IPR000595:Cyclic nucleotide-binding domain(16-134); IPR014710:PpnP-like, jelly roll fold(1-150); IPR018490:Cyclic nucleotide-binding domain superfamily(11-141)"
+G3XD98_protein_S3,G3XD98,PA0928,gacS,protein,4,0.938,127.04,False,False,False,,
+Q9I2Y7_protein_S1,Q9I2Y7,PA1750,,protein,3,0.934,22.66,False,True,False,,"IPR006219:DAHP synthase, class 1(4-351); IPR013785:Aldolase-type TIM barrel(2-354)"
+O69754_protein_S4,O69754,PA4215,phzF1,protein,4,0.933,15.55,True,True,False,PF02567:Phenazine biosynthesis-like protein(7-274),IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q9HT74_protein_S4,Q9HT74,PA5499,np20,protein,4,0.933,20.31,True,True,False,PF01475:Ferric uptake regulator family(35-154),"IPR002481:Ferric-uptake regulator(14-165); IPR036390:Winged helix DNA-binding domain superfamily(29-159); IPR043135:Ferric-uptake regulator, C-terminal domain(106-166)"
+Q9LCT3_protein_S1,Q9LCT3,PA4403,secA,protein,4,0.932,26.91,True,True,False,PF07516:SecA Wing and Scaffold domain(617-830),"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR011116:SecA Wing/Scaffold(617-830)"
+Q9HZ23_lipid_S1,Q9HZ23,PA3217,cyaB,lipid,9,0.93,76.39,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+P25084_protein_S1,P25084,PA1430,lasR,protein,5,0.929,12.1,True,True,True,PF03472:Autoinducer binding domain(18-160),"IPR005143:Transcription factor LuxR-like, autoinducer-binding domain(18-160); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(1-173)"
+Q9HZQ4_protein_S4,Q9HZQ4,PA2943,,protein,10,0.929,20.44,True,True,False,PF00793:DAHP synthetase I family(61-353),"IPR006218:DAHP synthetase I/KDSA(61-364); IPR006219:DAHP synthase, class 1(27-364); IPR013785:Aldolase-type TIM barrel(24-364)"
+Q9HV32_protein_S1,Q9HV32,PA4776,pmrA,protein,8,0.929,17.45,True,True,False,PF00072:Response regulator receiver domain(3-113),"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-118); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+P25084_protein_S2,P25084,PA1430,lasR,protein,3,0.927,18.0,False,True,True,,"IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(1-173)"
+P20582_protein_S7,P20582,PA0999,pqsD,protein,4,0.926,21.1,False,True,True,,IPR016039:Thiolase-like(1-337)
+Q9I4J9_protein_S2,Q9I4J9,PA1136,,protein,6,0.926,39.02,True,True,False,PF03472:Autoinducer binding domain(21-157),"IPR005143:Transcription factor LuxR-like, autoinducer-binding domain(21-157); IPR019941:Transcription regulator LuxR, chaperone HchA-associated(5-241); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(6-171)"
+Q9I4L5_protein_S8,Q9I4L5,PA1120,tpbB,protein,4,0.925,143.62,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145)
+Q9HZ23_lipid_S2,Q9HZ23,PA3217,cyaB,lipid,8,0.925,83.31,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I3B1_protein_S3,Q9I3B1,PA1611,,protein,3,0.923,64.51,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+Q9HZE7_protein_S3,Q9HZE7,PA3061,pelD,protein,6,0.923,43.49,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HXT9_protein_S3,Q9HXT9,PA3702,wspR,protein,8,0.923,17.13,False,True,True,,"IPR011006:CheY-like superfamily(19-151); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+G3XD98_protein_S4,G3XD98,PA0928,gacS,protein,3,0.922,98.14,True,True,False,PF00672:HAMP domain(189-239),IPR003660:HAMP domain(189-243)
+Q9I3B1_protein_S4,Q9I3B1,PA1611,,protein,4,0.922,69.41,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+P26993_protein_S3,P26993,PA1713,exsA,protein,5,0.921,21.51,True,True,False,PF22200:ExsA N-terminal regulatory domain(31-161),"IPR054015:ExsA-like, N-terminal regulatory domain(31-161)"
+Q9HT74_protein_S5,Q9HT74,PA5499,np20,protein,3,0.921,17.58,True,True,False,PF01475:Ferric uptake regulator family(35-154),"IPR002481:Ferric-uptake regulator(14-165); IPR036390:Winged helix DNA-binding domain superfamily(29-159); IPR043135:Ferric-uptake regulator, C-terminal domain(106-166)"
+G3XD98_protein_S6,G3XD98,PA0928,gacS,protein,4,0.92,32.23,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+G3XD98_protein_S5,G3XD98,PA0928,gacS,protein,3,0.92,53.61,False,False,False,,
+Q9I742_protein_S1,Q9I742,PA0090,clpV1,protein,6,0.919,45.67,False,True,False,,"IPR017729:AAA+ ATPase ClpV1(13-888); IPR027417:P-loop containing nucleoside triphosphate hydrolase(183-579); IPR041546:ClpA/ClpB, AAA lid domain(373-468)"
+Q9HZE7_protein_S4,Q9HZE7,PA3061,pelD,protein,3,0.918,78.38,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HZQ4_protein_S6,Q9HZQ4,PA2943,,protein,6,0.918,19.11,False,True,False,,"IPR006219:DAHP synthase, class 1(27-364); IPR013785:Aldolase-type TIM barrel(24-364)"
+Q9HXP8_protein_S1,Q9HXP8,PA3746,ffh,protein,3,0.918,33.96,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9HXT9_protein_S5,Q9HXT9,PA3702,wspR,protein,6,0.917,14.86,False,True,True,,"IPR000160:GGDEF domain(160-339); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(156-339); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+G3XD98_protein_S7,G3XD98,PA0928,gacS,protein,7,0.916,87.14,True,True,False,PF00672:HAMP domain(189-239),IPR003660:HAMP domain(189-243)
+Q9HZ23_protein_S1,Q9HZ23,PA3217,cyaB,protein,9,0.915,31.69,False,False,False,,
+Q9I4L5_protein_S9,Q9I4L5,PA1120,tpbB,protein,7,0.914,92.22,False,False,False,,
+Q9I4X1_protein_S5,Q9I4X1,PA0998,pqsC,protein,6,0.913,17.4,False,True,True,,IPR016039:Thiolase-like(1-348)
+Q9I3B1_protein_S5,Q9I3B1,PA1611,,protein,3,0.913,74.81,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+Q9HW35_protein_S2,Q9HW35,PA4367,bifA,protein,7,0.911,72.92,False,False,False,,
+Q9HV32_protein_S2,Q9HV32,PA4776,pmrA,protein,9,0.911,14.48,True,True,False,PF00072:Response regulator receiver domain(3-113),"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-118); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9I3B1_protein_S6,Q9I3B1,PA1611,,protein,5,0.91,96.51,False,False,False,,
+Q9I4L5_protein_S10,Q9I4L5,PA1120,tpbB,protein,4,0.91,59.16,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+G3XD98_protein_S8,G3XD98,PA0928,gacS,protein,6,0.909,32.57,True,True,False,PF01627:Hpt domain(826-907),"IPR008207:Signal transduction histidine kinase, phosphotransfer (Hpt) domain(817-913); IPR036641:HPT domain superfamily(764-918)"
+Q9I103_ion_S1,Q9I103,PA2479,,ion,7,0.908,16.14,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-172); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+G3XD98_protein_S9,G3XD98,PA0928,gacS,protein,5,0.908,109.74,False,False,False,,
+Q9HZ23_protein_S2,Q9HZ23,PA3217,cyaB,protein,6,0.908,43.11,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I4L5_protein_S11,Q9I4L5,PA1120,tpbB,protein,5,0.907,104.59,False,False,False,,
+Q7DC81_carb_S1,Q7DC81,PA4214,phzE1,carb,7,0.906,16.5,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q9HWY1_protein_S4,Q9HWY1,PA4047,ribA,protein,4,0.906,17.07,True,True,False,PF00925:GTP cyclohydrolase II(8-170),"IPR000926:GTP cyclohydrolase II, RibA(1-196); IPR032677:GTP cyclohydrolase II(8-170); IPR036144:GTP cyclohydrolase II superfamily(2-172)"
+Q9HXT9_protein_S6,Q9HXT9,PA3702,wspR,protein,5,0.906,15.83,True,True,True,PF00072:Response regulator receiver domain(21-134),"IPR001789:Signal transduction response regulator, receiver domain(19-137); IPR011006:CheY-like superfamily(19-151); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+G3XD98_protein_S10,G3XD98,PA0928,gacS,protein,6,0.906,102.9,True,True,False,PF00672:HAMP domain(189-239),IPR003660:HAMP domain(189-243)
+Q9I3B1_protein_S7,Q9I3B1,PA1611,,protein,6,0.905,25.76,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR005467:Histidine kinase domain(272-494); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9I3B1_protein_S8,Q9I3B1,PA1611,,protein,4,0.904,59.78,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+G3XD98_protein_S11,G3XD98,PA0928,gacS,protein,3,0.903,178.52,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9I4J9_protein_S3,Q9I4J9,PA1136,,protein,4,0.903,28.39,False,True,False,,"IPR019941:Transcription regulator LuxR, chaperone HchA-associated(5-241); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(6-171)"
+P21629_protein_S1,P21629,PA1071,braF,protein,3,0.903,26.04,True,True,False,PF00005:ABC transporter(22-181),"IPR003439:ABC transporter-like, ATP-binding domain(6-254); IPR003593:AAA+ ATPase domain(30-231); IPR027417:P-loop containing nucleoside triphosphate hydrolase(4-254)"
+G3XD98_protein_S12,G3XD98,PA0928,gacS,protein,6,0.902,125.56,False,False,False,,
+Q9HXP8_protein_S2,Q9HXP8,PA3746,ffh,protein,3,0.901,24.03,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+G3XD98_protein_S14,G3XD98,PA0928,gacS,protein,6,0.9,20.37,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+Q9I3B1_protein_S9,Q9I3B1,PA1611,,protein,4,0.9,16.96,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR005467:Histidine kinase domain(272-494); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9HZ23_lipid_S3,Q9HZ23,PA3217,cyaB,lipid,6,0.9,84.32,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108)
+G3XD98_protein_S13,G3XD98,PA0928,gacS,protein,10,0.9,110.61,True,True,False,PF00672:HAMP domain(189-239),IPR003660:HAMP domain(189-243)
+Q9I3B1_protein_S10,Q9I3B1,PA1611,,protein,4,0.899,102.46,False,False,False,,
+Q9I4L5_protein_S12,Q9I4L5,PA1120,tpbB,protein,4,0.898,116.23,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145)
+Q9I4J9_protein_S4,Q9I4J9,PA1136,,protein,3,0.898,39.3,False,True,False,,"IPR019941:Transcription regulator LuxR, chaperone HchA-associated(5-241); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(6-171)"
+Q9HV32_ion_S1,Q9HV32,PA4776,pmrA,ion,7,0.898,17.23,True,True,False,PF00072:Response regulator receiver domain(3-113),"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-118); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9I3B1_protein_S11,Q9I3B1,PA1611,,protein,5,0.897,38.49,False,True,False,,"IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9HZ23_lipid_S4,Q9HZ23,PA3217,cyaB,lipid,10,0.896,76.46,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108)
+P26993_protein_S4,P26993,PA1713,exsA,protein,6,0.895,29.93,True,True,False,PF22200:ExsA N-terminal regulatory domain(31-161),"IPR054015:ExsA-like, N-terminal regulatory domain(31-161)"
+G3XD98_protein_S15,G3XD98,PA0928,gacS,protein,4,0.895,87.85,True,True,False,PF00672:HAMP domain(189-239),IPR003660:HAMP domain(189-243)
+Q9I4L5_protein_S13,Q9I4L5,PA1120,tpbB,protein,7,0.894,82.42,False,False,False,,
+Q51373_protein_S1,Q51373,PA2586,gacA,protein,8,0.894,20.33,True,True,False,PF00072:Response regulator receiver domain(4-116),"IPR001789:Signal transduction response regulator, receiver domain(2-119); IPR011006:CheY-like superfamily(1-132); IPR039420:Transcriptional regulatory protein WalR-like(1-210)"
+G3XD98_protein_S16,G3XD98,PA0928,gacS,protein,6,0.894,27.3,True,True,False,PF01627:Hpt domain(826-907),"IPR008207:Signal transduction histidine kinase, phosphotransfer (Hpt) domain(817-913); IPR036641:HPT domain superfamily(764-918)"
+Q9HXT9_protein_S7,Q9HXT9,PA3702,wspR,protein,5,0.892,28.11,False,True,True,,"IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+Q9HZ23_protein_S3,Q9HZ23,PA3217,cyaB,protein,11,0.892,22.68,False,True,False,,IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I3B1_lipid_S1,Q9I3B1,PA1611,,lipid,6,0.892,108.07,False,False,False,,
+Q9HZE7_protein_S5,Q9HZE7,PA3061,pelD,protein,3,0.891,91.37,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HXT9_protein_S8,Q9HXT9,PA3702,wspR,protein,5,0.891,28.73,False,True,True,,"IPR011006:CheY-like superfamily(19-151); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+Q9LCT3_protein_S2,Q9LCT3,PA4403,secA,protein,3,0.89,29.44,True,True,False,PF07516:SecA Wing and Scaffold domain(617-830),"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR011116:SecA Wing/Scaffold(617-830)"
+Q9I4L5_protein_S14,Q9I4L5,PA1120,tpbB,protein,7,0.89,28.02,False,True,False,,IPR000160:GGDEF domain(238-415); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HW35_protein_S3,Q9HW35,PA4367,bifA,protein,4,0.89,152.61,False,False,False,,
+Q9I3B1_protein_S12,Q9I3B1,PA1611,,protein,4,0.89,79.51,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+Q9I3B1_protein_S13,Q9I3B1,PA1611,,protein,7,0.889,14.54,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR005467:Histidine kinase domain(272-494); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9I103_carb_S1,Q9I103,PA2479,,carb,4,0.889,16.14,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-172); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+G3XD98_protein_S17,G3XD98,PA0928,gacS,protein,4,0.887,28.81,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+Q9I2Y7_protein_S6,Q9I2Y7,PA1750,,protein,5,0.887,20.18,False,True,False,,"IPR006219:DAHP synthase, class 1(4-351); IPR013785:Aldolase-type TIM barrel(2-354)"
+Q9HZE7_protein_S6,Q9HZE7,PA3061,pelD,protein,8,0.887,30.38,False,False,True,,
+Q9HWY1_protein_S5,Q9HWY1,PA4047,ribA,protein,3,0.887,13.8,True,True,False,PF00925:GTP cyclohydrolase II(8-170),"IPR000926:GTP cyclohydrolase II, RibA(1-196); IPR032677:GTP cyclohydrolase II(8-170); IPR036144:GTP cyclohydrolase II superfamily(2-172)"
+Q9HZ23_lipid_S5,Q9HZ23,PA3217,cyaB,lipid,7,0.887,85.51,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I4L5_protein_S15,Q9I4L5,PA1120,tpbB,protein,7,0.886,128.02,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145)
+Q9HZQ4_protein_S9,Q9HZQ4,PA2943,,protein,5,0.884,23.24,False,True,False,,IPR013785:Aldolase-type TIM barrel(24-364)
+G3XD98_protein_S18,G3XD98,PA0928,gacS,protein,5,0.884,23.82,True,True,False,PF01627:Hpt domain(826-907),"IPR008207:Signal transduction histidine kinase, phosphotransfer (Hpt) domain(817-913); IPR036641:HPT domain superfamily(764-918)"
+Q9HZ23_lipid_S6,Q9HZ23,PA3217,cyaB,lipid,6,0.883,91.51,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I103_carb_S2,Q9I103,PA2479,,carb,7,0.881,19.64,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-172); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9HW35_protein_S4,Q9HW35,PA4367,bifA,protein,4,0.881,120.82,False,False,False,,
+Q9I310_lipid_S1,Q9I310,PA1727,mucR,lipid,5,0.881,104.1,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(52-110),IPR005330:MHYT domain(6-244)
+Q9HZ23_lipid_S7,Q9HZ23,PA3217,cyaB,lipid,9,0.879,72.72,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I4J9_protein_S5,Q9I4J9,PA1136,,protein,6,0.879,21.16,True,True,False,PF03472:Autoinducer binding domain(21-157),"IPR005143:Transcription factor LuxR-like, autoinducer-binding domain(21-157); IPR019941:Transcription regulator LuxR, chaperone HchA-associated(5-241); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(6-171)"
+Q9HW35_protein_S5,Q9HW35,PA4367,bifA,protein,3,0.878,166.11,False,False,False,,
+Q9I310_protein_S2,Q9I310,PA1727,mucR,protein,8,0.878,46.41,False,True,True,,IPR000160:GGDEF domain(252-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436); IPR052155:Bacterial biofilm regulation/maintenance(250-682)
+Q7DC81_ion_S1,Q7DC81,PA4214,phzE1,ion,3,0.878,21.24,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q9I3B1_ion_S1,Q9I3B1,PA1611,,ion,5,0.877,30.55,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)",IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR005467:Histidine kinase domain(272-494); IPR036890:Histidine kinase/HSP90-like ATPase superfamily(319-498)
+P20582_protein_S9,P20582,PA0999,pqsD,protein,3,0.877,15.28,True,True,True,PF08545:3-Oxoacyl-[acyl-carrier-protein (ACP)] synthase III(107-188),"IPR013751:Beta-ketoacyl-[acyl-carrier-protein] synthase III, N-terminal(107-188); IPR016039:Thiolase-like(1-337)"
+P20580_protein_S3,P20580,PA0609,trpE,protein,4,0.876,15.96,True,True,False,PF00425:chorismate binding enzyme(77-481),"IPR005256:Anthranilate synthase component I, PabB-like(26-484); IPR005801:ADC synthase(1-491); IPR015890:Anthranilate synthase-like domain(77-481)"
+G3XCV4_protein_S11,G3XCV4,PA4216,phzG1,protein,4,0.876,13.64,True,True,False,PF01243:Pyridoxamine 5'-phosphate oxidase(41-162),"IPR000659:Pyridoxamine 5'-phosphate oxidase(5-214); IPR011576:Pyridoxamine 5'-phosphate oxidase, N-terminal(41-162); IPR012349:FMN-binding split barrel(1-214)"
+Q9HW35_protein_S6,Q9HW35,PA4367,bifA,protein,4,0.876,76.17,False,False,False,,
+Q9I4L5_protein_S16,Q9I4L5,PA1120,tpbB,protein,3,0.876,127.48,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145)
+Q7DC81_carb_S2,Q7DC81,PA4214,phzE1,carb,3,0.875,27.91,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q9HZ23_lipid_S8,Q9HZ23,PA3217,cyaB,lipid,11,0.875,68.22,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I4L5_protein_S17,Q9I4L5,PA1120,tpbB,protein,5,0.875,136.61,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145)
+Q9I103_protein_S2,Q9I103,PA2479,,protein,7,0.875,17.56,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-172); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9I310_lipid_S2,Q9I310,PA1727,mucR,lipid,6,0.875,109.12,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(182-244),IPR005330:MHYT domain(6-244)
+Q9HW35_protein_S7,Q9HW35,PA4367,bifA,protein,5,0.873,87.55,False,False,False,,
+Q9LCT3_protein_S3,Q9LCT3,PA4403,secA,protein,5,0.872,39.36,True,True,False,PF21090:SecA P-loop domain(417-614),"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR014018:SecA motor DEAD(3-619)"
+Q9HZ23_protein_S4,Q9HZ23,PA3217,cyaB,protein,8,0.872,20.53,False,False,False,,
+G3XD98_protein_S19,G3XD98,PA0928,gacS,protein,3,0.872,45.05,False,False,False,,
+Q9HXP8_protein_S3,Q9HXP8,PA3746,ffh,protein,5,0.872,16.54,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9HV32_protein_S3,Q9HV32,PA4776,pmrA,protein,3,0.871,26.04,True,True,False,PF00072:Response regulator receiver domain(3-113),"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-118); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9I310_protein_S3,Q9I310,PA1727,mucR,protein,4,0.87,61.9,False,True,True,,IPR052155:Bacterial biofilm regulation/maintenance(250-682)
+G3XD98_protein_S20,G3XD98,PA0928,gacS,protein,4,0.869,26.0,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+Q9HZ23_lipid_S9,Q9HZ23,PA3217,cyaB,lipid,5,0.869,84.38,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I103_protein_S3,Q9I103,PA2479,,protein,4,0.868,26.03,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-172); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9I3B1_protein_S14,Q9I3B1,PA1611,,protein,6,0.868,114.09,False,False,False,,
+G3XD98_protein_S21,G3XD98,PA0928,gacS,protein,4,0.868,62.65,False,False,False,,
+Q9I4X1_protein_S6,Q9I4X1,PA0998,pqsC,protein,3,0.868,12.15,False,True,True,,IPR016039:Thiolase-like(1-348)
+G3XD98_protein_S22,G3XD98,PA0928,gacS,protein,5,0.867,23.75,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+O69754_protein_S8,O69754,PA4215,phzF1,protein,4,0.867,16.05,False,True,False,,IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q9HZQ4_protein_S10,Q9HZQ4,PA2943,,protein,7,0.867,22.09,True,True,False,PF00793:DAHP synthetase I family(61-353),"IPR006218:DAHP synthetase I/KDSA(61-364); IPR006219:DAHP synthase, class 1(27-364); IPR013785:Aldolase-type TIM barrel(24-364)"
+G3XD98_protein_S23,G3XD98,PA0928,gacS,protein,4,0.866,34.81,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+G3XD98_protein_S24,G3XD98,PA0928,gacS,protein,7,0.865,71.96,False,False,False,,
+Q9HUK6_protein_S1,Q9HUK6,PA4959,fimX,protein,6,0.864,45.21,True,True,False,PF00989:PAS fold(147-250),IPR000014:PAS domain(140-251); IPR013767:PAS fold(147-250); IPR035965:PAS domain superfamily(131-251)
+G3XD98_ion_S2,G3XD98,PA0928,gacS,ion,7,0.864,29.13,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)","IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(471-489); IPR005467:Histidine kinase domain(290-511)"
+Q9I310_lipid_S3,Q9I310,PA1727,mucR,lipid,8,0.864,99.26,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(52-110),IPR005330:MHYT domain(6-244)
+P14756_protein_S1,P14756,PA3724,lasB,protein,6,0.864,28.23,True,True,False,PF07504:Fungalysin/Thermolysin Propeptide Motif(56-90),IPR011096:FTP domain(56-90); IPR050728:Extracellular Zinc Metalloprotease M4(48-496)
+Q9I310_lipid_S4,Q9I310,PA1727,mucR,lipid,12,0.863,109.08,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(115-171),IPR005330:MHYT domain(6-244)
+Q9HUK6_protein_S2,Q9HUK6,PA4959,fimX,protein,7,0.862,47.32,True,True,False,PF00989:PAS fold(147-250),IPR000014:PAS domain(140-251); IPR013767:PAS fold(147-250); IPR035965:PAS domain superfamily(131-251)
+Q9HW35_protein_S8,Q9HW35,PA4367,bifA,protein,5,0.862,149.26,False,False,False,,
+Q9I3B1_protein_S15,Q9I3B1,PA1611,,protein,3,0.861,163.74,False,False,False,,
+G3XD98_protein_S25,G3XD98,PA0928,gacS,protein,3,0.861,27.36,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+Q9I3B1_protein_S16,Q9I3B1,PA1611,,protein,5,0.86,157.97,True,True,False,PF09984:Single cache domain 4(35-100),"IPR019247:Histidine kinase BarA, N-terminal(35-100)"
+P20580_protein_S5,P20580,PA0609,trpE,protein,4,0.86,19.74,True,True,False,PF00425:chorismate binding enzyme(77-481),"IPR005256:Anthranilate synthase component I, PabB-like(26-484); IPR005801:ADC synthase(1-491); IPR015890:Anthranilate synthase-like domain(77-481)"
+Q820A5_protein_S12,Q820A5,PA1905,phzG2,protein,5,0.859,12.09,False,True,False,,IPR000659:Pyridoxamine 5'-phosphate oxidase(6-215); IPR012349:FMN-binding split barrel(2-215); IPR053451:Phenazine biosynthesis oxidase(11-215)
+Q9HZQ4_protein_S11,Q9HZQ4,PA2943,,protein,8,0.858,16.01,True,True,False,PF00793:DAHP synthetase I family(61-353),"IPR006218:DAHP synthetase I/KDSA(61-364); IPR006219:DAHP synthase, class 1(27-364); IPR013785:Aldolase-type TIM barrel(24-364)"
+Q9I2Y7_protein_S7,Q9I2Y7,PA1750,,protein,8,0.858,20.29,True,True,False,PF00793:DAHP synthetase I family(42-339),"IPR006218:DAHP synthetase I/KDSA(42-356); IPR006219:DAHP synthase, class 1(4-351); IPR013785:Aldolase-type TIM barrel(2-354)"
+Q9HUK6_protein_S3,Q9HUK6,PA4959,fimX,protein,4,0.857,31.59,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(268-422)",IPR000160:GGDEF domain(256-430); IPR029787:Nucleotide cyclase(273-430); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(256-431)
+Q9I3B1_lipid_S2,Q9I3B1,PA1611,,lipid,7,0.857,118.49,False,False,False,,
+Q9HZ23_protein_S5,Q9HZ23,PA3217,cyaB,protein,5,0.856,32.21,False,False,False,,
+Q9HW35_protein_S9,Q9HW35,PA4367,bifA,protein,4,0.856,88.43,False,False,False,,
+Q9HT74_ion_S4,Q9HT74,PA5499,np20,ion,9,0.856,13.42,True,True,False,PF01475:Ferric uptake regulator family(35-154),IPR002481:Ferric-uptake regulator(14-165); IPR036388:Winged helix-like DNA-binding domain superfamily(17-105); IPR036390:Winged helix DNA-binding domain superfamily(29-159)
+G3XD98_protein_S26,G3XD98,PA0928,gacS,protein,5,0.853,21.18,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(284-348),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(281-348); IPR005467:Histidine kinase domain(290-511); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+Q9HZ23_lipid_S10,Q9HZ23,PA3217,cyaB,lipid,6,0.853,71.33,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108)
+Q9I388_ion_S1,Q9I388,PA1637,kdpE,ion,7,0.853,17.62,True,True,False,PF00072:Response regulator receiver domain(8-117),"IPR001789:Signal transduction response regulator, receiver domain(6-120); IPR011006:CheY-like superfamily(7-185); IPR039420:Transcriptional regulatory protein WalR-like(8-227)"
+Q9I4X1_lipid_S4,Q9I4X1,PA0998,pqsC,lipid,3,0.852,12.15,False,True,True,,IPR016039:Thiolase-like(1-348)
+Q9HT74_protein_S8,Q9HT74,PA5499,np20,protein,4,0.852,12.58,True,True,False,PF01475:Ferric uptake regulator family(35-154),IPR002481:Ferric-uptake regulator(14-165); IPR036388:Winged helix-like DNA-binding domain superfamily(17-105); IPR036390:Winged helix DNA-binding domain superfamily(29-159)
+Q9I3B1_protein_S17,Q9I3B1,PA1611,,protein,6,0.852,85.05,False,False,False,,
+Q9I4L5_protein_S18,Q9I4L5,PA1120,tpbB,protein,3,0.851,114.06,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+G3XD98_protein_S27,G3XD98,PA0928,gacS,protein,5,0.851,143.18,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+G3XD98_protein_S28,G3XD98,PA0928,gacS,protein,3,0.851,167.56,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9HZ23_protein_S6,Q9HZ23,PA3217,cyaB,protein,5,0.85,19.4,True,True,False,PF00211:Adenylate and Guanylate cyclase catalytic domain(225-408),IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR029787:Nucleotide cyclase(219-416); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I310_ion_S3,Q9I310,PA1727,mucR,ion,9,0.85,23.61,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+G3XD98_lipid_S1,G3XD98,PA0928,gacS,lipid,6,0.849,131.72,False,False,False,,
+Q9I310_lipid_S5,Q9I310,PA1727,mucR,lipid,13,0.849,105.24,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(52-110),IPR005330:MHYT domain(6-244)
+G3XD98_protein_S29,G3XD98,PA0928,gacS,protein,6,0.848,146.86,False,False,False,,
+Q9HUK6_protein_S4,Q9HUK6,PA4959,fimX,protein,5,0.847,22.09,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(268-422)",IPR000160:GGDEF domain(256-430); IPR029787:Nucleotide cyclase(273-430); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(256-431)
+Q9I3B1_protein_S18,Q9I3B1,PA1611,,protein,6,0.847,108.07,False,False,False,,
+Q9I4L5_lipid_S1,Q9I4L5,PA1120,tpbB,lipid,4,0.846,92.22,False,False,False,,
+Q9I3B1_lipid_S3,Q9I3B1,PA1611,,lipid,8,0.846,114.85,False,False,False,,
+Q9I3B1_protein_S19,Q9I3B1,PA1611,,protein,7,0.846,27.11,False,True,False,,"IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9HZ23_protein_S7,Q9HZ23,PA3217,cyaB,protein,3,0.845,92.12,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+P26993_protein_S5,P26993,PA1713,exsA,protein,4,0.843,31.14,True,True,False,PF22200:ExsA N-terminal regulatory domain(31-161),"IPR054015:ExsA-like, N-terminal regulatory domain(31-161)"
+Q9I3B1_lipid_S4,Q9I3B1,PA1611,,lipid,10,0.843,93.14,False,False,False,,
+Q9HZ23_protein_S8,Q9HZ23,PA3217,cyaB,protein,3,0.843,17.42,False,True,False,,IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9HXP8_protein_S6,Q9HXP8,PA3746,ffh,protein,3,0.84,16.43,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9HXP8_protein_S7,Q9HXP8,PA3746,ffh,protein,5,0.839,36.18,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9LCT3_protein_S4,Q9LCT3,PA4403,secA,protein,6,0.838,31.05,True,True,False,PF21090:SecA P-loop domain(417-614),"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR014018:SecA motor DEAD(3-619)"
+P09785_protein_S1,P09785,PA1001,phnA,protein,3,0.838,26.6,False,True,False,,"IPR005257:Anthranilate synthase component I, TrpE-like, bacterial(13-521); IPR005801:ADC synthase(16-521)"
+Q9HZ23_lipid_S11,Q9HZ23,PA3217,cyaB,lipid,6,0.838,73.36,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108)
+Q9HW35_protein_S10,Q9HW35,PA4367,bifA,protein,4,0.838,68.98,False,False,False,,
+Q9HUK6_protein_S5,Q9HUK6,PA4959,fimX,protein,5,0.838,35.79,False,True,False,,IPR000014:PAS domain(140-251); IPR035965:PAS domain superfamily(131-251)
+Q9HZE7_protein_S7,Q9HZE7,PA3061,pelD,protein,9,0.838,83.26,True,False,True,PF32929:PelD N-terminal domain(19-128),
+P09785_protein_S2,P09785,PA1001,phnA,protein,9,0.837,20.02,True,True,False,PF00425:chorismate binding enzyme(119-510),"IPR005257:Anthranilate synthase component I, TrpE-like, bacterial(13-521); IPR005801:ADC synthase(16-521); IPR015890:Anthranilate synthase-like domain(119-510)"
+Q9I3B1_protein_S20,Q9I3B1,PA1611,,protein,5,0.836,19.09,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9HW35_protein_S11,Q9HW35,PA4367,bifA,protein,8,0.835,60.27,False,True,False,,IPR000160:GGDEF domain(239-413)
+Q7DC82_protein_S1,Q7DC82,PA4212,phzC1,protein,3,0.835,25.02,False,False,False,,
+Q9I3B1_lipid_S5,Q9I3B1,PA1611,,lipid,7,0.835,108.3,False,False,False,,
+G3XD98_protein_S30,G3XD98,PA0928,gacS,protein,8,0.834,170.05,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9I4L5_protein_S19,Q9I4L5,PA1120,tpbB,protein,7,0.834,70.94,False,False,False,,
+G3XD98_protein_S31,G3XD98,PA0928,gacS,protein,4,0.834,187.27,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+P14756_protein_S2,P14756,PA3724,lasB,protein,6,0.833,32.02,True,True,False,PF07504:Fungalysin/Thermolysin Propeptide Motif(56-90),IPR011096:FTP domain(56-90); IPR050728:Extracellular Zinc Metalloprotease M4(48-496)
+G3XD98_protein_S32,G3XD98,PA0928,gacS,protein,5,0.833,157.62,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9HUQ3_protein_S3,Q9HUQ3,PA4910,,protein,5,0.833,23.51,True,True,False,PF00005:ABC transporter(21-211),"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+P26993_protein_S6,P26993,PA1713,exsA,protein,3,0.833,29.37,True,True,False,PF22200:ExsA N-terminal regulatory domain(31-161),"IPR054015:ExsA-like, N-terminal regulatory domain(31-161)"
+Q9I4X1_protein_S8,Q9I4X1,PA0998,pqsC,protein,4,0.832,26.96,False,True,True,,IPR016039:Thiolase-like(1-348)
+Q9HUK6_protein_S6,Q9HUK6,PA4959,fimX,protein,6,0.832,42.87,True,True,False,PF00989:PAS fold(147-250),IPR000014:PAS domain(140-251); IPR013767:PAS fold(147-250); IPR035965:PAS domain superfamily(131-251)
+G3XD98_protein_S33,G3XD98,PA0928,gacS,protein,5,0.832,157.09,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9LCT3_protein_S5,Q9LCT3,PA4403,secA,protein,6,0.83,55.86,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9I4X1_protein_S9,Q9I4X1,PA0998,pqsC,protein,5,0.83,18.43,False,True,True,,IPR016039:Thiolase-like(1-348)
+Q9I3B1_protein_S21,Q9I3B1,PA1611,,protein,7,0.83,23.22,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR005467:Histidine kinase domain(272-494); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9HZ23_protein_S9,Q9HZ23,PA3217,cyaB,protein,5,0.829,22.41,False,True,False,,IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I310_protein_S5,Q9I310,PA1727,mucR,protein,4,0.829,15.07,True,True,True,PF00563:EAL domain(440-674),IPR001633:EAL domain(433-685); IPR035919:EAL domain superfamily(437-685); IPR052155:Bacterial biofilm regulation/maintenance(250-682)
+G3XD98_ligand_S1,G3XD98,PA0928,gacS,ligand,5,0.829,35.17,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)",IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR005467:Histidine kinase domain(290-511); IPR036890:Histidine kinase/HSP90-like ATPase superfamily(337-515)
+Q9I3B1_protein_S22,Q9I3B1,PA1611,,protein,3,0.828,156.56,True,True,False,PF09984:Single cache domain 4(35-100),"IPR019247:Histidine kinase BarA, N-terminal(35-100)"
+Q9I4L5_lipid_S2,Q9I4L5,PA1120,tpbB,lipid,7,0.826,82.22,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HZ23_protein_S10,Q9HZ23,PA3217,cyaB,protein,6,0.826,23.56,False,False,False,,
+G3XCV4_protein_S12,G3XCV4,PA4216,phzG1,protein,6,0.825,12.07,False,True,False,,IPR000659:Pyridoxamine 5'-phosphate oxidase(5-214); IPR012349:FMN-binding split barrel(1-214); IPR053451:Phenazine biosynthesis oxidase(10-214)
+Q9HW35_protein_S12,Q9HW35,PA4367,bifA,protein,3,0.825,16.71,False,True,False,,IPR001633:EAL domain(421-676); IPR035919:EAL domain superfamily(422-685)
+Q9I3B1_protein_S23,Q9I3B1,PA1611,,protein,5,0.825,146.23,True,True,False,PF09984:Single cache domain 4(35-100),"IPR019247:Histidine kinase BarA, N-terminal(35-100)"
+Q51373_protein_S2,Q51373,PA2586,gacA,protein,6,0.825,26.86,True,True,False,PF00072:Response regulator receiver domain(4-116),"IPR001789:Signal transduction response regulator, receiver domain(2-119); IPR011006:CheY-like superfamily(1-132); IPR039420:Transcriptional regulatory protein WalR-like(1-210)"
+G3XCV0_protein_S3,G3XCV0,PA1097,fleQ,protein,5,0.824,12.48,False,True,True,,IPR009057:Homeodomain-like superfamily(434-480); IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q9HW35_protein_S13,Q9HW35,PA4367,bifA,protein,7,0.824,104.76,False,False,False,,
+Q9HZQ4_protein_S13,Q9HZQ4,PA2943,,protein,6,0.823,13.89,True,True,False,PF00793:DAHP synthetase I family(61-353),"IPR006218:DAHP synthetase I/KDSA(61-364); IPR006219:DAHP synthase, class 1(27-364); IPR013785:Aldolase-type TIM barrel(24-364)"
+P20580_protein_S8,P20580,PA0609,trpE,protein,8,0.822,12.4,True,True,False,PF00425:chorismate binding enzyme(77-481),"IPR005256:Anthranilate synthase component I, PabB-like(26-484); IPR005801:ADC synthase(1-491); IPR015890:Anthranilate synthase-like domain(77-481)"
+Q9HZ23_lipid_S12,Q9HZ23,PA3217,cyaB,lipid,7,0.821,54.75,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+G3XD98_ion_S3,G3XD98,PA0928,gacS,ion,4,0.821,30.55,True,True,False,PF01627:Hpt domain(826-907),"IPR008207:Signal transduction histidine kinase, phosphotransfer (Hpt) domain(817-913); IPR036641:HPT domain superfamily(764-918)"
+Q9HZE7_lipid_S1,Q9HZE7,PA3061,pelD,lipid,7,0.821,85.06,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HXP8_protein_S10,Q9HXP8,PA3746,ffh,protein,5,0.819,29.36,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+P14756_protein_S3,P14756,PA3724,lasB,protein,6,0.817,27.57,False,True,False,,IPR050728:Extracellular Zinc Metalloprotease M4(48-496)
+Q9HW35_lipid_S1,Q9HW35,PA4367,bifA,lipid,5,0.817,129.61,False,False,False,,
+Q9HZE7_protein_S9,Q9HZE7,PA3061,pelD,protein,5,0.816,22.93,False,False,True,,
+Q9HW35_protein_S14,Q9HW35,PA4367,bifA,protein,4,0.814,93.95,False,False,False,,
+G3XD98_ligand_S2,G3XD98,PA0928,gacS,ligand,7,0.813,29.13,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)","IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(471-489); IPR005467:Histidine kinase domain(290-511)"
+G3XD98_protein_S34,G3XD98,PA0928,gacS,protein,6,0.811,16.31,False,True,False,,"IPR008207:Signal transduction histidine kinase, phosphotransfer (Hpt) domain(817-913); IPR036641:HPT domain superfamily(764-918)"
+Q9I4L5_lipid_S3,Q9I4L5,PA1120,tpbB,lipid,4,0.811,106.26,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I4X0_protein_S1,Q9I4X0,PA1003,mvfR,protein,7,0.811,18.18,False,True,True,,IPR036388:Winged helix-like DNA-binding domain superfamily(4-81); IPR050176:LysR-type transcriptional regulator(4-301)
+G3XD98_protein_S35,G3XD98,PA0928,gacS,protein,3,0.81,32.58,False,True,False,,"IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(269-349)"
+Q9I4L5_lipid_S4,Q9I4L5,PA1120,tpbB,lipid,3,0.81,94.93,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I6C1_protein_S2,Q9I6C1,PA0373,ftsY,protein,4,0.809,41.28,False,False,False,,
+Q9HUQ3_protein_S4,Q9HUQ3,PA4910,,protein,4,0.807,18.85,False,True,False,,"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+Q9I4J9_protein_S7,Q9I4J9,PA1136,,protein,5,0.806,30.87,True,True,False,PF03472:Autoinducer binding domain(21-157),"IPR005143:Transcription factor LuxR-like, autoinducer-binding domain(21-157); IPR019941:Transcription regulator LuxR, chaperone HchA-associated(5-241); IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(6-171)"
+P21629_protein_S2,P21629,PA1071,braF,protein,6,0.806,23.17,True,True,False,PF00005:ABC transporter(22-181),"IPR003439:ABC transporter-like, ATP-binding domain(6-254); IPR003593:AAA+ ATPase domain(30-231); IPR027417:P-loop containing nucleoside triphosphate hydrolase(4-254)"
+Q9HZQ4_protein_S14,Q9HZQ4,PA2943,,protein,3,0.806,18.1,False,True,False,,"IPR006219:DAHP synthase, class 1(27-364); IPR013785:Aldolase-type TIM barrel(24-364)"
+Q9HXT9_protein_S10,Q9HXT9,PA3702,wspR,protein,4,0.805,12.2,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(172-333)","IPR000160:GGDEF domain(160-339); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(156-339); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+Q9HZ23_protein_S11,Q9HZ23,PA3217,cyaB,protein,4,0.803,34.45,False,False,False,,
+Q9HZE7_lipid_S2,Q9HZE7,PA3061,pelD,lipid,11,0.803,82.08,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9I6C1_protein_S3,Q9I6C1,PA0373,ftsY,protein,4,0.802,40.26,False,False,False,,
+G3XCV0_protein_S4,G3XCV0,PA1097,fleQ,protein,7,0.801,20.48,False,True,True,,IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q7DC81_ion_S2,Q7DC81,PA4214,phzE1,ion,5,0.8,16.5,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q7DC82_protein_S2,Q7DC82,PA4212,phzC1,protein,5,0.799,15.09,False,True,False,,"IPR002480:DAHP synthetase, class II(57-405); IPR013785:Aldolase-type TIM barrel(36-392)"
+Q9I3B1_protein_S24,Q9I3B1,PA1611,,protein,5,0.799,141.32,True,True,False,PF09984:Single cache domain 4(35-100),"IPR019247:Histidine kinase BarA, N-terminal(35-100)"
+Q9LCT3_protein_S6,Q9LCT3,PA4403,secA,protein,4,0.799,57.74,True,True,False,PF07516:SecA Wing and Scaffold domain(617-830),"IPR000185:Protein translocase subunit SecA(5-873); IPR011116:SecA Wing/Scaffold(617-830); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9I310_lipid_S6,Q9I310,PA1727,mucR,lipid,9,0.798,95.05,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(115-171),IPR005330:MHYT domain(6-244)
+Q9I4L5_protein_S20,Q9I4L5,PA1120,tpbB,protein,3,0.798,147.75,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I3B1_protein_S25,Q9I3B1,PA1611,,protein,3,0.798,22.73,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR005467:Histidine kinase domain(272-494); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q9I4L5_lipid_S5,Q9I4L5,PA1120,tpbB,lipid,4,0.797,113.97,True,True,False,PF17152:Periplasmic sensor domain(45-145),IPR033417:Periplasmic sensor domain CHASE8(45-145)
+G3XD98_lipid_S2,G3XD98,PA0928,gacS,lipid,8,0.797,141.17,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9LCT3_protein_S7,Q9LCT3,PA4403,secA,protein,4,0.796,58.58,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9HUK6_protein_S7,Q9HUK6,PA4959,fimX,protein,4,0.796,40.57,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(268-422)",IPR000160:GGDEF domain(256-430); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(256-431)
+P25084_protein_S5,P25084,PA1430,lasR,protein,3,0.794,19.65,False,True,True,,"IPR036693:Transcription factor LuxR-like, autoinducer-binding domain superfamily(1-173)"
+Q9I3B1_protein_S26,Q9I3B1,PA1611,,protein,3,0.793,135.84,True,True,False,PF09984:Single cache domain 4(35-100),"IPR019247:Histidine kinase BarA, N-terminal(35-100)"
+Q9I6C1_protein_S4,Q9I6C1,PA0373,ftsY,protein,4,0.793,52.4,False,False,False,,
+G3XD98_lipid_S3,G3XD98,PA0928,gacS,lipid,5,0.792,122.06,False,False,False,,
+P0DPB9_protein_S7,P0DPB9,PA4213,phzD1,protein,4,0.791,18.9,False,True,True,,IPR016291:Isochorismatase(3-206); IPR036380:Isochorismatase-like superfamily(1-207); IPR050272:Isochorismatase-like hydrolase(21-206)
+Q9HW35_lipid_S2,Q9HW35,PA4367,bifA,lipid,7,0.791,110.32,False,False,False,,
+Q9HZE7_lipid_S3,Q9HZE7,PA3061,pelD,lipid,5,0.791,83.25,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HXP8_protein_S11,Q9HXP8,PA3746,ffh,protein,3,0.79,20.31,False,True,False,,"IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443); IPR027417:P-loop containing nucleoside triphosphate hydrolase(42-354)"
+Q9I742_protein_S2,Q9I742,PA0090,clpV1,protein,7,0.79,31.04,False,True,False,,"IPR017729:AAA+ ATPase ClpV1(13-888); IPR019489:Clp ATPase, C-terminal(804-896)"
+Q9I4L5_lipid_S6,Q9I4L5,PA1120,tpbB,lipid,5,0.79,72.99,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I310_lipid_S7,Q9I310,PA1727,mucR,lipid,6,0.79,117.26,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(115-171),IPR005330:MHYT domain(6-244)
+Q9HUK6_protein_S8,Q9HUK6,PA4959,fimX,protein,8,0.79,42.82,False,True,False,,IPR000160:GGDEF domain(256-430); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(256-431)
+Q7DC81_ligand_S1,Q7DC81,PA4214,phzE1,ligand,5,0.79,19.72,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q51373_carb_S1,Q51373,PA2586,gacA,carb,4,0.788,15.33,True,True,False,PF00072:Response regulator receiver domain(4-116),"IPR001789:Signal transduction response regulator, receiver domain(2-119); IPR011006:CheY-like superfamily(1-132); IPR039420:Transcriptional regulatory protein WalR-like(1-210)"
+Q9I6C1_protein_S6,Q9I6C1,PA0373,ftsY,protein,5,0.787,35.24,False,False,False,,
+G3XCV0_protein_S5,G3XCV0,PA1097,fleQ,protein,7,0.787,14.59,False,True,True,,IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q9HUK6_protein_S9,Q9HUK6,PA4959,fimX,protein,3,0.787,17.93,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(268-422)",IPR000160:GGDEF domain(256-430); IPR029787:Nucleotide cyclase(273-430); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(256-431)
+Q9I742_protein_S3,Q9I742,PA0090,clpV1,protein,4,0.787,26.35,False,True,False,,"IPR017729:AAA+ ATPase ClpV1(13-888); IPR019489:Clp ATPase, C-terminal(804-896); IPR027417:P-loop containing nucleoside triphosphate hydrolase(581-878)"
+Q9HW35_lipid_S3,Q9HW35,PA4367,bifA,lipid,5,0.786,100.78,False,False,False,,
+Q9HUQ3_protein_S7,Q9HUQ3,PA4910,,protein,6,0.785,15.95,True,True,False,PF00005:ABC transporter(21-211),"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+Q9HZQ4_protein_S15,Q9HZQ4,PA2943,,protein,6,0.784,29.2,False,False,False,,
+Q9I4X0_protein_S2,Q9I4X0,PA1003,mvfR,protein,3,0.784,16.18,False,True,True,,IPR036388:Winged helix-like DNA-binding domain superfamily(4-81); IPR036390:Winged helix DNA-binding domain superfamily(3-78); IPR050176:LysR-type transcriptional regulator(4-301)
+Q9I6C1_protein_S7,Q9I6C1,PA0373,ftsY,protein,3,0.784,45.4,False,False,False,,
+Q9HUK6_protein_S10,Q9HUK6,PA4959,fimX,protein,4,0.784,27.89,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(9-124); IPR011006:CheY-like superfamily(6-142)"
+Q9I4X0_protein_S3,Q9I4X0,PA1003,mvfR,protein,4,0.782,26.22,True,True,True,PF03466:LysR substrate binding domain(139-292),"IPR005119:LysR, substrate-binding(139-292); IPR050176:LysR-type transcriptional regulator(4-301)"
+Q9HW35_protein_S15,Q9HW35,PA4367,bifA,protein,3,0.782,56.11,False,True,False,,IPR000160:GGDEF domain(239-413)
+G3XCV0_protein_S6,G3XCV0,PA1097,fleQ,protein,7,0.781,24.01,False,True,True,,IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q9I6C1_protein_S8,Q9I6C1,PA0373,ftsY,protein,4,0.781,33.17,False,False,False,,
+Q9LCT3_protein_S8,Q9LCT3,PA4403,secA,protein,6,0.781,33.33,True,True,False,PF01043:SecA preprotein cross-linking domain(232-358),"IPR000185:Protein translocase subunit SecA(5-873); IPR011115:SecA DEAD-like, N-terminal(6-402); IPR011130:SecA, preprotein cross-linking domain(228-358)"
+Q9I6C1_protein_S9,Q9I6C1,PA0373,ftsY,protein,4,0.78,34.31,False,False,False,,
+Q9I6C1_protein_S10,Q9I6C1,PA0373,ftsY,protein,6,0.779,42.88,False,False,False,,
+O69754_carb_S3,O69754,PA4215,phzF1,carb,3,0.779,13.27,True,True,False,PF02567:Phenazine biosynthesis-like protein(7-274),IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q9I310_protein_S7,Q9I310,PA1727,mucR,protein,4,0.779,40.01,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+P29248_protein_S4,P29248,PA1455,fliA,protein,4,0.779,20.1,True,True,False,PF04542:Sigma-70 region 2(22-94),"IPR000943:RNA polymerase sigma-70(11-243); IPR007627:RNA polymerase sigma-70 region 2(22-94); IPR012845:RNA polymerase sigma factor, FliA/WhiG(22-241)"
+Q9I310_lipid_S8,Q9I310,PA1727,mucR,lipid,8,0.778,104.48,False,True,True,,IPR005330:MHYT domain(6-244)
+Q9I6C1_protein_S11,Q9I6C1,PA0373,ftsY,protein,4,0.777,48.63,False,False,False,,
+Q9HUQ3_protein_S8,Q9HUQ3,PA4910,,protein,5,0.777,26.19,True,True,False,PF00005:ABC transporter(21-211),"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+Q9I3B1_protein_S27,Q9I3B1,PA1611,,protein,4,0.776,166.64,False,False,False,,
+Q9I6C1_protein_S12,Q9I6C1,PA0373,ftsY,protein,4,0.776,40.44,False,False,False,,
+Q9HZE7_lipid_S4,Q9HZE7,PA3061,pelD,lipid,6,0.776,82.77,True,False,True,PF32929:PelD N-terminal domain(19-128),
+P21629_protein_S3,P21629,PA1071,braF,protein,10,0.776,31.49,True,True,False,PF00005:ABC transporter(22-181),"IPR003439:ABC transporter-like, ATP-binding domain(6-254); IPR003593:AAA+ ATPase domain(30-231); IPR027417:P-loop containing nucleoside triphosphate hydrolase(4-254)"
+Q9I4L5_lipid_S7,Q9I4L5,PA1120,tpbB,lipid,5,0.776,103.69,False,False,False,,
+Q9LCT3_carb_S3,Q9LCT3,PA4403,secA,carb,3,0.775,21.69,True,True,False,PF21090:SecA P-loop domain(417-614),"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR014018:SecA motor DEAD(3-619)"
+Q9I4L5_protein_S21,Q9I4L5,PA1120,tpbB,protein,5,0.774,17.37,False,True,False,,IPR000160:GGDEF domain(238-415); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9HWY1_protein_S9,Q9HWY1,PA4047,ribA,protein,3,0.774,18.38,False,True,False,,"IPR000926:GTP cyclohydrolase II, RibA(1-196); IPR036144:GTP cyclohydrolase II superfamily(2-172)"
+Q9I6C1_protein_S13,Q9I6C1,PA0373,ftsY,protein,5,0.773,50.19,False,False,False,,
+Q9I3B1_lipid_S6,Q9I3B1,PA1611,,lipid,4,0.772,81.8,True,True,False,PF00672:HAMP domain(188-238),IPR003660:HAMP domain(188-243)
+Q9I742_protein_S5,Q9I742,PA0090,clpV1,protein,3,0.771,46.27,False,True,False,,"IPR004176:Clp, repeat (R) N-terminal domain(10-151); IPR017729:AAA+ ATPase ClpV1(13-888); IPR036628:Clp, N-terminal domain superfamily(1-161)"
+Q9I742_protein_S4,Q9I742,PA0090,clpV1,protein,3,0.771,21.55,False,True,False,,"IPR004176:Clp, repeat (R) N-terminal domain(10-151); IPR017729:AAA+ ATPase ClpV1(13-888); IPR036628:Clp, N-terminal domain superfamily(1-161)"
+Q9I6C1_protein_S14,Q9I6C1,PA0373,ftsY,protein,4,0.771,48.05,False,False,False,,
+P20581_lipid_S1,P20581,PA1000,pqsE,lipid,3,0.77,17.12,False,True,False,,IPR036866:Ribonuclease Z/Hydroxyacylglutathione hydrolase-like(1-301)
+G3XD98_lipid_S4,G3XD98,PA0928,gacS,lipid,8,0.769,143.12,False,False,False,,
+Q9HXP8_protein_S12,Q9HXP8,PA3746,ffh,protein,8,0.769,35.87,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR022941:Signal recognition particle, SRP54 subunit(1-443); IPR036891:Signal recognition particle, SRP54 subunit, M-domain superfamily(310-448)"
+Q9I6C1_protein_S15,Q9I6C1,PA0373,ftsY,protein,3,0.769,43.9,False,False,False,,
+Q9HZ23_protein_S12,Q9HZ23,PA3217,cyaB,protein,3,0.769,14.73,True,True,False,PF00211:Adenylate and Guanylate cyclase catalytic domain(225-408),IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR029787:Nucleotide cyclase(219-416); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I6C1_protein_S16,Q9I6C1,PA0373,ftsY,protein,5,0.768,41.2,False,False,False,,
+Q9I6C1_protein_S17,Q9I6C1,PA0373,ftsY,protein,6,0.767,36.86,False,False,False,,
+Q9I310_lipid_S9,Q9I310,PA1727,mucR,lipid,10,0.766,92.89,False,True,True,,IPR005330:MHYT domain(6-244)
+Q9HZ23_lipid_S13,Q9HZ23,PA3217,cyaB,lipid,6,0.765,61.57,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108)
+G3XCV0_protein_S8,G3XCV0,PA1097,fleQ,protein,3,0.765,25.27,False,True,True,,IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q9I3B1_lipid_S7,Q9I3B1,PA1611,,lipid,8,0.765,94.64,False,False,False,,
+Q9I3B1_protein_S29,Q9I3B1,PA1611,,protein,7,0.764,32.23,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)","IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(437-447); IPR005467:Histidine kinase domain(272-494)"
+Q9HW35_lipid_S4,Q9HW35,PA4367,bifA,lipid,10,0.764,115.05,False,False,False,,
+Q9HW35_lipid_S5,Q9HW35,PA4367,bifA,lipid,11,0.763,119.64,False,False,False,,
+Q9HWX2_carb_S4,Q9HWX2,PA4056,ribD,carb,4,0.763,12.92,True,True,False,PF01872:RibD C-terminal domain(149-363),"IPR002734:Bacterial bifunctional deaminase-reductase, C-terminal(149-363); IPR004794:Riboflavin biosynthesis protein RibD(5-366); IPR011549:Riboflavin-specific deaminase, C-terminal(148-367)"
+Q9I6C1_protein_S18,Q9I6C1,PA0373,ftsY,protein,3,0.762,54.52,False,False,False,,
+Q9I310_lipid_S10,Q9I310,PA1727,mucR,lipid,6,0.762,95.82,False,True,True,,IPR005330:MHYT domain(6-244)
+Q9I310_protein_S8,Q9I310,PA1727,mucR,protein,4,0.761,14.37,False,True,True,,IPR001633:EAL domain(433-685); IPR035919:EAL domain superfamily(437-685); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+Q9I6C1_protein_S21,Q9I6C1,PA0373,ftsY,protein,4,0.76,54.59,False,False,False,,
+Q9I6C1_protein_S20,Q9I6C1,PA0373,ftsY,protein,4,0.76,45.96,False,False,False,,
+Q9I6C1_protein_S19,Q9I6C1,PA0373,ftsY,protein,5,0.76,36.45,False,False,False,,
+Q7DC81_ligand_S2,Q7DC81,PA4214,phzE1,ligand,7,0.758,16.5,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q9I742_protein_S6,Q9I742,PA0090,clpV1,protein,5,0.756,19.54,False,True,False,,IPR017729:AAA+ ATPase ClpV1(13-888); IPR027417:P-loop containing nucleoside triphosphate hydrolase(581-878); IPR050130:ATP-dependent Clp protease/Chaperone ClpA/ClpB(19-877)
+Q9LCT3_protein_S9,Q9LCT3,PA4403,secA,protein,6,0.756,46.09,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9HUK6_protein_S12,Q9HUK6,PA4959,fimX,protein,3,0.756,33.34,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(9-124); IPR011006:CheY-like superfamily(6-142)"
+G3XD98_lipid_S5,G3XD98,PA0928,gacS,lipid,4,0.756,123.48,False,False,False,,
+Q9I6C1_protein_S22,Q9I6C1,PA0373,ftsY,protein,4,0.756,37.37,False,False,False,,
+Q9HXP8_protein_S13,Q9HXP8,PA3746,ffh,protein,4,0.756,14.1,True,True,False,"PF02881:SRP54-type protein, helical bundle domain(5-82)","IPR004780:Signal recognition particle protein(2-432); IPR013822:Signal recognition particle SRP54, helical bundle(1-86); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9I310_lipid_S11,Q9I310,PA1727,mucR,lipid,9,0.755,91.81,False,True,True,,IPR005330:MHYT domain(6-244)
+Q9HXT9_carb_S1,Q9HXT9,PA3702,wspR,carb,6,0.755,13.49,True,True,True,PF00072:Response regulator receiver domain(21-134),"IPR001789:Signal transduction response regulator, receiver domain(19-137); IPR011006:CheY-like superfamily(19-151); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+Q9I6C1_protein_S23,Q9I6C1,PA0373,ftsY,protein,3,0.754,38.33,False,False,False,,
+Q9HW35_carb_S4,Q9HW35,PA4367,bifA,carb,3,0.754,90.72,False,False,False,,
+Q9I4X0_protein_S5,Q9I4X0,PA1003,mvfR,protein,6,0.753,34.1,False,True,True,,IPR050176:LysR-type transcriptional regulator(4-301)
+Q9I4L5_lipid_S8,Q9I4L5,PA1120,tpbB,lipid,8,0.752,77.96,False,False,False,,
+Q9HW35_lipid_S6,Q9HW35,PA4367,bifA,lipid,8,0.75,103.19,False,False,False,,
+Q9LCT3_protein_S11,Q9LCT3,PA4403,secA,protein,3,0.75,64.0,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9I6C1_protein_S25,Q9I6C1,PA0373,ftsY,protein,3,0.75,41.18,False,False,False,,
+P29248_protein_S5,P29248,PA1455,fliA,protein,11,0.75,18.81,False,True,False,,"IPR000943:RNA polymerase sigma-70(11-243); IPR012845:RNA polymerase sigma factor, FliA/WhiG(22-241); IPR013324:RNA polymerase sigma factor, region 3/4-like(163-244)"
+Q9HZE7_protein_S11,Q9HZE7,PA3061,pelD,protein,4,0.749,63.08,False,False,True,,
+Q9I6C1_protein_S26,Q9I6C1,PA0373,ftsY,protein,4,0.749,42.73,False,False,False,,
+Q9LCT3_protein_S12,Q9LCT3,PA4403,secA,protein,3,0.748,32.26,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR014018:SecA motor DEAD(3-619)"
+Q9I6C1_protein_S27,Q9I6C1,PA0373,ftsY,protein,4,0.748,52.65,False,False,False,,
+Q9HZE7_protein_S12,Q9HZE7,PA3061,pelD,protein,5,0.748,49.19,False,False,True,,
+Q9I6C1_protein_S28,Q9I6C1,PA0373,ftsY,protein,4,0.747,38.54,False,False,False,,
+Q9I4X0_ion_S1,Q9I4X0,PA1003,mvfR,ion,6,0.746,18.74,True,True,True,PF03466:LysR substrate binding domain(139-292),"IPR005119:LysR, substrate-binding(139-292); IPR050176:LysR-type transcriptional regulator(4-301)"
+Q9HXP8_protein_S14,Q9HXP8,PA3746,ffh,protein,8,0.745,18.51,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9HZ23_protein_S13,Q9HZ23,PA3217,cyaB,protein,3,0.745,29.17,False,True,False,,IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR029787:Nucleotide cyclase(219-416); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I4L5_protein_S22,Q9I4L5,PA1120,tpbB,protein,4,0.744,16.07,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(249-405)",IPR000160:GGDEF domain(238-415); IPR029787:Nucleotide cyclase(254-408); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(254-413)
+Q9HZ23_protein_S14,Q9HZ23,PA3217,cyaB,protein,3,0.743,77.34,True,True,False,PF05230:MASE2 domain(19-108),IPR007894:MASE2(19-108)
+G3XD98_protein_S36,G3XD98,PA0928,gacS,protein,3,0.742,173.12,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+G3XCV0_protein_S10,G3XCV0,PA1097,fleQ,protein,7,0.742,33.33,True,True,True,PF06490:Flagellar regulatory protein FleQ(6-123),IPR010518:Flagellar regulatory FleQ(6-123); IPR011006:CheY-like superfamily(3-188)
+Q9HZE7_lipid_S5,Q9HZE7,PA3061,pelD,lipid,6,0.741,67.45,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9I6C1_protein_S29,Q9I6C1,PA0373,ftsY,protein,4,0.739,54.2,False,False,False,,
+Q9I6C1_protein_S30,Q9I6C1,PA0373,ftsY,protein,3,0.737,53.53,False,False,False,,
+P14756_carb_S3,P14756,PA3724,lasB,carb,3,0.737,12.26,True,True,False,"PF01447:Thermolysin metallopeptidase, catalytic domain(208-345)",IPR013856:Peptidase M4 domain(208-345); IPR050728:Extracellular Zinc Metalloprotease M4(48-496)
+Q9HW35_lipid_S7,Q9HW35,PA4367,bifA,lipid,7,0.737,90.77,False,False,False,,
+Q9HXP8_protein_S15,Q9HXP8,PA3746,ffh,protein,4,0.736,17.25,False,True,False,,"IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443); IPR027417:P-loop containing nucleoside triphosphate hydrolase(42-354)"
+Q9I6C1_protein_S31,Q9I6C1,PA0373,ftsY,protein,4,0.736,43.27,False,False,False,,
+P29248_protein_S6,P29248,PA1455,fliA,protein,4,0.732,17.11,True,True,False,PF04542:Sigma-70 region 2(22-94),"IPR000943:RNA polymerase sigma-70(11-243); IPR007627:RNA polymerase sigma-70 region 2(22-94); IPR012845:RNA polymerase sigma factor, FliA/WhiG(22-241)"
+G3XCV0_protein_S11,G3XCV0,PA1097,fleQ,protein,4,0.73,14.84,False,True,True,,IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q9I6C1_protein_S32,Q9I6C1,PA0373,ftsY,protein,4,0.73,35.98,False,False,False,,
+G3XD98_protein_S37,G3XD98,PA0928,gacS,protein,7,0.73,186.26,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+G3XD98_lipid_S6,G3XD98,PA0928,gacS,lipid,5,0.728,133.85,False,False,False,,
+Q9I3B1_ligand_S1,Q9I3B1,PA1611,,ligand,3,0.725,33.81,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)","IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(454-472); IPR005467:Histidine kinase domain(272-494)"
+Q9I310_protein_S9,Q9I310,PA1727,mucR,protein,3,0.724,128.93,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(115-171),IPR005330:MHYT domain(6-244)
+G3XCV0_protein_S12,G3XCV0,PA1097,fleQ,protein,6,0.724,28.83,True,True,True,PF06490:Flagellar regulatory protein FleQ(6-123),IPR010518:Flagellar regulatory FleQ(6-123); IPR011006:CheY-like superfamily(3-188); IPR065016:Anaerobic nitric oxide reductase transcription regulator NorR-like(40-481)
+Q9LCT3_protein_S13,Q9LCT3,PA4403,secA,protein,4,0.722,40.6,False,True,False,,"IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9I3B1_protein_S30,Q9I3B1,PA1611,,protein,6,0.722,39.92,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)",IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR005467:Histidine kinase domain(272-494); IPR036890:Histidine kinase/HSP90-like ATPase superfamily(319-498)
+Q9I742_protein_S7,Q9I742,PA0090,clpV1,protein,3,0.722,22.85,False,True,False,,IPR017729:AAA+ ATPase ClpV1(13-888); IPR027417:P-loop containing nucleoside triphosphate hydrolase(581-878); IPR050130:ATP-dependent Clp protease/Chaperone ClpA/ClpB(19-877)
+Q9HYY6_protein_S2,Q9HYY6,PA3254,,protein,3,0.722,17.37,False,True,False,,"IPR003439:ABC transporter-like, ATP-binding domain(4-234); IPR003593:AAA+ ATPase domain(28-211); IPR027417:P-loop containing nucleoside triphosphate hydrolase(2-270)"
+Q9I310_lipid_S12,Q9I310,PA1727,mucR,lipid,4,0.72,87.45,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(182-244),IPR005330:MHYT domain(6-244)
+Q9I310_lipid_S13,Q9I310,PA1727,mucR,lipid,5,0.719,112.19,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(52-110),IPR005330:MHYT domain(6-244)
+Q9HXP8_protein_S16,Q9HXP8,PA3746,ffh,protein,6,0.718,17.34,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9I310_lipid_S14,Q9I310,PA1727,mucR,lipid,5,0.718,107.58,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(182-244),IPR005330:MHYT domain(6-244)
+Q9I310_lipid_S15,Q9I310,PA1727,mucR,lipid,8,0.716,93.86,True,True,True,PF03707:Bacterial signalling protein N terminal repeat(182-244),IPR005330:MHYT domain(6-244)
+G3XD98_protein_S38,G3XD98,PA0928,gacS,protein,8,0.714,36.86,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)",IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR005467:Histidine kinase domain(290-511); IPR036890:Histidine kinase/HSP90-like ATPase superfamily(337-515)
+Q9HUQ3_protein_S9,Q9HUQ3,PA4910,,protein,7,0.713,36.46,True,True,False,PF00005:ABC transporter(21-211),"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+Q9LCT3_protein_S14,Q9LCT3,PA4403,secA,protein,6,0.713,23.8,False,True,False,,"IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9HZE7_lipid_S6,Q9HZE7,PA3061,pelD,lipid,4,0.712,77.2,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HUQ3_protein_S10,Q9HUQ3,PA4910,,protein,6,0.712,24.33,True,True,False,PF00005:ABC transporter(21-211),"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+Q9I3B1_protein_S31,Q9I3B1,PA1611,,protein,5,0.711,26.21,True,True,False,PF00512:His Kinase A (phospho-acceptor) domain(265-330),"IPR003661:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain(263-330); IPR005467:Histidine kinase domain(272-494); IPR036097:Signal transduction histidine kinase, dimerisation/phosphoacceptor domain superfamily(252-330)"
+Q7DC81_ligand_S3,Q7DC81,PA4214,phzE1,ligand,6,0.697,27.74,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+Q51373_ion_S2,Q51373,PA2586,gacA,ion,3,0.696,33.4,True,True,False,PF00072:Response regulator receiver domain(4-116),"IPR001789:Signal transduction response regulator, receiver domain(2-119); IPR011006:CheY-like superfamily(1-132); IPR039420:Transcriptional regulatory protein WalR-like(1-210)"
+Q9LCT3_protein_S15,Q9LCT3,PA4403,secA,protein,4,0.69,48.8,False,True,False,,"IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9HZ23_protein_S15,Q9HZ23,PA3217,cyaB,protein,3,0.683,54.35,False,False,False,,
+Q9I3B1_ligand_S2,Q9I3B1,PA1611,,ligand,5,0.678,30.55,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)",IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR005467:Histidine kinase domain(272-494); IPR036890:Histidine kinase/HSP90-like ATPase superfamily(319-498)
+Q9I3B1_protein_S32,Q9I3B1,PA1611,,protein,5,0.677,170.72,False,False,False,,
+Q9LCT3_carb_S5,Q9LCT3,PA4403,secA,carb,4,0.675,20.05,True,True,False,PF21090:SecA P-loop domain(417-614),"IPR000185:Protein translocase subunit SecA(5-873); IPR001650:Helicase, C-terminal domain-like(422-635); IPR014018:SecA motor DEAD(3-619)"
+G3XD98_lipid_S7,G3XD98,PA0928,gacS,lipid,5,0.672,110.61,False,False,False,,
+Q9HZE7_lipid_S7,Q9HZE7,PA3061,pelD,lipid,4,0.668,95.02,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9HZ23_carb_S1,Q9HZ23,PA3217,cyaB,carb,5,0.666,17.52,True,True,False,PF00211:Adenylate and Guanylate cyclase catalytic domain(225-408),IPR001054:Adenylyl cyclase class-3/4/guanylyl cyclase(188-408); IPR029787:Nucleotide cyclase(219-416); IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9HZE7_carb_S1,Q9HZE7,PA3061,pelD,carb,7,0.665,87.69,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q7DC81_ligand_S4,Q7DC81,PA4214,phzE1,ligand,4,0.66,24.42,True,True,False,PF00425:chorismate binding enzyme(110-385),IPR005801:ADC synthase(4-391); IPR015890:Anthranilate synthase-like domain(110-385); IPR019999:Anthranilate synthase component I-like(116-395)
+P29248_protein_S7,P29248,PA1455,fliA,protein,4,0.658,14.39,True,True,False,PF04539:Sigma-70 region 3(103-167),"IPR000943:RNA polymerase sigma-70(11-243); IPR007624:RNA polymerase sigma-70 region 3(103-167); IPR012845:RNA polymerase sigma factor, FliA/WhiG(22-241)"
+Q9I3B1_lipid_S8,Q9I3B1,PA1611,,lipid,7,0.656,85.05,False,False,False,,
+G3XD98_ion_S4,G3XD98,PA0928,gacS,ion,4,0.656,163.8,True,True,False,PF09984:Single cache domain 4(36-167),"IPR019247:Histidine kinase BarA, N-terminal(36-167)"
+Q9I6C1_protein_S33,Q9I6C1,PA0373,ftsY,protein,4,0.655,33.11,False,False,False,,
+Q9I6C1_protein_S34,Q9I6C1,PA0373,ftsY,protein,5,0.651,40.46,False,False,False,,
+Q9HXT9_carb_S2,Q9HXT9,PA3702,wspR,carb,5,0.648,17.13,False,True,True,,"IPR011006:CheY-like superfamily(19-151); IPR050469:Diguanylate cyclase Dgc-like, bacteria(55-334)"
+Q9I103_ligand_S1,Q9I103,PA2479,,ligand,8,0.648,19.64,False,True,False,,"IPR001789:Signal transduction response regulator, receiver domain(1-116); IPR011006:CheY-like superfamily(1-172); IPR039420:Transcriptional regulatory protein WalR-like(1-219)"
+Q9HUQ3_protein_S11,Q9HUQ3,PA4910,,protein,4,0.644,31.15,True,True,False,PF00005:ABC transporter(21-211),"IPR003439:ABC transporter-like, ATP-binding domain(6-284); IPR003593:AAA+ ATPase domain(30-261); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-284)"
+Q9LCT3_protein_S16,Q9LCT3,PA4403,secA,protein,6,0.637,44.86,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9LCT3_protein_S17,Q9LCT3,PA4403,secA,protein,4,0.636,61.29,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9LCT3_protein_S18,Q9LCT3,PA4403,secA,protein,4,0.632,53.36,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9HZE7_carb_S2,Q9HZE7,PA3061,pelD,carb,4,0.632,72.42,True,False,True,PF32929:PelD N-terminal domain(19-128),
+Q9LCT3_protein_S19,Q9LCT3,PA4403,secA,protein,3,0.625,56.97,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+Q9I4X0_carb_S1,Q9I4X0,PA1003,mvfR,carb,3,0.622,20.4,True,True,True,PF03466:LysR substrate binding domain(139-292),"IPR005119:LysR, substrate-binding(139-292); IPR050176:LysR-type transcriptional regulator(4-301)"
+P14756_carb_S5,P14756,PA3724,lasB,carb,4,0.614,13.0,True,True,False,"PF02868:Thermolysin metallopeptidase, alpha-helical domain(348-492)","IPR001570:Peptidase M4, C-terminal(348-492); IPR027268:Peptidase M4/M1, CTD superfamily(350-497); IPR050728:Extracellular Zinc Metalloprotease M4(48-496)"
+G3XD98_ligand_S3,G3XD98,PA0928,gacS,ligand,4,0.613,38.37,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)","IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(471-489); IPR005467:Histidine kinase domain(290-511)"
+Q9I6C1_protein_S35,Q9I6C1,PA0373,ftsY,protein,6,0.611,22.21,False,False,False,,
+O69754_ligand_S3,O69754,PA4215,phzF1,ligand,4,0.603,12.91,True,True,False,PF02567:Phenazine biosynthesis-like protein(7-274),IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q9HW35_lipid_S8,Q9HW35,PA4367,bifA,lipid,9,0.599,90.59,False,False,False,,
+Q9LCT3_carb_S6,Q9LCT3,PA4403,secA,carb,3,0.597,23.26,True,True,False,PF07517:SecA DEAD-like domain(6-231),"IPR000185:Protein translocase subunit SecA(5-873); IPR011115:SecA DEAD-like, N-terminal(6-402); IPR014001:Helicase superfamily 1/2, ATP-binding domain(89-247)"
+P29248_protein_S8,P29248,PA1455,fliA,protein,3,0.588,31.32,False,True,False,,"IPR000943:RNA polymerase sigma-70(11-243); IPR012845:RNA polymerase sigma factor, FliA/WhiG(22-241); IPR013324:RNA polymerase sigma factor, region 3/4-like(163-244)"
+Q9I310_carb_S4,Q9I310,PA1727,mucR,carb,4,0.584,33.02,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+Q9I3B1_protein_S33,Q9I3B1,PA1611,,protein,5,0.575,171.02,False,False,False,,
+Q9I310_dna_rna_S1,Q9I310,PA1727,mucR,dna_rna,5,0.571,25.45,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+G3XD98_lipid_S8,G3XD98,PA0928,gacS,lipid,6,0.568,109.74,False,False,False,,
+Q9I3B1_ligand_S3,Q9I3B1,PA1611,,ligand,5,0.567,42.1,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)","IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(419-433); IPR005467:Histidine kinase domain(272-494)"
+O69754_carb_S5,O69754,PA4215,phzF1,carb,6,0.565,15.73,True,True,False,PF02567:Phenazine biosynthesis-like protein(7-274),IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q9I4X1_carb_S3,Q9I4X1,PA0998,pqsC,carb,3,0.565,12.15,False,True,True,,IPR016039:Thiolase-like(1-348)
+G3XD98_ligand_S4,G3XD98,PA0928,gacS,ligand,5,0.552,43.87,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)","IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(454-464); IPR005467:Histidine kinase domain(290-511)"
+Q9I3B1_ligand_S4,Q9I3B1,PA1611,,ligand,13,0.55,31.39,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(378-493)","IPR003594:Histidine kinase/HSP90-like ATPase domain(378-494); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(437-447); IPR005467:Histidine kinase domain(272-494)"
+G3XD98_ligand_S5,G3XD98,PA0928,gacS,ligand,6,0.544,44.35,True,True,False,"PF02518:Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase(395-510)","IPR003594:Histidine kinase/HSP90-like ATPase domain(395-511); IPR004358:Signal transduction histidine kinase-related protein, C-terminal(436-450); IPR005467:Histidine kinase domain(290-511)"
+Q9I4X3_ligand_S7,Q9I4X3,PA0996,pqsA,ligand,7,0.499,12.69,True,True,True,PF00501:AMP-binding enzyme(18-363),"IPR000873:AMP-dependent synthetase/ligase domain(18-363); IPR042099:ANL, N-terminal domain(13-397)"
+Q9HYY6_carb_S1,Q9HYY6,PA3254,,carb,4,0.497,29.26,True,True,False,PF08402:TOBE domain(257-327),"IPR008995:Molybdate/tungstate binding, C-terminal(252-327); IPR013611:Transport-associated OB, type 2(257-327); IPR050093:ABC Transporter, Small Molecule Importer(2-306)"
+Q9HT74_dna_rna_S1,Q9HT74,PA5499,np20,dna_rna,4,0.495,26.66,True,True,False,PF01475:Ferric uptake regulator family(35-154),IPR002481:Ferric-uptake regulator(14-165); IPR036388:Winged helix-like DNA-binding domain superfamily(17-105); IPR036390:Winged helix DNA-binding domain superfamily(29-159)
+Q9I6C1_carb_S2,Q9I6C1,PA0373,ftsY,carb,4,0.494,45.96,False,False,False,,
+Q9I6C1_carb_S3,Q9I6C1,PA0373,ftsY,carb,5,0.491,53.17,False,False,False,,
+Q9I6C1_carb_S4,Q9I6C1,PA0373,ftsY,carb,4,0.481,48.63,False,False,False,,
+Q9I6C1_carb_S5,Q9I6C1,PA0373,ftsY,carb,4,0.478,52.65,False,False,False,,
+Q9I4X0_carb_S2,Q9I4X0,PA1003,mvfR,carb,4,0.477,16.95,True,True,True,PF03466:LysR substrate binding domain(139-292),"IPR005119:LysR, substrate-binding(139-292); IPR050176:LysR-type transcriptional regulator(4-301)"
+Q9I6C1_carb_S6,Q9I6C1,PA0373,ftsY,carb,3,0.462,54.59,False,False,False,,
+Q9HZ23_lipid_S14,Q9HZ23,PA3217,cyaB,lipid,4,0.462,54.35,False,False,False,,
+Q9I4X0_carb_S3,Q9I4X0,PA1003,mvfR,carb,6,0.445,22.09,False,True,True,,IPR050176:LysR-type transcriptional regulator(4-301)
+Q9HZ23_carb_S2,Q9HZ23,PA3217,cyaB,carb,3,0.436,93.51,False,True,False,,IPR050697:Adenylyl/Guanylyl Cyclase Class-3/4(91-424)
+Q9I6C1_carb_S7,Q9I6C1,PA0373,ftsY,carb,3,0.436,45.01,False,False,False,,
+Q9I4X3_ligand_S8,Q9I4X3,PA0996,pqsA,ligand,4,0.409,14.87,True,True,True,PF00501:AMP-binding enzyme(18-363),"IPR000873:AMP-dependent synthetase/ligase domain(18-363); IPR042099:ANL, N-terminal domain(13-397)"
+Q9I310_dna_rna_S5,Q9I310,PA1727,mucR,dna_rna,4,0.409,29.97,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+Q9HZE7_dna_rna_S1,Q9HZE7,PA3061,pelD,dna_rna,6,0.401,14.47,False,False,True,,
+Q9I4X0_carb_S4,Q9I4X0,PA1003,mvfR,carb,3,0.392,30.2,False,True,True,,IPR050176:LysR-type transcriptional regulator(4-301)
+Q9HXP8_dna_rna_S1,Q9HXP8,PA3746,ffh,dna_rna,3,0.377,35.56,True,True,False,PF02978:Signal peptide binding domain(310-447),"IPR004125:Signal recognition particle, SRP54 subunit, M-domain(310-447); IPR004780:Signal recognition particle protein(2-432); IPR022941:Signal recognition particle, SRP54 subunit(1-443)"
+Q9LCT3_ligand_S5,Q9LCT3,PA4403,secA,ligand,6,0.358,20.26,True,True,False,PF01043:SecA preprotein cross-linking domain(232-358),"IPR000185:Protein translocase subunit SecA(5-873); IPR011115:SecA DEAD-like, N-terminal(6-402); IPR011130:SecA, preprotein cross-linking domain(228-358)"
+Q9I310_dna_rna_S6,Q9I310,PA1727,mucR,dna_rna,8,0.343,22.78,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+Q9LCT3_carb_S8,Q9LCT3,PA4403,secA,carb,4,0.32,61.29,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+P55222_dna_rna_S5,P55222,PA0652,vfr,dna_rna,3,0.313,14.63,True,True,True,PF13545:Crp-like helix-turn-helix domain(146-207),IPR012318:Crp-type HTH domain(142-214); IPR036388:Winged helix-like DNA-binding domain superfamily(143-211); IPR036390:Winged helix DNA-binding domain superfamily(143-211)
+Q9LCT3_carb_S9,Q9LCT3,PA4403,secA,carb,3,0.296,53.84,False,True,False,,"IPR000185:Protein translocase subunit SecA(5-873); IPR036266:SecA, Wing/Scaffold superfamily(620-904)"
+P29248_lipid_S1,P29248,PA1455,fliA,lipid,3,0.281,33.41,False,True,False,,"IPR000943:RNA polymerase sigma-70(11-243); IPR012845:RNA polymerase sigma factor, FliA/WhiG(22-241); IPR013324:RNA polymerase sigma factor, region 3/4-like(163-244)"
+Q7DC81_ligand_S6,Q7DC81,PA4214,phzE1,ligand,5,0.258,32.39,False,True,False,,IPR005801:ADC synthase(4-391)
+Q9I310_dna_rna_S8,Q9I310,PA1727,mucR,dna_rna,4,0.25,21.81,True,True,True,"PF00990:Diguanylate cyclase, GGDEF domain(263-418)",IPR000160:GGDEF domain(252-425); IPR029787:Nucleotide cyclase(268-425); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(258-436)
+P14756_ligand_S1,P14756,PA3724,lasB,ligand,4,0.247,13.0,True,True,False,"PF02868:Thermolysin metallopeptidase, alpha-helical domain(348-492)","IPR001570:Peptidase M4, C-terminal(348-492); IPR027268:Peptidase M4/M1, CTD superfamily(350-497); IPR050728:Extracellular Zinc Metalloprotease M4(48-496)"
+Q9HW35_dna_rna_S4,Q9HW35,PA4367,bifA,dna_rna,4,0.24,52.66,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(251-407)",IPR000160:GGDEF domain(239-413); IPR029787:Nucleotide cyclase(255-411); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(249-418)
+Q9HT74_dna_rna_S2,Q9HT74,PA5499,np20,dna_rna,3,0.236,28.77,True,True,False,PF01475:Ferric uptake regulator family(35-154),IPR002481:Ferric-uptake regulator(14-165); IPR036388:Winged helix-like DNA-binding domain superfamily(17-105); IPR036390:Winged helix DNA-binding domain superfamily(29-159)
+O69754_ligand_S4,O69754,PA4215,phzF1,ligand,4,0.221,14.29,True,True,False,PF02567:Phenazine biosynthesis-like protein(7-274),IPR003719:Phenazine biosynthesis PhzF-like(1-276)
+Q7DC82_ligand_S5,Q7DC82,PA4212,phzC1,ligand,6,0.218,13.0,True,True,False,PF01474:Class-II DAHP synthetase family(161-383),"IPR002480:DAHP synthetase, class II(57-405); IPR013785:Aldolase-type TIM barrel(36-392)"
+P21629_dna_rna_S2,P21629,PA1071,braF,dna_rna,4,0.216,15.25,True,True,False,PF00005:ABC transporter(22-181),"IPR003439:ABC transporter-like, ATP-binding domain(6-254); IPR003593:AAA+ ATPase domain(30-231); IPR027417:P-loop containing nucleoside triphosphate hydrolase(4-254)"
+Q9HW35_dna_rna_S5,Q9HW35,PA4367,bifA,dna_rna,6,0.199,48.58,True,True,False,"PF00990:Diguanylate cyclase, GGDEF domain(251-407)",IPR000160:GGDEF domain(239-413); IPR029787:Nucleotide cyclase(255-411); IPR043128:Reverse transcriptase/Diguanylate cyclase domain(249-418)
+P21629_dna_rna_S3,P21629,PA1071,braF,dna_rna,7,0.179,14.95,True,True,False,PF00005:ABC transporter(22-181),"IPR003439:ABC transporter-like, ATP-binding domain(6-254); IPR003593:AAA+ ATPase domain(30-231); IPR027417:P-loop containing nucleoside triphosphate hydrolase(4-254)"
+P21630_dna_rna_S2,P21630,PA1070,braG,dna_rna,6,0.178,15.16,True,True,False,PF00005:ABC transporter(17-161),"IPR003439:ABC transporter-like, ATP-binding domain(2-233); IPR003593:AAA+ ATPase domain(26-212); IPR027417:P-loop containing nucleoside triphosphate hydrolase(1-233)"
+P14789_ligand_S1,P14789,PA1871,lasA,ligand,3,0.128,15.82,False,True,False,,"IPR000841:Peptidase M23A, B-lytic metalloendopeptidase(372-395); IPR011055:Duplicated hybrid motif(226-418)"
+P09785_ligand_S4,P09785,PA1001,phnA,ligand,5,0.125,13.49,True,True,False,PF00425:chorismate binding enzyme(119-510),"IPR005257:Anthranilate synthase component I, TrpE-like, bacterial(13-521); IPR005801:ADC synthase(16-521); IPR015890:Anthranilate synthase-like domain(119-510)"
+Q9I742_dna_rna_S1,Q9I742,PA0090,clpV1,dna_rna,4,0.124,16.63,False,True,False,,"IPR003593:AAA+ ATPase domain(229-370); IPR003959:ATPase, AAA-type, core(234-366); IPR017729:AAA+ ATPase ClpV1(13-888)"
+Q9I4L5_ligand_S2,Q9I4L5,PA1120,tpbB,ligand,3,0.122,72.99,False,True,False,,IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+Q9I742_dna_rna_S2,Q9I742,PA0090,clpV1,dna_rna,3,0.114,34.11,False,True,False,,"IPR017729:AAA+ ATPase ClpV1(13-888); IPR027417:P-loop containing nucleoside triphosphate hydrolase(183-579); IPR041546:ClpA/ClpB, AAA lid domain(373-468)"
+Q9I4L5_dna_rna_S1,Q9I4L5,PA1120,tpbB,dna_rna,3,0.105,58.36,True,True,False,PF00672:HAMP domain(181-232),IPR003660:HAMP domain(181-236); IPR052163:Diguanylate Cyclase/Regulatory Protein(117-427)
+P14789_ligand_S2,P14789,PA1871,lasA,ligand,3,0.072,12.74,False,True,False,,IPR011055:Duplicated hybrid motif(226-418)
+Q9I742_dna_rna_S3,Q9I742,PA0090,clpV1,dna_rna,5,0.072,22.94,False,True,False,,"IPR004176:Clp, repeat (R) N-terminal domain(10-151); IPR017729:AAA+ ATPase ClpV1(13-888); IPR036628:Clp, N-terminal domain superfamily(1-161)"
