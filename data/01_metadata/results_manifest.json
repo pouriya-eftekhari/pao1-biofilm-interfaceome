@@ -1,0 +1,5139 @@
+{
+  "schema_meta": {
+    "schema_version": "2.1.0",
+    "previous_schema_version": "2.0.0",
+    "project_name": "PAO1_Biofilm_Interfaceome_v2",
+    "target_journal": "Computational Biology and Chemistry (Elsevier)",
+    "created_utc": "2026-12-23T05:44:00Z",
+    "last_updated_utc": "2026-12-24T11:34:21Z",
+    "single_source_of_truth_policy": {
+      "enforce_numeric_sync_across_text_tables_figures": true,
+      "float_tolerance": 0.001,
+      "unified_bootstrap_replicates": 10000,
+      "bootstrap_seed": 42,
+      "fdr_method": "Benjamini-Hochberg",
+      "allow_manual_figure_patching": false
+    },
+    "scope_pruning_and_upgrades_v2_1": {
+      "pruned": [
+        "Step 1.1: 7 long proteins >1,022 aa (bacterial AFDB single-file ceiling ~1,280 aa; minimal statistical gain)",
+        "Step 4.3: Generic FDA virtual screening library docking (MW/lipophilicity bias; PhzE1 dimer/PhzE2 paralog caveat)",
+        "Step 4.4: 100 ns explicit-solvent GROMACS MD on free Colab T4 (impractical runtime for 630-1,260 aa systems)"
+      ],
+      "added_high_yield_replacements": [
+        "Step 1.5: ProteinMPNN inverse-folding decoupling (delta_func = C_ESM2_mask - C_MPNN)",
+        "Step 1.6: PeSTo-Carbs 6th biofilm-specific carbohydrate/exopolysaccharide channel",
+        "Step 3.6: Intra-proteome PAO1 paralog redundancy and pocket-identity audit (MMseqs2)",
+        "Step 3.7: 2D in silico resistance-escape and anchor-residue mapping (delta_logP_MPNN vs delta_LLR_ESM2)",
+        "Step 4.2: Quantitative pocket-level selectivity matrix and bacterial-vs-human Selectivity Handles"
+      ]
+    }
+  },
+  "design_locks_and_conflict_resolutions": {
+    "conflict_1_surface_neighborhood": {
+      "feature_name": "C_bar_8A_surf",
+      "radius_angstrom": 8.0,
+      "rsa_cutoff": 0.2,
+      "policy": "Average ESM-2 Cmask strictly over solvent-exposed neighbors (RSA >= 0.20) or RSA-weighted neighbors to prevent buried-core leakage."
+    },
+    "conflict_2_small_channel_cv": {
+      "homology_cluster_identity_cutoff": 0.3,
+      "clustering_tool": "MMseqs2",
+      "primary_model_all_channels": "wCFIS_constrained_3param",
+      "outer_cv_folds": 5,
+      "inner_cv_folds_default": 5,
+      "inner_cv_folds_if_clusters_lt_10": 3,
+      "l2_meta_learner_channels": [
+        "Global_3Ch_Aligned",
+        "Ligand_Active",
+        "Lipid_TM",
+        "PPI_PDB"
+      ],
+      "framing_policy": "Frame wCFIS as a lightweight, interpretable, post-hoc calibrated fusion framework requiring no base-model retraining—not as a novel deep-learning architecture (acknowledging end-to-end models such as SaProt/ESM-3)."
+    },
+    "conflict_3_long_proteins": {
+      "status": "PRUNED_IN_V2_1",
+      "policy": "Maintain clean <= 1,022 aa length boundary (174 curated AFDB v6 structures, 64,997 residues). The 7 excluded proteins remain documented in Supplementary Table S1."
+    },
+    "conflict_4_initiator_methionine_m1": {
+      "policy": "Retain M1 in 3D PDB coordinates for SASA/RSA, PeSTo/PeSTo-Carbs geometry, and ProteinMPNN backbone context; mask M1 strictly in ESM-2 scoring, delta_func, C_bar_8A_surf neighborhood averaging, hotspot selection, and patch assembly."
+    },
+    "conflict_5_housekeeping_filter_boundary": {
+      "phase1_and_2_sasa_and_benchmarks": "KEEP_ALL_PROTEINS",
+      "phase3_target_prioritization": "EXCLUDE_HOUSEKEEPING_TO_SUPP_POSITIVE_CONTROL"
+    },
+    "conflict_6_phase4_lead_selection": {
+      "policy": "Data-driven selection of Tier 1A/1B/2 focus targets strictly AFTER Phase 3 Pareto frontier, paralog redundancy audit, and GEO biofilm RNA-seq expression confirmation. Account for PhzE homodimer crystal structure and PhzE2 paralog explicitly."
+    },
+    "conflict_7_alphafold3_scope": {
+      "policy": "Use AF3 strictly for natural cofactors, ions, and multimers (e.g., PqsH + FAD, CsrA homodimer + RNA, PhzE1 homodimer + Mg2+). Generic FDA virtual screening and 100 ns MD are pruned in v2.1; any optional control docking uses native substrate or known inhibitor only."
+    },
+    "conflict_8_proteinmpnn_delta_func": {
+      "policy": "Compute delta_func = C_ESM2_mask - C_MPNN (and full 20-AA ΔlogP_MPNN vs ΔLLR_ESM2) using PyTorch-native ProteinMPNN on fixed AFDB backbones to decouple functional constraint from folding stability. Audit scale parity (raw vs z-scored) and correlation before entering wCFIS ablations."
+    },
+    "conflict_9_pesto_carbs_channel6": {
+      "policy": "Run PeSTo-Carbs across all 174 AFDB v6 models as a 6th biofilm-specific carbohydrate channel. First audit UniProt/BioLiP carbohydrate annotations; if site count is too sparse for powered CV, report as an exploratory biofilm matrix atlas layer (Pel/Psl/alginate enzymes)."
+    },
+    "conflict_10_biolip_and_real_world_expectations": {
+      "biolip_leakage_guard": "Evaluate wCFIS on BioLiP holo ligand contacts (< 4.5 A) strictly zero-shot/frozen from UniProt Nested CV weights. Frame whole-cavity detection (BioLiP) vs conserved catalytic-core isolation (UniProt).",
+      "msa_baseline": "Fetch MSAs via ColabFold MMseqs2 API (no full UniRef50 download); highlight alignment-free speed alongside accuracy parity on well-sampled bacterial families.",
+      "pangenome_snps": "Pool sites across prioritized targets and compare wCFIS/MI between polymorphic (SNP > 0) and invariant (SNP = 0) residues rather than relying on noisy per-protein linear correlations.",
+      "geo_rnaseq": "Use GEO biofilm RNA-seq strictly to confirm active expression in biofilm, NOT as an upregulated-only (Log2FC > 1) exclusion filter."
+    },
+    "conflict_11_paralog_redundancy": {
+      "policy": "Screen all 174 targets against the full PAO1 reference proteome via MMseqs2 and compute exact pocket-lining sequence identity against paralogs to classify non-redundant targets, dual-paralog polypharmacology opportunities, and bypass liabilities."
+    }
+  },
+  "phase1_data_and_qc": {
+    "status": "COMPLETED",
+    "v1_baseline_reference": {
+      "kegg_pathways": [
+        "pae02025",
+        "pae02024"
+      ],
+      "kegg_unique_loci": 192,
+      "uniprot_mapped_proteins": 182,
+      "length_excluded_gt_1022aa": 7,
+      "plddt_excluded_lt_70": 1,
+      "curated_structures": 174,
+      "curated_residues": 64997,
+      "mean_plddt": 89.6,
+      "module_split": {
+        "biofilm_only": 80,
+        "qs_only": 72,
+        "dual_pathway_bridge": 22
+      }
+    },
+    "step_1_1_long_proteins_audit": {
+      "status": "PRUNED_EXCLUDED_KEPT_IN_SUPP_S1",
+      "reason": "Retained <= 1,022 aa cohort lock; bacterial AFDB single-file ceiling ~1,280 aa and negligible statistical power gain.",
+      "candidates": [
+        {
+          "gene": "chpA",
+          "locus": "PA0413",
+          "length_aa": 2472,
+          "included_in_v2": false
+        },
+        {
+          "gene": "PA1874",
+          "locus": "PA1874",
+          "length_aa": 2468,
+          "included_in_v2": false
+        },
+        {
+          "gene": "tssM1",
+          "locus": "PA2361",
+          "length_aa": 1271,
+          "included_in_v2": false
+        },
+        {
+          "gene": "pelB",
+          "locus": "PA3063",
+          "length_aa": 1193,
+          "included_in_v2": false
+        },
+        {
+          "gene": "tssM",
+          "locus": "PA1669",
+          "length_aa": 1175,
+          "included_in_v2": false
+        },
+        {
+          "gene": "ppkA",
+          "locus": "PA0074",
+          "length_aa": 1032,
+          "included_in_v2": false
+        },
+        {
+          "gene": "mexI",
+          "locus": "PA4207",
+          "length_aa": 1029,
+          "included_in_v2": false
+        }
+      ]
+    },
+    "step_1_2_m1_masking": {
+      "status": "COMPLETED",
+      "m1_positions_masked_in_scoring": 75,
+      "m1_retained_in_3d_sasa_and_backbone": true,
+      "m1_already_trimmed_in_clean_pdb": 99
+    },
+    "step_1_3_full_tier2_cmask": {
+      "status": "COMPLETED",
+      "esm2_model": "facebook/esm2_t33_650M_UR50D",
+      "total_residues_target": 64997,
+      "total_residues_scored_cmask": 64997,
+      "save_full_20aa_llr_matrix_for_step_3_7": true,
+      "checkpoint_interval_proteins": 20,
+      "runtime_minutes": 38.95,
+      "cmask_vs_cwt_spearman_rho": 0.836,
+      "cmask_vs_mimask_spearman_rho": 0.8968,
+      "parity_vs_v1_benchmark57_spearman_rho": 0.99974,
+      "parity_vs_v1_benchmark57_max_abs_diff": 0.08102
+    },
+    "step_1_4_full_subproteome_foldseek_human": {
+      "status": "COMPLETED",
+      "mode": "3diaa",
+      "target_db": "Alphafold/Swiss-Prot_taxId_9606_local",
+      "evalue_cutoff": 0.01,
+      "proteins_target": 174,
+      "proteins_searched": 174,
+      "blastp_none_count": 130,
+      "blastp_none_but_foldseek_hit_count": 72,
+      "blastp_false_negative_rate_pct": 55.38,
+      "blastp_reference_db": "UniProt_Human_SwissProt_reviewed (n=20429)",
+      "runtime_minutes": 3.29,
+      "human_clean_both_count_e01": 58,
+      "both_hit_count_e01": 41,
+      "sensitivity_cutoffs": {
+        "blast_e01_vs_fs_e01_prob05": {
+          "blastp_none_count": 130,
+          "blastp_none_but_foldseek_hit_count": 68,
+          "blastp_false_negative_rate_pct": 52.31
+        },
+        "blast_e01_vs_fs_e01_tm05": {
+          "blastp_none_count": 130,
+          "blastp_none_but_foldseek_hit_count": 41,
+          "blastp_false_negative_rate_pct": 31.54
+        },
+        "blast_e1e3_vs_fs_e01": {
+          "blastp_none_count": 139,
+          "blastp_none_but_foldseek_hit_count": 78,
+          "blastp_false_negative_rate_pct": 56.12
+        },
+        "blast_e1e5_vs_fs_e01": {
+          "blastp_none_count": 148,
+          "blastp_none_but_foldseek_hit_count": 87,
+          "blastp_false_negative_rate_pct": 58.78
+        }
+      }
+    },
+    "step_1_5_proteinmpnn_inverse_folding": {
+      "status": "COMPLETED",
+      "tool": "ProteinMPNN",
+      "implementation": "PyTorch_native",
+      "proteins_target": 174,
+      "total_residues_target": 64997,
+      "save_full_20aa_logp_matrix_for_step_3_7": true,
+      "runtime_minutes": 2.9,
+      "c_esm2_vs_c_mpnn_spearman_rho": 0.3567,
+      "delta_func_definition": "C_ESM2_mask - C_MPNN",
+      "delta_func_medians_by_class": {
+        "Ion": 0.3682,
+        "Ligand": 0.3161,
+        "DNA_RNA": 0.1968,
+        "Lipid": 0.1922,
+        "PPI": 0.2302,
+        "Exposed_NonInt": 0.0905
+      },
+      "checkpoint": "vanilla_model_weights/v_48_020.pt",
+      "conditional_decoding_orders": 16,
+      "sanity_median_mpnn_cond_buried": 0.5194,
+      "sanity_median_mpnn_cond_exposed": 0.2212
+    },
+    "step_1_6_pesto_carbs_channel6": {
+      "status": "COMPLETED",
+      "tool": "PeSTo-Carbs",
+      "proteins_target": 174,
+      "runtime_minutes": 1.18,
+      "uniprot_biolip_carb_site_audit": {
+        "n_proteins_with_carb_sites": 0,
+        "n_carb_residues": 0,
+        "sufficient_for_full_benchmark": false
+      },
+      "reporting_mode": "exploratory_biofilm_matrix_atlas",
+      "carb_hotspots_p_ge_0_7": 2270,
+      "carb_patches_cc_8A": 211,
+      "key_matrix_enzymes_summary": {
+        "PelA": {
+          "found_in_174": true,
+          "uniprot_id": "Q9HZE4",
+          "max_p_carb": 0.983,
+          "n_hotspots_ge_0_7": 47,
+          "top_residues": [
+            604,
+            665,
+            160,
+            218,
+            199
+          ]
+        },
+        "AlgA": {
+          "found_in_174": true,
+          "uniprot_id": "P07874",
+          "max_p_carb": 0.9926,
+          "n_hotspots_ge_0_7": 45,
+          "top_residues": [
+            85,
+            392,
+            8,
+            86,
+            461
+          ]
+        },
+        "PslH": {
+          "found_in_174": true,
+          "uniprot_id": "Q9I1N1",
+          "max_p_carb": 0.9844,
+          "n_hotspots_ge_0_7": 44,
+          "top_residues": [
+            264,
+            138,
+            24,
+            17,
+            139
+          ]
+        },
+        "PslK": {
+          "found_in_174": true,
+          "uniprot_id": "Q9I1M8",
+          "max_p_carb": 0.8897,
+          "n_hotspots_ge_0_7": 15,
+          "top_residues": [
+            153,
+            54,
+            7,
+            155,
+            442
+          ]
+        }
+      },
+      "checkpoint": "ps-g.pt",
+      "carb_proteins_with_hotspots": 160
+    },
+    "v2_curated_dataset_summary": {
+      "curated_structures": 174,
+      "curated_residues": 64997,
+      "mean_plddt": 89.6,
+      "module_split": {
+        "biofilm_only": 80,
+        "qs_only": 72,
+        "dual_pathway_bridge": 22
+      },
+      "hotspots_p_ge_0_7_unique_5ch": 15121,
+      "hotspots_p_ge_0_7_unique_6ch": 16047,
+      "total_patches_cc_8A_5ch": 713,
+      "total_patches_cc_8A_6ch": 924,
+      "total_subpatches_avglink_10A": {
+        "five_channel": 2879,
+        "six_channel": 3251,
+        "sensitivity_12A_six_channel": 2632
+      }
+    }
+  },
+  "phase2_algorithm_and_benchmarks": {
+    "status": "COMPLETED",
+    "sasa_protein_level_table4_cmask": {
+      "rsa_definition": "Tien_2013",
+      "rsa_cutoff": 0.2,
+      "conservation_metric": "Cmask_unified",
+      "channels": {
+        "Ion": {
+          "paired_n": 113,
+          "median_interface": 0.9543,
+          "median_exposed": 0.3396,
+          "median_paired_delta": 0.5486,
+          "delta_ci95": [
+            0.4912,
+            0.6034
+          ],
+          "pct_higher": 90.27,
+          "wilcoxon_q_fdr": 1.974e-18,
+          "ols_beta_adj": 0.2798,
+          "ols_cr1_se": 0.0154,
+          "ols_q_fdr": 3.878e-73
+        },
+        "Ligand": {
+          "paired_n": 123,
+          "median_interface": 0.7532,
+          "median_exposed": 0.3396,
+          "median_paired_delta": 0.3812,
+          "delta_ci95": [
+            0.2806,
+            0.4725
+          ],
+          "pct_higher": 84.55,
+          "wilcoxon_q_fdr": 4.956e-18,
+          "ols_beta_adj": 0.2021,
+          "ols_cr1_se": 0.0144,
+          "ols_q_fdr": 1.775e-44
+        },
+        "DNA_RNA": {
+          "paired_n": 66,
+          "median_interface": 0.5304,
+          "median_exposed": 0.3339,
+          "median_paired_delta": 0.1512,
+          "delta_ci95": [
+            0.0159,
+            0.258
+          ],
+          "pct_higher": 66.67,
+          "wilcoxon_q_fdr": 2.008e-05,
+          "ols_beta_adj": 0.1041,
+          "ols_cr1_se": 0.0275,
+          "ols_q_fdr": 0.0001753
+        },
+        "Lipid": {
+          "paired_n": 108,
+          "median_interface": 0.4532,
+          "median_exposed": 0.341,
+          "median_paired_delta": 0.1131,
+          "delta_ci95": [
+            0.0766,
+            0.1588
+          ],
+          "pct_higher": 80.56,
+          "wilcoxon_q_fdr": 4.261e-10,
+          "ols_beta_adj": 0.0142,
+          "ols_cr1_se": 0.0183,
+          "ols_q_fdr": 0.4384
+        },
+        "PPI": {
+          "paired_n": 151,
+          "median_interface": 0.5001,
+          "median_exposed": 0.3413,
+          "median_paired_delta": 0.12,
+          "delta_ci95": [
+            0.0626,
+            0.1577
+          ],
+          "pct_higher": 77.48,
+          "wilcoxon_q_fdr": 1.125e-13,
+          "ols_beta_adj": 0.0804,
+          "ols_cr1_se": 0.0126,
+          "ols_q_fdr": 2.798e-10
+        },
+        "Carbohydrate_Optional": {
+          "paired_n": 160,
+          "median_interface": 0.5816,
+          "median_exposed": 0.3468,
+          "median_paired_delta": 0.2111,
+          "delta_ci95": [
+            0.1677,
+            0.2733
+          ],
+          "pct_higher": 80.0,
+          "wilcoxon_q_fdr": 2.363e-19,
+          "ols_beta_adj": 0.1384,
+          "ols_cr1_se": 0.015,
+          "ols_q_fdr": 4.794e-20
+        },
+        "Pooled_Hotspots": {
+          "paired_n": 174,
+          "median_interface": 0.5587,
+          "median_exposed": 0.3415,
+          "median_paired_delta": 0.1861,
+          "delta_ci95": [
+            0.1487,
+            0.2123
+          ],
+          "pct_higher": 88.51,
+          "wilcoxon_q_fdr": 6.781e-24,
+          "ols_beta_adj": 0.0816,
+          "ols_cr1_se": 0.0101,
+          "ols_q_fdr": 1.016e-15
+        }
+      }
+    },
+    "delta_func_decoupling_validation": {
+      "status": "COMPLETED",
+      "metric": "delta_func = C_ESM2_mask - C_MPNN (and z-scored sensitivity)",
+      "channels": {
+        "Ion": {
+          "paired_n": 113,
+          "median_delta_func_interface": 0.3528,
+          "median_delta_func_exposed": 0.0709,
+          "median_paired_diff": 0.3035,
+          "diff_ci95": [
+            0.1925,
+            0.3362
+          ],
+          "pct_higher": 91.15,
+          "wilcoxon_q_fdr": 5.361e-17,
+          "ols_beta_adj": 0.2944,
+          "ols_cr1_se": 0.0195,
+          "ols_q_fdr": 2.226e-51,
+          "z_scored_median_paired_diff": 0.8942,
+          "z_scored_wilcoxon_q_fdr": 8.861e-15
+        },
+        "Ligand": {
+          "paired_n": 123,
+          "median_delta_func_interface": 0.2749,
+          "median_delta_func_exposed": 0.071,
+          "median_paired_diff": 0.1898,
+          "diff_ci95": [
+            0.1609,
+            0.2551
+          ],
+          "pct_higher": 86.99,
+          "wilcoxon_q_fdr": 2.393e-15,
+          "ols_beta_adj": 0.2591,
+          "ols_cr1_se": 0.0154,
+          "ols_q_fdr": 1.366e-62,
+          "z_scored_median_paired_diff": 0.6241,
+          "z_scored_wilcoxon_q_fdr": 7.012e-14
+        },
+        "DNA_RNA": {
+          "paired_n": 66,
+          "median_delta_func_interface": 0.1889,
+          "median_delta_func_exposed": 0.0699,
+          "median_paired_diff": 0.118,
+          "diff_ci95": [
+            0.0604,
+            0.1757
+          ],
+          "pct_higher": 72.73,
+          "wilcoxon_q_fdr": 0.0001747,
+          "ols_beta_adj": 0.1525,
+          "ols_cr1_se": 0.0277,
+          "ols_q_fdr": 3.683e-08,
+          "z_scored_median_paired_diff": 0.4012,
+          "z_scored_wilcoxon_q_fdr": 0.0002959
+        },
+        "Lipid": {
+          "paired_n": 108,
+          "median_delta_func_interface": 0.2171,
+          "median_delta_func_exposed": 0.0804,
+          "median_paired_diff": 0.1162,
+          "diff_ci95": [
+            0.079,
+            0.1584
+          ],
+          "pct_higher": 82.41,
+          "wilcoxon_q_fdr": 1.124e-12,
+          "ols_beta_adj": 0.1285,
+          "ols_cr1_se": 0.0189,
+          "ols_q_fdr": 1.131e-11,
+          "z_scored_median_paired_diff": 0.4068,
+          "z_scored_wilcoxon_q_fdr": 3.46e-12
+        },
+        "PPI": {
+          "paired_n": 151,
+          "median_delta_func_interface": 0.2276,
+          "median_delta_func_exposed": 0.0758,
+          "median_paired_diff": 0.1046,
+          "diff_ci95": [
+            0.0816,
+            0.1676
+          ],
+          "pct_higher": 80.13,
+          "wilcoxon_q_fdr": 6.491e-18,
+          "ols_beta_adj": 0.1664,
+          "ols_cr1_se": 0.0139,
+          "ols_q_fdr": 7.524e-33,
+          "z_scored_median_paired_diff": 0.3948,
+          "z_scored_wilcoxon_q_fdr": 1.59e-18
+        },
+        "Carbohydrate_Optional": {
+          "paired_n": 160,
+          "median_delta_func_interface": 0.2803,
+          "median_delta_func_exposed": 0.0722,
+          "median_paired_diff": 0.1821,
+          "diff_ci95": [
+            0.1401,
+            0.2398
+          ],
+          "pct_higher": 83.12,
+          "wilcoxon_q_fdr": 2.363e-19,
+          "ols_beta_adj": 0.2441,
+          "ols_cr1_se": 0.0163,
+          "ols_q_fdr": 2.476e-50,
+          "z_scored_median_paired_diff": 0.64,
+          "z_scored_wilcoxon_q_fdr": 1.214e-18
+        },
+        "Pooled_Hotspots": {
+          "paired_n": 174,
+          "median_delta_func_interface": 0.2386,
+          "median_delta_func_exposed": 0.0741,
+          "median_paired_diff": 0.1309,
+          "diff_ci95": [
+            0.1068,
+            0.1592
+          ],
+          "pct_higher": 90.8,
+          "wilcoxon_q_fdr": 4.489e-26,
+          "ols_beta_adj": 0.1663,
+          "ols_cr1_se": 0.0104,
+          "ols_q_fdr": 9.267e-57,
+          "z_scored_median_paired_diff": 0.4323,
+          "z_scored_wilcoxon_q_fdr": 4.954e-25
+        }
+      }
+    },
+    "homology_grouped_nested_cv": {
+      "mmseqs2_min_seq_id": 0.3,
+      "channel_cluster_counts": {
+        "Global_3Ch_Aligned": 38,
+        "Ligand_Active": 27,
+        "Metal_Ion": 17,
+        "DNA_Binding": 8,
+        "Lipid_TM": 18,
+        "PPI_PDB": 33,
+        "Carbohydrate_Optional": 0
+      },
+      "learned_wcfis_weights": {
+        "Global_3Ch_Aligned": {
+          "alpha_cmask_mean": 0.3,
+          "alpha_cmask_sd": 0.1118,
+          "beta_surf8A_mean": 0.0,
+          "beta_surf8A_sd": 0.0,
+          "gamma_plddt_mean": 0.3,
+          "gamma_plddt_sd": 0.2739,
+          "delta_func_exp_mean": 0.0,
+          "ablation_with_delta_func_delta_pr": 0.0
+        },
+        "Ligand_Active": {
+          "alpha_cmask_mean": 1.1,
+          "alpha_cmask_sd": 0.3791,
+          "beta_surf8A_mean": 0.4,
+          "beta_surf8A_sd": 0.285,
+          "gamma_plddt_mean": 0.05,
+          "gamma_plddt_sd": 0.1118,
+          "delta_func_exp_mean": 0.0,
+          "ablation_with_delta_func_delta_pr": 0.0
+        },
+        "Metal_Ion": {
+          "alpha_cmask_mean": 0.1,
+          "alpha_cmask_sd": 0.2236,
+          "beta_surf8A_mean": 0.0,
+          "beta_surf8A_sd": 0.0,
+          "gamma_plddt_mean": 0.15,
+          "gamma_plddt_sd": 0.1369,
+          "delta_func_exp_mean": 0.0,
+          "ablation_with_delta_func_delta_pr": 0.0
+        },
+        "DNA_Binding": {
+          "alpha_cmask_mean": 0.3,
+          "alpha_cmask_sd": 0.2092,
+          "beta_surf8A_mean": 1.5,
+          "beta_surf8A_sd": 0.0,
+          "gamma_plddt_mean": 1.0,
+          "gamma_plddt_sd": 0.0,
+          "delta_func_exp_mean": 0.08,
+          "ablation_with_delta_func_delta_pr": 0.0008
+        },
+        "Lipid_TM": {
+          "alpha_cmask_mean": 0.0,
+          "alpha_cmask_sd": 0.0,
+          "beta_surf8A_mean": 0.0,
+          "beta_surf8A_sd": 0.0,
+          "gamma_plddt_mean": 1.0,
+          "gamma_plddt_sd": 0.0,
+          "delta_func_exp_mean": 0.0,
+          "ablation_with_delta_func_delta_pr": 0.0
+        },
+        "PPI_PDB": {
+          "alpha_cmask_mean": 0.0,
+          "alpha_cmask_sd": 0.0,
+          "beta_surf8A_mean": 0.0,
+          "beta_surf8A_sd": 0.0,
+          "gamma_plddt_mean": 0.3,
+          "gamma_plddt_sd": 0.326,
+          "delta_func_exp_mean": 0.0,
+          "ablation_with_delta_func_delta_pr": 0.0
+        }
+      },
+      "l2_meta_learner_coefficients": {
+        "Global_3Ch_Aligned": {
+          "intercept": -3.7008,
+          "w_logit_pesto": 0.8365,
+          "w_cmask": -0.0574,
+          "w_surf8A": 0.1871,
+          "w_mimask": 0.4861,
+          "w_c_mpnn": 0.0003,
+          "w_delta_func": -0.0579,
+          "w_plddt": 0.3795,
+          "w_rsa": 0.1189
+        },
+        "Ligand_Active": {
+          "intercept": -5.0413,
+          "w_logit_pesto": 0.9583,
+          "w_cmask": 0.2518,
+          "w_surf8A": 0.233,
+          "w_mimask": 0.5343,
+          "w_c_mpnn": 0.0773,
+          "w_delta_func": 0.1866,
+          "w_plddt": -0.0718,
+          "w_rsa": -0.0396
+        },
+        "Lipid_TM": {
+          "intercept": -2.0355,
+          "w_logit_pesto": 2.0474,
+          "w_cmask": -0.3085,
+          "w_surf8A": 0.201,
+          "w_mimask": 0.5661,
+          "w_c_mpnn": -0.0181,
+          "w_delta_func": -0.2836,
+          "w_plddt": 0.5954,
+          "w_rsa": -0.5052
+        },
+        "PPI_PDB": {
+          "intercept": -1.6696,
+          "w_logit_pesto": 1.8195,
+          "w_cmask": 0.1398,
+          "w_surf8A": -0.0052,
+          "w_mimask": -0.1937,
+          "w_c_mpnn": -0.0003,
+          "w_delta_func": 0.1306,
+          "w_plddt": 0.0565,
+          "w_rsa": 0.2339
+        }
+      }
+    },
+    "five_channel_benchmarks_table1": {
+      "Global_3Ch_Aligned": {
+        "n_proteins": 57,
+        "n_homology_clusters": 38,
+        "n_positive_residues": 945,
+        "n_total_residues": 21074,
+        "positive_prevalence_pct": 4.484,
+        "predictors": {
+          "wCFIS_Calibrated": {
+            "roc_auc": 0.743,
+            "roc_ci95": [
+              0.6224,
+              0.9072
+            ],
+            "pr_auc": 0.2775,
+            "pr_ci95": [
+              0.1974,
+              0.4394
+            ],
+            "delta_roc_vs_pesto": -0.0299,
+            "pct_delta_pr_vs_pesto": 3.96,
+            "p_cluster_roc": 0.72393,
+            "p_cluster_pr": 0.72673,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.81394,
+            "ef_1pct": 12.366,
+            "ef_5pct": 7.257,
+            "precision_at_10": 0.4246,
+            "brier_score": 0.03729,
+            "ece": 0.00291
+          },
+          "wCFIS_Raw": {
+            "roc_auc": 0.7835,
+            "roc_ci95": [
+              0.705,
+              0.9025
+            ],
+            "pr_auc": 0.2869,
+            "pr_ci95": [
+              0.2211,
+              0.4314
+            ],
+            "delta_roc_vs_pesto": 0.0105,
+            "pct_delta_pr_vs_pesto": 7.46,
+            "p_cluster_roc": 0.0192,
+            "p_cluster_pr": 0.31177,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.47368,
+            "ef_1pct": 13.0,
+            "ef_5pct": 7.236,
+            "precision_at_10": 0.4246,
+            "brier_score": 0.07327,
+            "ece": 0.12974
+          },
+          "wCFIS_plus_DeltaFunc": {
+            "roc_auc": 0.743,
+            "roc_ci95": [
+              0.6224,
+              0.9072
+            ],
+            "pr_auc": 0.2775,
+            "pr_ci95": [
+              0.1974,
+              0.4394
+            ],
+            "delta_roc_vs_pesto": -0.0299,
+            "pct_delta_pr_vs_pesto": 3.96,
+            "p_cluster_roc": 0.72393,
+            "p_cluster_pr": 0.72673,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.81394,
+            "ef_1pct": 12.366,
+            "ef_5pct": 7.257,
+            "precision_at_10": 0.4246,
+            "brier_score": 0.03729,
+            "ece": 0.00291
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.7895,
+            "roc_ci95": [
+              0.7073,
+              0.9109
+            ],
+            "pr_auc": 0.286,
+            "pr_ci95": [
+              0.221,
+              0.4287
+            ],
+            "delta_roc_vs_pesto": 0.0165,
+            "pct_delta_pr_vs_pesto": 7.12,
+            "p_cluster_roc": 0.015,
+            "p_cluster_pr": 0.40816,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 12.788,
+            "ef_5pct": 7.3,
+            "precision_at_10": 0.4211,
+            "brier_score": 0.05278,
+            "ece": 0.06967
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.787,
+            "roc_ci95": [
+              0.7044,
+              0.9088
+            ],
+            "pr_auc": 0.2877,
+            "pr_ci95": [
+              0.2176,
+              0.4376
+            ],
+            "delta_roc_vs_pesto": 0.014,
+            "pct_delta_pr_vs_pesto": 7.77,
+            "p_cluster_roc": 0.011,
+            "p_cluster_pr": 0.35756,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.52693,
+            "ef_1pct": 12.788,
+            "ef_5pct": 7.236,
+            "precision_at_10": 0.4123,
+            "brier_score": 0.05811,
+            "ece": 0.08064
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.773,
+            "roc_ci95": [
+              0.6916,
+              0.8937
+            ],
+            "pr_auc": 0.267,
+            "pr_ci95": [
+              0.2076,
+              0.4018
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc": 1.0,
+            "p_cluster_pr": 1.0,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": null,
+            "ef_1pct": 13.423,
+            "ef_5pct": 6.961,
+            "precision_at_10": 0.4,
+            "brier_score": 0.09898,
+            "ece": 0.17724
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.6994,
+            "roc_ci95": [
+              0.6211,
+              0.8367
+            ],
+            "pr_auc": 0.157,
+            "pr_ci95": [
+              0.1212,
+              0.2403
+            ],
+            "delta_roc_vs_pesto": -0.0736,
+            "pct_delta_pr_vs_pesto": -41.21,
+            "p_cluster_roc": 0.0034,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 8.138,
+            "ef_5pct": 4.887,
+            "precision_at_10": 0.3386,
+            "brier_score": 0.33681,
+            "ece": 0.48064
+          },
+          "C_MPNN": {
+            "roc_auc": 0.5305,
+            "roc_ci95": [
+              0.4859,
+              0.5858
+            ],
+            "pr_auc": 0.0593,
+            "pr_ci95": [
+              0.0347,
+              0.0915
+            ],
+            "delta_roc_vs_pesto": -0.2425,
+            "pct_delta_pr_vs_pesto": -77.8,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 2.748,
+            "ef_5pct": 1.904,
+            "precision_at_10": 0.1035,
+            "brier_score": 0.22163,
+            "ece": 0.35646
+          },
+          "Delta_Func": {
+            "roc_auc": 0.6589,
+            "roc_ci95": [
+              0.5884,
+              0.7711
+            ],
+            "pr_auc": 0.0903,
+            "pr_ci95": [
+              0.0666,
+              0.1281
+            ],
+            "delta_roc_vs_pesto": -0.1141,
+            "pct_delta_pr_vs_pesto": -66.17,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 3.699,
+            "ef_5pct": 2.856,
+            "precision_at_10": 0.1982,
+            "brier_score": null,
+            "ece": null
+          },
+          "L2_Meta_Learner": {
+            "roc_auc": 0.7418,
+            "roc_ci95": [
+              0.6064,
+              0.922
+            ],
+            "pr_auc": 0.2875,
+            "pr_ci95": [
+              0.2025,
+              0.4592
+            ],
+            "delta_roc_vs_pesto": -0.0312,
+            "pct_delta_pr_vs_pesto": 7.69,
+            "p_cluster_roc": 0.72173,
+            "p_cluster_pr": 0.30717,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.47368,
+            "ef_1pct": 14.162,
+            "ef_5pct": 7.532,
+            "precision_at_10": 0.4737,
+            "brier_score": 0.03674,
+            "ece": 0.00174
+          }
+        }
+      },
+      "Ligand_Active": {
+        "n_proteins": 40,
+        "n_homology_clusters": 27,
+        "n_positive_residues": 332,
+        "n_total_residues": 15434,
+        "positive_prevalence_pct": 2.151,
+        "predictors": {
+          "wCFIS_Calibrated": {
+            "roc_auc": 0.9057,
+            "roc_ci95": [
+              0.8408,
+              0.9516
+            ],
+            "pr_auc": 0.3192,
+            "pr_ci95": [
+              0.1897,
+              0.4421
+            ],
+            "delta_roc_vs_pesto": 0.0194,
+            "pct_delta_pr_vs_pesto": 22.21,
+            "p_cluster_roc": 0.26617,
+            "p_cluster_pr": 0.44776,
+            "q_5ch_roc": 0.44362,
+            "q_5ch_pr": 0.74627,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 19.018,
+            "ef_5pct": 12.104,
+            "precision_at_10": 0.3675,
+            "brier_score": 0.01725,
+            "ece": 0.0038
+          },
+          "wCFIS_Raw": {
+            "roc_auc": 0.9088,
+            "roc_ci95": [
+              0.8451,
+              0.953
+            ],
+            "pr_auc": 0.3198,
+            "pr_ci95": [
+              0.1887,
+              0.4412
+            ],
+            "delta_roc_vs_pesto": 0.0225,
+            "pct_delta_pr_vs_pesto": 22.42,
+            "p_cluster_roc": 0.14179,
+            "p_cluster_pr": 0.43896,
+            "q_5ch_roc": 0.23632,
+            "q_5ch_pr": 0.5487,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 21.131,
+            "ef_5pct": 12.345,
+            "precision_at_10": 0.3675,
+            "brier_score": 0.0289,
+            "ece": 0.06545
+          },
+          "wCFIS_plus_DeltaFunc": {
+            "roc_auc": 0.9057,
+            "roc_ci95": [
+              0.8408,
+              0.9516
+            ],
+            "pr_auc": 0.3192,
+            "pr_ci95": [
+              0.1897,
+              0.4421
+            ],
+            "delta_roc_vs_pesto": 0.0194,
+            "pct_delta_pr_vs_pesto": 22.21,
+            "p_cluster_roc": 0.26617,
+            "p_cluster_pr": 0.44776,
+            "q_5ch_roc": 0.44362,
+            "q_5ch_pr": 0.74627,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 19.018,
+            "ef_5pct": 12.104,
+            "precision_at_10": 0.3675,
+            "brier_score": 0.01725,
+            "ece": 0.0038
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.9108,
+            "roc_ci95": [
+              0.8532,
+              0.9515
+            ],
+            "pr_auc": 0.3268,
+            "pr_ci95": [
+              0.1929,
+              0.4596
+            ],
+            "delta_roc_vs_pesto": 0.0245,
+            "pct_delta_pr_vs_pesto": 25.12,
+            "p_cluster_roc": 0.09259,
+            "p_cluster_pr": 0.43316,
+            "q_5ch_roc": 0.15432,
+            "q_5ch_pr": 0.44616,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 22.64,
+            "ef_5pct": 12.164,
+            "precision_at_10": 0.3675,
+            "brier_score": 0.03283,
+            "ece": 0.07976
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.9129,
+            "roc_ci95": [
+              0.8589,
+              0.952
+            ],
+            "pr_auc": 0.3631,
+            "pr_ci95": [
+              0.2109,
+              0.4987
+            ],
+            "delta_roc_vs_pesto": 0.0266,
+            "pct_delta_pr_vs_pesto": 39.03,
+            "p_cluster_roc": 0.043,
+            "p_cluster_pr": 0.05619,
+            "q_5ch_roc": 0.07167,
+            "q_5ch_pr": 0.12498,
+            "q_all_pr": 0.10489,
+            "ef_1pct": 22.942,
+            "ef_5pct": 12.224,
+            "precision_at_10": 0.375,
+            "brier_score": 0.03637,
+            "ece": 0.08828
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.8863,
+            "roc_ci95": [
+              0.8331,
+              0.9271
+            ],
+            "pr_auc": 0.2612,
+            "pr_ci95": [
+              0.1241,
+              0.4739
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc": 1.0,
+            "p_cluster_pr": 1.0,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": null,
+            "ef_1pct": 23.244,
+            "ef_5pct": 11.02,
+            "precision_at_10": 0.315,
+            "brier_score": 0.07247,
+            "ece": 0.17082
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.8447,
+            "roc_ci95": [
+              0.7641,
+              0.8968
+            ],
+            "pr_auc": 0.1956,
+            "pr_ci95": [
+              0.1291,
+              0.2728
+            ],
+            "delta_roc_vs_pesto": -0.0416,
+            "pct_delta_pr_vs_pesto": -25.13,
+            "p_cluster_roc": 0.18298,
+            "p_cluster_pr": 0.37776,
+            "q_5ch_roc": 0.22818,
+            "q_5ch_pr": 0.37776,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 13.886,
+            "ef_5pct": 8.972,
+            "precision_at_10": 0.3,
+            "brier_score": 0.35679,
+            "ece": 0.52086
+          },
+          "C_MPNN": {
+            "roc_auc": 0.541,
+            "roc_ci95": [
+              0.4331,
+              0.6279
+            ],
+            "pr_auc": 0.0501,
+            "pr_ci95": [
+              0.0207,
+              0.0896
+            ],
+            "delta_roc_vs_pesto": -0.3452,
+            "pct_delta_pr_vs_pesto": -80.81,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.00025,
+            "q_5ch_pr": 0.0002,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 6.339,
+            "ef_5pct": 3.131,
+            "precision_at_10": 0.0875,
+            "brier_score": 0.22539,
+            "ece": 0.39028
+          },
+          "Delta_Func": {
+            "roc_auc": 0.7784,
+            "roc_ci95": [
+              0.7106,
+              0.8487
+            ],
+            "pr_auc": 0.0851,
+            "pr_ci95": [
+              0.058,
+              0.131
+            ],
+            "delta_roc_vs_pesto": -0.1079,
+            "pct_delta_pr_vs_pesto": -67.42,
+            "p_cluster_roc": 0.028,
+            "p_cluster_pr": 0.017,
+            "q_5ch_roc": 0.028,
+            "q_5ch_pr": 0.017,
+            "q_all_pr": 0.03808,
+            "ef_1pct": 7.849,
+            "ef_5pct": 4.757,
+            "precision_at_10": 0.135,
+            "brier_score": null,
+            "ece": null
+          },
+          "L2_Meta_Learner": {
+            "roc_auc": 0.9071,
+            "roc_ci95": [
+              0.8275,
+              0.9594
+            ],
+            "pr_auc": 0.3207,
+            "pr_ci95": [
+              0.1783,
+              0.492
+            ],
+            "delta_roc_vs_pesto": 0.0208,
+            "pct_delta_pr_vs_pesto": 22.78,
+            "p_cluster_roc": 0.39116,
+            "p_cluster_pr": 0.07019,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.12679,
+            "ef_1pct": 23.244,
+            "ef_5pct": 12.887,
+            "precision_at_10": 0.415,
+            "brier_score": 0.01704,
+            "ece": 0.00445
+          },
+          "P2Rank_Prob": {
+            "roc_auc": 0.8586,
+            "roc_ci95": [
+              0.8067,
+              0.9046
+            ],
+            "pr_auc": 0.1861,
+            "pr_ci95": [
+              0.1226,
+              0.2674
+            ],
+            "delta_roc_vs_pesto": -0.0276,
+            "pct_delta_pr_vs_pesto": -28.75,
+            "p_cluster_roc": 0.28737,
+            "p_cluster_pr": 0.38996,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 15.395,
+            "ef_5pct": 9.274,
+            "precision_at_10": 0.285,
+            "brier_score": 0.02169,
+            "ece": 0.00983
+          },
+          "P2Rank_Prob_x_Cmask": {
+            "roc_auc": 0.8799,
+            "roc_ci95": [
+              0.8181,
+              0.9273
+            ],
+            "pr_auc": 0.2334,
+            "pr_ci95": [
+              0.161,
+              0.3249
+            ],
+            "delta_roc_vs_pesto": -0.0063,
+            "pct_delta_pr_vs_pesto": -10.63,
+            "p_cluster_roc": 0.82592,
+            "p_cluster_pr": 0.72393,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.81394,
+            "ef_1pct": 17.207,
+            "ef_5pct": 10.96,
+            "precision_at_10": 0.3475,
+            "brier_score": 0.01946,
+            "ece": 0.00827
+          },
+          "fpocket_Druggability": {
+            "roc_auc": 0.6996,
+            "roc_ci95": [
+              0.6242,
+              0.7913
+            ],
+            "pr_auc": 0.0555,
+            "pr_ci95": [
+              0.0342,
+              0.097
+            ],
+            "delta_roc_vs_pesto": -0.1867,
+            "pct_delta_pr_vs_pesto": -78.77,
+            "p_cluster_roc": 0.0008,
+            "p_cluster_pr": 0.0014,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.00436,
+            "ef_1pct": 2.717,
+            "ef_5pct": 4.396,
+            "precision_at_10": 0.06,
+            "brier_score": 0.03669,
+            "ece": 0.04013
+          },
+          "fpocket_Score": {
+            "roc_auc": 0.7559,
+            "roc_ci95": [
+              0.704,
+              0.8103
+            ],
+            "pr_auc": 0.0956,
+            "pr_ci95": [
+              0.056,
+              0.1635
+            ],
+            "delta_roc_vs_pesto": -0.1304,
+            "pct_delta_pr_vs_pesto": -63.39,
+            "p_cluster_roc": 0.0008,
+            "p_cluster_pr": 0.0378,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.0784,
+            "ef_1pct": 6.339,
+            "ef_5pct": 7.045,
+            "precision_at_10": 0.13,
+            "brier_score": null,
+            "ece": null
+          }
+        }
+      },
+      "Metal_Ion": {
+        "n_proteins": 21,
+        "n_homology_clusters": 17,
+        "n_positive_residues": 97,
+        "n_total_residues": 9801,
+        "positive_prevalence_pct": 0.99,
+        "predictors": {
+          "wCFIS_Calibrated": {
+            "roc_auc": 0.9233,
+            "roc_ci95": [
+              0.8218,
+              0.9961
+            ],
+            "pr_auc": 0.5721,
+            "pr_ci95": [
+              0.45,
+              0.7311
+            ],
+            "delta_roc_vs_pesto": -0.0152,
+            "pct_delta_pr_vs_pesto": -0.41,
+            "p_cluster_roc": 0.07459,
+            "p_cluster_pr": 0.9679,
+            "q_5ch_roc": 0.18648,
+            "q_5ch_pr": 0.9679,
+            "q_all_pr": 0.9679,
+            "ef_1pct": 59.8,
+            "ef_5pct": 16.909,
+            "precision_at_10": 0.381,
+            "brier_score": 0.00585,
+            "ece": 0.0013
+          },
+          "wCFIS_Raw": {
+            "roc_auc": 0.9372,
+            "roc_ci95": [
+              0.8489,
+              0.996
+            ],
+            "pr_auc": 0.5685,
+            "pr_ci95": [
+              0.4456,
+              0.7186
+            ],
+            "delta_roc_vs_pesto": -0.0012,
+            "pct_delta_pr_vs_pesto": -1.03,
+            "p_cluster_roc": 0.87251,
+            "p_cluster_pr": 0.9643,
+            "q_5ch_roc": 0.87251,
+            "q_5ch_pr": 0.9643,
+            "q_all_pr": 0.9679,
+            "ef_1pct": 58.769,
+            "ef_5pct": 16.909,
+            "precision_at_10": 0.381,
+            "brier_score": 0.04295,
+            "ece": 0.12674
+          },
+          "wCFIS_plus_DeltaFunc": {
+            "roc_auc": 0.9233,
+            "roc_ci95": [
+              0.8218,
+              0.9961
+            ],
+            "pr_auc": 0.5721,
+            "pr_ci95": [
+              0.45,
+              0.7311
+            ],
+            "delta_roc_vs_pesto": -0.0152,
+            "pct_delta_pr_vs_pesto": -0.41,
+            "p_cluster_roc": 0.07459,
+            "p_cluster_pr": 0.9679,
+            "q_5ch_roc": 0.18648,
+            "q_5ch_pr": 0.9679,
+            "q_all_pr": 0.9679,
+            "ef_1pct": 59.8,
+            "ef_5pct": 16.909,
+            "precision_at_10": 0.381,
+            "brier_score": 0.00585,
+            "ece": 0.0013
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.9401,
+            "roc_ci95": [
+              0.8639,
+              0.9949
+            ],
+            "pr_auc": 0.5266,
+            "pr_ci95": [
+              0.4013,
+              0.6917
+            ],
+            "delta_roc_vs_pesto": 0.0016,
+            "pct_delta_pr_vs_pesto": -8.33,
+            "p_cluster_roc": 0.83712,
+            "p_cluster_pr": 0.43076,
+            "q_5ch_roc": 0.83712,
+            "q_5ch_pr": 0.44616,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 58.769,
+            "ef_5pct": 17.115,
+            "precision_at_10": 0.3619,
+            "brier_score": 0.02272,
+            "ece": 0.06915
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.9385,
+            "roc_ci95": [
+              0.8618,
+              0.9947
+            ],
+            "pr_auc": 0.5577,
+            "pr_ci95": [
+              0.4428,
+              0.6961
+            ],
+            "delta_roc_vs_pesto": 0.0001,
+            "pct_delta_pr_vs_pesto": -2.91,
+            "p_cluster_roc": 0.9677,
+            "p_cluster_pr": 0.78852,
+            "q_5ch_roc": 0.9677,
+            "q_5ch_pr": 0.78852,
+            "q_all_pr": 0.85068,
+            "ef_1pct": 55.676,
+            "ef_5pct": 17.115,
+            "precision_at_10": 0.3429,
+            "brier_score": 0.02714,
+            "ece": 0.07739
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.9385,
+            "roc_ci95": [
+              0.8475,
+              0.9966
+            ],
+            "pr_auc": 0.5745,
+            "pr_ci95": [
+              0.4464,
+              0.7308
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc": 1.0,
+            "p_cluster_pr": 1.0,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": null,
+            "ef_1pct": 60.831,
+            "ef_5pct": 17.734,
+            "precision_at_10": 0.3762,
+            "brier_score": 0.04789,
+            "ece": 0.13865
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.8724,
+            "roc_ci95": [
+              0.7709,
+              0.9513
+            ],
+            "pr_auc": 0.1818,
+            "pr_ci95": [
+              0.1011,
+              0.3309
+            ],
+            "delta_roc_vs_pesto": -0.066,
+            "pct_delta_pr_vs_pesto": -68.36,
+            "p_cluster_roc": 0.22818,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.22818,
+            "q_5ch_pr": 0.00033,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 28.869,
+            "ef_5pct": 12.785,
+            "precision_at_10": 0.2619,
+            "brier_score": 0.34945,
+            "ece": 0.5142
+          },
+          "C_MPNN": {
+            "roc_auc": 0.6182,
+            "roc_ci95": [
+              0.5161,
+              0.7215
+            ],
+            "pr_auc": 0.0202,
+            "pr_ci95": [
+              0.0112,
+              0.0451
+            ],
+            "delta_roc_vs_pesto": -0.3202,
+            "pct_delta_pr_vs_pesto": -96.48,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.00025,
+            "q_5ch_pr": 0.0002,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 2.062,
+            "ef_5pct": 3.918,
+            "precision_at_10": 0.0381,
+            "brier_score": 0.20435,
+            "ece": 0.37897
+          },
+          "Delta_Func": {
+            "roc_auc": 0.7496,
+            "roc_ci95": [
+              0.6685,
+              0.8235
+            ],
+            "pr_auc": 0.0367,
+            "pr_ci95": [
+              0.0189,
+              0.0964
+            ],
+            "delta_roc_vs_pesto": -0.1888,
+            "pct_delta_pr_vs_pesto": -93.61,
+            "p_cluster_roc": 0.0004,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.00067,
+            "q_5ch_pr": 0.00033,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 7.217,
+            "ef_5pct": 3.093,
+            "precision_at_10": 0.0762,
+            "brier_score": null,
+            "ece": null
+          }
+        }
+      },
+      "DNA_Binding": {
+        "n_proteins": 13,
+        "n_homology_clusters": 8,
+        "n_positive_residues": 520,
+        "n_total_residues": 3313,
+        "positive_prevalence_pct": 15.696,
+        "predictors": {
+          "wCFIS_Calibrated": {
+            "roc_auc": 0.6676,
+            "roc_ci95": [
+              0.6221,
+              0.9033
+            ],
+            "pr_auc": 0.3724,
+            "pr_ci95": [
+              0.3458,
+              0.5177
+            ],
+            "delta_roc_vs_pesto": -0.0671,
+            "pct_delta_pr_vs_pesto": -5.69,
+            "p_cluster_roc": 0.69233,
+            "p_cluster_pr": 0.78992,
+            "q_5ch_roc": 0.69233,
+            "q_5ch_pr": 0.9679,
+            "q_all_pr": 0.85068,
+            "ef_1pct": 4.441,
+            "ef_5pct": 3.454,
+            "precision_at_10": 0.7462,
+            "brier_score": 0.12002,
+            "ece": 0.0525
+          },
+          "wCFIS_Raw": {
+            "roc_auc": 0.7674,
+            "roc_ci95": [
+              0.711,
+              0.9072
+            ],
+            "pr_auc": 0.4621,
+            "pr_ci95": [
+              0.3937,
+              0.5756
+            ],
+            "delta_roc_vs_pesto": 0.0327,
+            "pct_delta_pr_vs_pesto": 17.03,
+            "p_cluster_roc": 0.0314,
+            "p_cluster_pr": 0.0026,
+            "q_5ch_roc": 0.0785,
+            "q_5ch_pr": 0.0065,
+            "q_all_pr": 0.00653,
+            "ef_1pct": 4.634,
+            "ef_5pct": 4.107,
+            "precision_at_10": 0.7462,
+            "brier_score": 0.13388,
+            "ece": 0.13194
+          },
+          "wCFIS_plus_DeltaFunc": {
+            "roc_auc": 0.6674,
+            "roc_ci95": [
+              0.6214,
+              0.9036
+            ],
+            "pr_auc": 0.3732,
+            "pr_ci95": [
+              0.3461,
+              0.5178
+            ],
+            "delta_roc_vs_pesto": -0.0673,
+            "pct_delta_pr_vs_pesto": -5.48,
+            "p_cluster_roc": 0.69233,
+            "p_cluster_pr": 0.80692,
+            "q_5ch_roc": 0.69233,
+            "q_5ch_pr": 0.9679,
+            "q_all_pr": 0.85259,
+            "ef_1pct": 4.247,
+            "ef_5pct": 3.493,
+            "precision_at_10": 0.7462,
+            "brier_score": 0.12,
+            "ece": 0.05357
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.7627,
+            "roc_ci95": [
+              0.7111,
+              0.8983
+            ],
+            "pr_auc": 0.4451,
+            "pr_ci95": [
+              0.3563,
+              0.5681
+            ],
+            "delta_roc_vs_pesto": 0.0281,
+            "pct_delta_pr_vs_pesto": 12.71,
+            "p_cluster_roc": 0.002,
+            "p_cluster_pr": 0.0188,
+            "q_5ch_roc": 0.005,
+            "q_5ch_pr": 0.047,
+            "q_all_pr": 0.04049,
+            "ef_1pct": 4.634,
+            "ef_5pct": 4.03,
+            "precision_at_10": 0.6615,
+            "brier_score": 0.12794,
+            "ece": 0.11769
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.7582,
+            "roc_ci95": [
+              0.7048,
+              0.8952
+            ],
+            "pr_auc": 0.4383,
+            "pr_ci95": [
+              0.3455,
+              0.5617
+            ],
+            "delta_roc_vs_pesto": 0.0236,
+            "pct_delta_pr_vs_pesto": 11.01,
+            "p_cluster_roc": 0.0068,
+            "p_cluster_pr": 0.07499,
+            "q_5ch_roc": 0.017,
+            "q_5ch_pr": 0.12498,
+            "q_all_pr": 0.13123,
+            "ef_1pct": 4.441,
+            "ef_5pct": 4.03,
+            "precision_at_10": 0.6462,
+            "brier_score": 0.12758,
+            "ece": 0.11631
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.7346,
+            "roc_ci95": [
+              0.677,
+              0.8743
+            ],
+            "pr_auc": 0.3949,
+            "pr_ci95": [
+              0.305,
+              0.53
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc": 1.0,
+            "p_cluster_pr": 1.0,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": null,
+            "ef_1pct": 4.054,
+            "ef_5pct": 3.646,
+            "precision_at_10": 0.6692,
+            "brier_score": 0.12986,
+            "ece": 0.1119
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.6419,
+            "roc_ci95": [
+              0.55,
+              0.7434
+            ],
+            "pr_auc": 0.2144,
+            "pr_ci95": [
+              0.1331,
+              0.2836
+            ],
+            "delta_roc_vs_pesto": -0.0928,
+            "pct_delta_pr_vs_pesto": -45.7,
+            "p_cluster_roc": 0.05699,
+            "p_cluster_pr": 0.0022,
+            "q_5ch_roc": 0.09498,
+            "q_5ch_pr": 0.00275,
+            "q_all_pr": 0.00616,
+            "ef_1pct": 1.545,
+            "ef_5pct": 1.036,
+            "precision_at_10": 0.1769,
+            "brier_score": 0.27924,
+            "ece": 0.31494
+          },
+          "C_MPNN": {
+            "roc_auc": 0.524,
+            "roc_ci95": [
+              0.4887,
+              0.5622
+            ],
+            "pr_auc": 0.1653,
+            "pr_ci95": [
+              0.0706,
+              0.2649
+            ],
+            "delta_roc_vs_pesto": -0.2106,
+            "pct_delta_pr_vs_pesto": -58.15,
+            "p_cluster_roc": 0.001,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.001,
+            "q_5ch_pr": 0.0002,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 0.965,
+            "ef_5pct": 0.806,
+            "precision_at_10": 0.1308,
+            "brier_score": 0.23752,
+            "ece": 0.23695
+          },
+          "Delta_Func": {
+            "roc_auc": 0.6202,
+            "roc_ci95": [
+              0.5329,
+              0.7275
+            ],
+            "pr_auc": 0.2193,
+            "pr_ci95": [
+              0.1514,
+              0.2979
+            ],
+            "delta_roc_vs_pesto": -0.1145,
+            "pct_delta_pr_vs_pesto": -44.47,
+            "p_cluster_roc": 0.023,
+            "p_cluster_pr": 0.0006,
+            "q_5ch_roc": 0.028,
+            "q_5ch_pr": 0.00075,
+            "q_all_pr": 0.00198,
+            "ef_1pct": 1.545,
+            "ef_5pct": 1.881,
+            "precision_at_10": 0.3385,
+            "brier_score": null,
+            "ece": null
+          }
+        }
+      },
+      "Lipid_TM": {
+        "n_proteins": 24,
+        "n_homology_clusters": 18,
+        "n_positive_residues": 2775,
+        "n_total_residues": 11095,
+        "positive_prevalence_pct": 25.011,
+        "predictors": {
+          "wCFIS_Calibrated": {
+            "roc_auc": 0.8733,
+            "roc_ci95": [
+              0.7876,
+              0.9279
+            ],
+            "pr_auc": 0.6945,
+            "pr_ci95": [
+              0.628,
+              0.7536
+            ],
+            "delta_roc_vs_pesto": 0.001,
+            "pct_delta_pr_vs_pesto": 4.69,
+            "p_cluster_roc": 0.41676,
+            "p_cluster_pr": 0.0028,
+            "q_5ch_roc": 0.52095,
+            "q_5ch_pr": 0.014,
+            "q_all_pr": 0.00653,
+            "ef_1pct": 3.566,
+            "ef_5pct": 3.335,
+            "precision_at_10": 0.8375,
+            "brier_score": 0.11631,
+            "ece": 0.00625
+          },
+          "wCFIS_Raw": {
+            "roc_auc": 0.8803,
+            "roc_ci95": [
+              0.79,
+              0.9329
+            ],
+            "pr_auc": 0.7098,
+            "pr_ci95": [
+              0.6404,
+              0.766
+            ],
+            "delta_roc_vs_pesto": 0.008,
+            "pct_delta_pr_vs_pesto": 7.0,
+            "p_cluster_roc": 0.0026,
+            "p_cluster_pr": 0.0004,
+            "q_5ch_roc": 0.013,
+            "q_5ch_pr": 0.002,
+            "q_all_pr": 0.00149,
+            "ef_1pct": 3.782,
+            "ef_5pct": 3.436,
+            "precision_at_10": 0.8375,
+            "brier_score": 0.1217,
+            "ece": 0.07066
+          },
+          "wCFIS_plus_DeltaFunc": {
+            "roc_auc": 0.8733,
+            "roc_ci95": [
+              0.7876,
+              0.9279
+            ],
+            "pr_auc": 0.6945,
+            "pr_ci95": [
+              0.628,
+              0.7536
+            ],
+            "delta_roc_vs_pesto": 0.001,
+            "pct_delta_pr_vs_pesto": 4.69,
+            "p_cluster_roc": 0.41676,
+            "p_cluster_pr": 0.0028,
+            "q_5ch_roc": 0.52095,
+            "q_5ch_pr": 0.014,
+            "q_all_pr": 0.00653,
+            "ef_1pct": 3.566,
+            "ef_5pct": 3.335,
+            "precision_at_10": 0.8375,
+            "brier_score": 0.11631,
+            "ece": 0.00625
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.8778,
+            "roc_ci95": [
+              0.7911,
+              0.9264
+            ],
+            "pr_auc": 0.649,
+            "pr_ci95": [
+              0.5859,
+              0.6991
+            ],
+            "delta_roc_vs_pesto": 0.0055,
+            "pct_delta_pr_vs_pesto": -2.17,
+            "p_cluster_roc": 0.15518,
+            "p_cluster_pr": 0.44616,
+            "q_5ch_roc": 0.19398,
+            "q_5ch_pr": 0.44616,
+            "q_all_pr": 0.5335,
+            "ef_1pct": 2.882,
+            "ef_5pct": 2.709,
+            "precision_at_10": 0.6292,
+            "brier_score": 0.15534,
+            "ece": 0.14495
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.8736,
+            "roc_ci95": [
+              0.7862,
+              0.9225
+            ],
+            "pr_auc": 0.6345,
+            "pr_ci95": [
+              0.5732,
+              0.6846
+            ],
+            "delta_roc_vs_pesto": 0.0013,
+            "pct_delta_pr_vs_pesto": -4.35,
+            "p_cluster_roc": 0.75152,
+            "p_cluster_pr": 0.17938,
+            "q_5ch_roc": 0.9394,
+            "q_5ch_pr": 0.22423,
+            "q_all_pr": 0.29545,
+            "ef_1pct": 2.954,
+            "ef_5pct": 2.615,
+            "precision_at_10": 0.6292,
+            "brier_score": 0.15187,
+            "ece": 0.13762
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.8723,
+            "roc_ci95": [
+              0.7793,
+              0.9263
+            ],
+            "pr_auc": 0.6634,
+            "pr_ci95": [
+              0.5905,
+              0.7216
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc": 1.0,
+            "p_cluster_pr": 1.0,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": null,
+            "ef_1pct": 3.386,
+            "ef_5pct": 2.975,
+            "precision_at_10": 0.75,
+            "brier_score": 0.13248,
+            "ece": 0.09465
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.5714,
+            "roc_ci95": [
+              0.5131,
+              0.6268
+            ],
+            "pr_auc": 0.2811,
+            "pr_ci95": [
+              0.1641,
+              0.4624
+            ],
+            "delta_roc_vs_pesto": -0.3009,
+            "pct_delta_pr_vs_pesto": -57.63,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.0005,
+            "q_5ch_pr": 0.00033,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 0.756,
+            "ef_5pct": 1.261,
+            "precision_at_10": 0.3292,
+            "brier_score": 0.30078,
+            "ece": 0.25471
+          },
+          "C_MPNN": {
+            "roc_auc": 0.5331,
+            "roc_ci95": [
+              0.4794,
+              0.5959
+            ],
+            "pr_auc": 0.2547,
+            "pr_ci95": [
+              0.1509,
+              0.4337
+            ],
+            "delta_roc_vs_pesto": -0.3392,
+            "pct_delta_pr_vs_pesto": -61.6,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.00025,
+            "q_5ch_pr": 0.0002,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 1.189,
+            "ef_5pct": 0.85,
+            "precision_at_10": 0.2958,
+            "brier_score": 0.24128,
+            "ece": 0.15295
+          },
+          "Delta_Func": {
+            "roc_auc": 0.5659,
+            "roc_ci95": [
+              0.508,
+              0.6239
+            ],
+            "pr_auc": 0.2814,
+            "pr_ci95": [
+              0.1782,
+              0.4342
+            ],
+            "delta_roc_vs_pesto": -0.3064,
+            "pct_delta_pr_vs_pesto": -57.58,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.0005,
+            "q_5ch_pr": 0.00033,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 0.9,
+            "ef_5pct": 1.081,
+            "precision_at_10": 0.3208,
+            "brier_score": null,
+            "ece": null
+          },
+          "L2_Meta_Learner": {
+            "roc_auc": 0.8945,
+            "roc_ci95": [
+              0.8269,
+              0.9342
+            ],
+            "pr_auc": 0.7257,
+            "pr_ci95": [
+              0.6621,
+              0.7722
+            ],
+            "delta_roc_vs_pesto": 0.0223,
+            "pct_delta_pr_vs_pesto": 9.39,
+            "p_cluster_roc": 0.027,
+            "p_cluster_pr": 0.0016,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.00472,
+            "ef_1pct": 3.458,
+            "ef_5pct": 3.35,
+            "precision_at_10": 0.7958,
+            "brier_score": 0.10815,
+            "ece": 0.01596
+          }
+        }
+      },
+      "PPI_PDB": {
+        "n_proteins": 35,
+        "n_homology_clusters": 33,
+        "n_positive_residues": 2114,
+        "n_total_residues": 8120,
+        "positive_prevalence_pct": 26.034,
+        "predictors": {
+          "wCFIS_Calibrated": {
+            "roc_auc": 0.8718,
+            "roc_ci95": [
+              0.836,
+              0.9049
+            ],
+            "pr_auc": 0.7208,
+            "pr_ci95": [
+              0.6342,
+              0.7952
+            ],
+            "delta_roc_vs_pesto": -0.0046,
+            "pct_delta_pr_vs_pesto": -1.41,
+            "p_cluster_roc": 0.0018,
+            "p_cluster_pr": 0.044,
+            "q_5ch_roc": 0.009,
+            "q_5ch_pr": 0.11,
+            "q_all_pr": 0.08497,
+            "ef_1pct": 3.699,
+            "ef_5pct": 3.538,
+            "precision_at_10": 0.7486,
+            "brier_score": 0.12248,
+            "ece": 0.02464
+          },
+          "wCFIS_Raw": {
+            "roc_auc": 0.876,
+            "roc_ci95": [
+              0.8403,
+              0.9083
+            ],
+            "pr_auc": 0.7264,
+            "pr_ci95": [
+              0.6352,
+              0.8002
+            ],
+            "delta_roc_vs_pesto": -0.0004,
+            "pct_delta_pr_vs_pesto": -0.64,
+            "p_cluster_roc": 0.64954,
+            "p_cluster_pr": 0.31297,
+            "q_5ch_roc": 0.81193,
+            "q_5ch_pr": 0.52162,
+            "q_all_pr": 0.47368,
+            "ef_1pct": 3.699,
+            "ef_5pct": 3.529,
+            "precision_at_10": 0.7486,
+            "brier_score": 0.13287,
+            "ece": 0.09171
+          },
+          "wCFIS_plus_DeltaFunc": {
+            "roc_auc": 0.8718,
+            "roc_ci95": [
+              0.836,
+              0.9049
+            ],
+            "pr_auc": 0.7208,
+            "pr_ci95": [
+              0.6342,
+              0.7952
+            ],
+            "delta_roc_vs_pesto": -0.0046,
+            "pct_delta_pr_vs_pesto": -1.41,
+            "p_cluster_roc": 0.0018,
+            "p_cluster_pr": 0.044,
+            "q_5ch_roc": 0.009,
+            "q_5ch_pr": 0.11,
+            "q_all_pr": 0.08497,
+            "ef_1pct": 3.699,
+            "ef_5pct": 3.538,
+            "precision_at_10": 0.7486,
+            "brier_score": 0.12248,
+            "ece": 0.02464
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.8596,
+            "roc_ci95": [
+              0.8223,
+              0.8925
+            ],
+            "pr_auc": 0.6668,
+            "pr_ci95": [
+              0.5701,
+              0.7583
+            ],
+            "delta_roc_vs_pesto": -0.0169,
+            "pct_delta_pr_vs_pesto": -8.79,
+            "p_cluster_roc": 0.0014,
+            "p_cluster_pr": 0.0024,
+            "q_5ch_roc": 0.005,
+            "q_5ch_pr": 0.012,
+            "q_all_pr": 0.0064,
+            "ef_1pct": 3.604,
+            "ef_5pct": 3.065,
+            "precision_at_10": 0.7171,
+            "brier_score": 0.17131,
+            "ece": 0.15725
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.8611,
+            "roc_ci95": [
+              0.825,
+              0.8932
+            ],
+            "pr_auc": 0.6648,
+            "pr_ci95": [
+              0.5656,
+              0.7571
+            ],
+            "delta_roc_vs_pesto": -0.0154,
+            "pct_delta_pr_vs_pesto": -9.06,
+            "p_cluster_roc": 0.0014,
+            "p_cluster_pr": 0.0006,
+            "q_5ch_roc": 0.007,
+            "q_5ch_pr": 0.003,
+            "q_all_pr": 0.00198,
+            "ef_1pct": 3.509,
+            "ef_5pct": 3.037,
+            "precision_at_10": 0.7229,
+            "brier_score": 0.16708,
+            "ece": 0.15143
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.8765,
+            "roc_ci95": [
+              0.8416,
+              0.9086
+            ],
+            "pr_auc": 0.7311,
+            "pr_ci95": [
+              0.6478,
+              0.8022
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc": 1.0,
+            "p_cluster_pr": 1.0,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": null,
+            "ef_1pct": 3.794,
+            "ef_5pct": 3.567,
+            "precision_at_10": 0.7543,
+            "brier_score": 0.13384,
+            "ece": 0.09619
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.4922,
+            "roc_ci95": [
+              0.4289,
+              0.5485
+            ],
+            "pr_auc": 0.26,
+            "pr_ci95": [
+              0.1891,
+              0.3412
+            ],
+            "delta_roc_vs_pesto": -0.3843,
+            "pct_delta_pr_vs_pesto": -64.44,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.0005,
+            "q_5ch_pr": 0.00033,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 0.616,
+            "ef_5pct": 1.022,
+            "precision_at_10": 0.2571,
+            "brier_score": 0.34206,
+            "ece": 0.30961
+          },
+          "C_MPNN": {
+            "roc_auc": 0.3327,
+            "roc_ci95": [
+              0.3142,
+              0.3562
+            ],
+            "pr_auc": 0.1905,
+            "pr_ci95": [
+              0.146,
+              0.243
+            ],
+            "delta_roc_vs_pesto": -0.5437,
+            "pct_delta_pr_vs_pesto": -73.94,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.00025,
+            "q_5ch_pr": 0.0002,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 0.427,
+            "ef_5pct": 0.454,
+            "precision_at_10": 0.16,
+            "brier_score": 0.31114,
+            "ece": 0.29712
+          },
+          "Delta_Func": {
+            "roc_auc": 0.6087,
+            "roc_ci95": [
+              0.5444,
+              0.6642
+            ],
+            "pr_auc": 0.3622,
+            "pr_ci95": [
+              0.2597,
+              0.4707
+            ],
+            "delta_roc_vs_pesto": -0.2677,
+            "pct_delta_pr_vs_pesto": -50.46,
+            "p_cluster_roc": 0.0002,
+            "p_cluster_pr": 0.0002,
+            "q_5ch_roc": 0.0005,
+            "q_5ch_pr": 0.00033,
+            "q_all_pr": 0.0008,
+            "ef_1pct": 1.897,
+            "ef_5pct": 1.854,
+            "precision_at_10": 0.42,
+            "brier_score": null,
+            "ece": null
+          },
+          "L2_Meta_Learner": {
+            "roc_auc": 0.8713,
+            "roc_ci95": [
+              0.8384,
+              0.9025
+            ],
+            "pr_auc": 0.7252,
+            "pr_ci95": [
+              0.6457,
+              0.7943
+            ],
+            "delta_roc_vs_pesto": -0.0052,
+            "pct_delta_pr_vs_pesto": -0.81,
+            "p_cluster_roc": 0.0018,
+            "p_cluster_pr": 0.12999,
+            "q_5ch_roc": null,
+            "q_5ch_pr": null,
+            "q_all_pr": 0.22059,
+            "ef_1pct": 3.746,
+            "ef_5pct": 3.595,
+            "precision_at_10": 0.7371,
+            "brier_score": 0.12203,
+            "ece": 0.02149
+          }
+        }
+      },
+      "Carbohydrate_Optional": {
+        "status": "EXPLORATORY_ATLAS_ONLY_ZERO_UNIPROT_GROUND_TRUTH_SITES",
+        "n_proteins": 0,
+        "n_homology_clusters": 0,
+        "n_positive_residues": 0,
+        "n_total_residues": 0,
+        "positive_prevalence_pct": null,
+        "predictors": {}
+      }
+    },
+    "predictor_metric_template": {
+      "roc_auc": null,
+      "roc_ci95": [
+        null,
+        null
+      ],
+      "pr_auc": null,
+      "pr_ci95": [
+        null,
+        null
+      ],
+      "delta_roc_vs_pesto": null,
+      "pct_delta_pr_vs_pesto": null,
+      "p_cluster_roc": null,
+      "p_cluster_pr": null,
+      "q_5ch_roc": null,
+      "q_5ch_pr": null,
+      "q_all_pr": null,
+      "ef_1pct": null,
+      "ef_5pct": null,
+      "precision_at_10": null,
+      "brier_score": null,
+      "ece": null
+    },
+    "msa_baseline_comparison": {
+      "status": "COMPLETED",
+      "tool": "Local_MMseqs2_2iter_UniRef50_Shannon_entropy",
+      "benchmark_scope": "57_UniProt_curated_proteins",
+      "metrics_by_channel": {
+        "Global_3Ch_Aligned": {
+          "n_proteins": 57,
+          "n_clusters": 38,
+          "n_pos": 945,
+          "n_total": 21074,
+          "predictors": {
+            "ESM2_Cmask": {
+              "roc_auc": 0.6994,
+              "roc_ci95": [
+                0.6211,
+                0.8367
+              ],
+              "pr_auc": 0.157,
+              "pr_ci95": [
+                0.1212,
+                0.2403
+              ]
+            },
+            "MSA_Cons_Occ": {
+              "roc_auc": 0.7412,
+              "roc_ci95": [
+                0.675,
+                0.8367
+              ],
+              "pr_auc": 0.1104,
+              "pr_ci95": [
+                0.0888,
+                0.1513
+              ]
+            },
+            "MSA_Cons_20AA": {
+              "roc_auc": 0.6629,
+              "roc_ci95": [
+                0.5756,
+                0.806
+              ],
+              "pr_auc": 0.1079,
+              "pr_ci95": [
+                0.087,
+                0.15
+              ]
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.773,
+              "roc_ci95": [
+                0.6916,
+                0.8937
+              ],
+              "pr_auc": 0.267,
+              "pr_ci95": [
+                0.2076,
+                0.4018
+              ]
+            },
+            "PeSTo_x_Cmask": {
+              "roc_auc": 0.787,
+              "roc_ci95": [
+                0.7044,
+                0.9088
+              ],
+              "pr_auc": 0.2877,
+              "pr_ci95": [
+                0.2176,
+                0.4376
+              ]
+            },
+            "PeSTo_x_MSA": {
+              "roc_auc": 0.8197,
+              "roc_ci95": [
+                0.7475,
+                0.9196
+              ],
+              "pr_auc": 0.251,
+              "pr_ci95": [
+                0.1917,
+                0.3927
+              ]
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.7895,
+              "roc_ci95": [
+                0.7073,
+                0.9109
+              ],
+              "pr_auc": 0.286,
+              "pr_ci95": [
+                0.221,
+                0.4287
+              ]
+            },
+            "CFIS_MSA": {
+              "roc_auc": 0.8211,
+              "roc_ci95": [
+                0.7486,
+                0.9205
+              ],
+              "pr_auc": 0.2711,
+              "pr_ci95": [
+                0.2142,
+                0.4068
+              ]
+            }
+          },
+          "direct_tests": {
+            "ESM2_Cmask_vs_MSA_Cons_Occ": {
+              "delta_roc": -0.0418,
+              "p_roc": 0.14619,
+              "delta_pr": 0.0465,
+              "p_pr": 0.0074
+            },
+            "PeSTo_x_Cmask_vs_PeSTo_x_MSA": {
+              "delta_roc": -0.0326,
+              "p_roc": 0.0098,
+              "delta_pr": 0.0367,
+              "p_pr": 0.12339
+            },
+            "PeSTo_x_MSA_vs_PeSTo_Only": {
+              "delta_roc": 0.0467,
+              "p_roc": 0.0004,
+              "delta_pr": -0.016,
+              "p_pr": 0.56874
+            }
+          }
+        },
+        "Ligand_Active": {
+          "n_proteins": 40,
+          "n_clusters": 27,
+          "n_pos": 332,
+          "n_total": 15434,
+          "predictors": {
+            "ESM2_Cmask": {
+              "roc_auc": 0.8447,
+              "roc_ci95": [
+                0.7641,
+                0.8968
+              ],
+              "pr_auc": 0.1956,
+              "pr_ci95": [
+                0.1291,
+                0.2728
+              ]
+            },
+            "MSA_Cons_Occ": {
+              "roc_auc": 0.8556,
+              "roc_ci95": [
+                0.8057,
+                0.9012
+              ],
+              "pr_auc": 0.1217,
+              "pr_ci95": [
+                0.0884,
+                0.1707
+              ]
+            },
+            "MSA_Cons_20AA": {
+              "roc_auc": 0.821,
+              "roc_ci95": [
+                0.7443,
+                0.8835
+              ],
+              "pr_auc": 0.1251,
+              "pr_ci95": [
+                0.0786,
+                0.1772
+              ]
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.8863,
+              "roc_ci95": [
+                0.8331,
+                0.9271
+              ],
+              "pr_auc": 0.2612,
+              "pr_ci95": [
+                0.1241,
+                0.4739
+              ]
+            },
+            "PeSTo_x_Cmask": {
+              "roc_auc": 0.9129,
+              "roc_ci95": [
+                0.8589,
+                0.952
+              ],
+              "pr_auc": 0.3631,
+              "pr_ci95": [
+                0.2109,
+                0.4987
+              ]
+            },
+            "PeSTo_x_MSA": {
+              "roc_auc": 0.9269,
+              "roc_ci95": [
+                0.8908,
+                0.9579
+              ],
+              "pr_auc": 0.3852,
+              "pr_ci95": [
+                0.2239,
+                0.5067
+              ]
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.9108,
+              "roc_ci95": [
+                0.8532,
+                0.9515
+              ],
+              "pr_auc": 0.3268,
+              "pr_ci95": [
+                0.1929,
+                0.4596
+              ]
+            },
+            "CFIS_MSA": {
+              "roc_auc": 0.9256,
+              "roc_ci95": [
+                0.8874,
+                0.9575
+              ],
+              "pr_auc": 0.3706,
+              "pr_ci95": [
+                0.2176,
+                0.4916
+              ]
+            }
+          },
+          "direct_tests": {
+            "ESM2_Cmask_vs_MSA_Cons_Occ": {
+              "delta_roc": -0.0109,
+              "p_roc": 0.69433,
+              "delta_pr": 0.0739,
+              "p_pr": 0.001
+            },
+            "PeSTo_x_Cmask_vs_PeSTo_x_MSA": {
+              "delta_roc": -0.0141,
+              "p_roc": 0.15358,
+              "delta_pr": -0.022,
+              "p_pr": 0.41676
+            },
+            "PeSTo_x_MSA_vs_PeSTo_Only": {
+              "delta_roc": 0.0406,
+              "p_roc": 0.0002,
+              "delta_pr": 0.124,
+              "p_pr": 0.05039
+            }
+          }
+        },
+        "Metal_Ion": {
+          "n_proteins": 21,
+          "n_clusters": 17,
+          "n_pos": 97,
+          "n_total": 9801,
+          "predictors": {
+            "ESM2_Cmask": {
+              "roc_auc": 0.8724,
+              "roc_ci95": [
+                0.7709,
+                0.9513
+              ],
+              "pr_auc": 0.1818,
+              "pr_ci95": [
+                0.1011,
+                0.3309
+              ]
+            },
+            "MSA_Cons_Occ": {
+              "roc_auc": 0.847,
+              "roc_ci95": [
+                0.7814,
+                0.9106
+              ],
+              "pr_auc": 0.08,
+              "pr_ci95": [
+                0.0448,
+                0.1754
+              ]
+            },
+            "MSA_Cons_20AA": {
+              "roc_auc": 0.8756,
+              "roc_ci95": [
+                0.821,
+                0.9331
+              ],
+              "pr_auc": 0.0994,
+              "pr_ci95": [
+                0.0683,
+                0.1759
+              ]
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.9385,
+              "roc_ci95": [
+                0.8475,
+                0.9966
+              ],
+              "pr_auc": 0.5745,
+              "pr_ci95": [
+                0.4464,
+                0.7308
+              ]
+            },
+            "PeSTo_x_Cmask": {
+              "roc_auc": 0.9385,
+              "roc_ci95": [
+                0.8618,
+                0.9947
+              ],
+              "pr_auc": 0.5577,
+              "pr_ci95": [
+                0.4428,
+                0.6961
+              ]
+            },
+            "PeSTo_x_MSA": {
+              "roc_auc": 0.9416,
+              "roc_ci95": [
+                0.8708,
+                0.9886
+              ],
+              "pr_auc": 0.4148,
+              "pr_ci95": [
+                0.276,
+                0.603
+              ]
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.9401,
+              "roc_ci95": [
+                0.8639,
+                0.9949
+              ],
+              "pr_auc": 0.5266,
+              "pr_ci95": [
+                0.4013,
+                0.6917
+              ]
+            },
+            "CFIS_MSA": {
+              "roc_auc": 0.9431,
+              "roc_ci95": [
+                0.873,
+                0.9896
+              ],
+              "pr_auc": 0.4823,
+              "pr_ci95": [
+                0.3312,
+                0.6593
+              ]
+            }
+          },
+          "direct_tests": {
+            "ESM2_Cmask_vs_MSA_Cons_Occ": {
+              "delta_roc": 0.0254,
+              "p_roc": 0.61494,
+              "delta_pr": 0.1018,
+              "p_pr": 0.0088
+            },
+            "PeSTo_x_Cmask_vs_PeSTo_x_MSA": {
+              "delta_roc": -0.0031,
+              "p_roc": 0.77992,
+              "delta_pr": 0.1429,
+              "p_pr": 0.05399
+            },
+            "PeSTo_x_MSA_vs_PeSTo_Only": {
+              "delta_roc": 0.0032,
+              "p_roc": 0.86271,
+              "delta_pr": -0.1597,
+              "p_pr": 0.08539
+            }
+          }
+        },
+        "DNA_Binding": {
+          "n_proteins": 13,
+          "n_clusters": 8,
+          "n_pos": 520,
+          "n_total": 3313,
+          "predictors": {
+            "ESM2_Cmask": {
+              "roc_auc": 0.6419,
+              "roc_ci95": [
+                0.55,
+                0.7434
+              ],
+              "pr_auc": 0.2144,
+              "pr_ci95": [
+                0.1331,
+                0.2836
+              ]
+            },
+            "MSA_Cons_Occ": {
+              "roc_auc": 0.6675,
+              "roc_ci95": [
+                0.5391,
+                0.8239
+              ],
+              "pr_auc": 0.2068,
+              "pr_ci95": [
+                0.1045,
+                0.2822
+              ]
+            },
+            "MSA_Cons_20AA": {
+              "roc_auc": 0.612,
+              "roc_ci95": [
+                0.5178,
+                0.742
+              ],
+              "pr_auc": 0.1912,
+              "pr_ci95": [
+                0.1022,
+                0.2685
+              ]
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.7346,
+              "roc_ci95": [
+                0.677,
+                0.8743
+              ],
+              "pr_auc": 0.3949,
+              "pr_ci95": [
+                0.305,
+                0.53
+              ]
+            },
+            "PeSTo_x_Cmask": {
+              "roc_auc": 0.7582,
+              "roc_ci95": [
+                0.7048,
+                0.8952
+              ],
+              "pr_auc": 0.4383,
+              "pr_ci95": [
+                0.3455,
+                0.5617
+              ]
+            },
+            "PeSTo_x_MSA": {
+              "roc_auc": 0.7719,
+              "roc_ci95": [
+                0.7163,
+                0.9025
+              ],
+              "pr_auc": 0.4334,
+              "pr_ci95": [
+                0.3421,
+                0.5602
+              ]
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.7627,
+              "roc_ci95": [
+                0.7111,
+                0.8983
+              ],
+              "pr_auc": 0.4451,
+              "pr_ci95": [
+                0.3563,
+                0.5681
+              ]
+            },
+            "CFIS_MSA": {
+              "roc_auc": 0.7762,
+              "roc_ci95": [
+                0.7223,
+                0.9055
+              ],
+              "pr_auc": 0.4406,
+              "pr_ci95": [
+                0.352,
+                0.5658
+              ]
+            }
+          },
+          "direct_tests": {
+            "ESM2_Cmask_vs_MSA_Cons_Occ": {
+              "delta_roc": -0.0256,
+              "p_roc": 0.56934,
+              "delta_pr": 0.0076,
+              "p_pr": 0.69553
+            },
+            "PeSTo_x_Cmask_vs_PeSTo_x_MSA": {
+              "delta_roc": -0.0136,
+              "p_roc": 0.0498,
+              "delta_pr": 0.005,
+              "p_pr": 0.64854
+            },
+            "PeSTo_x_MSA_vs_PeSTo_Only": {
+              "delta_roc": 0.0372,
+              "p_roc": 0.0024,
+              "delta_pr": 0.0385,
+              "p_pr": 0.25657
+            }
+          }
+        }
+      },
+      "runtime_and_alignment_free_note": "Local 2-iteration MMseqs2 profile search against UniRef50 (~15 GB compressed DB; median depth=1481 homologs) required 1964.5s search time plus multi-GB database staging, whereas ESM-2 Cmask operates fully alignment-free.",
+      "median_msa_depth": 1481,
+      "min_msa_depth": 40,
+      "max_msa_depth": 2549,
+      "spearman_cmask_vs_msa_occ": 0.6378,
+      "spearman_cmask_vs_msa_20aa": 0.672,
+      "search_runtime_seconds": 1964.5,
+      "total_runtime_minutes": 47.88
+    },
+    "biolip_holo_zero_shot_benchmark": {
+      "status": "COMPLETED",
+      "zero_shot_frozen_from_uniprot_nested_cv": true,
+      "contact_cutoff_angstrom": 4.5,
+      "n_proteins": 21,
+      "n_contacts": 378,
+      "n_total_residues": 5678,
+      "positive_prevalence_pct": 6.657,
+      "expected_framing_note": "Whole-cavity detection (BioLiP) vs conserved catalytic-core isolation (UniProt).",
+      "predictors": {
+        "wCFIS_Frozen_ZeroShot": {
+          "roc_auc": 0.7403,
+          "roc_ci95": [
+            0.6496,
+            0.8243
+          ],
+          "pr_auc": 0.2409,
+          "pr_ci95": [
+            0.145,
+            0.3692
+          ],
+          "delta_roc_vs_pesto": 0.001,
+          "pct_delta_pr_vs_pesto": 15.31,
+          "p_cluster_roc_vs_pesto": 0.9533,
+          "p_cluster_pr_vs_pesto": 0.32377,
+          "p_cluster_roc_vs_p2rank": 0.06179,
+          "p_cluster_pr_vs_p2rank": 0.23618
+        },
+        "CFIS_mask_v1": {
+          "roc_auc": 0.7436,
+          "roc_ci95": [
+            0.6583,
+            0.8227
+          ],
+          "pr_auc": 0.2336,
+          "pr_ci95": [
+            0.1468,
+            0.3577
+          ],
+          "delta_roc_vs_pesto": 0.0043,
+          "pct_delta_pr_vs_pesto": 11.79,
+          "p_cluster_roc_vs_pesto": 0.87011,
+          "p_cluster_pr_vs_pesto": 0.40096,
+          "p_cluster_roc_vs_p2rank": 0.05719,
+          "p_cluster_pr_vs_p2rank": 0.17698
+        },
+        "PeSTo_x_Cmask": {
+          "roc_auc": 0.7514,
+          "roc_ci95": [
+            0.6687,
+            0.8276
+          ],
+          "pr_auc": 0.2315,
+          "pr_ci95": [
+            0.1462,
+            0.3582
+          ],
+          "delta_roc_vs_pesto": 0.0121,
+          "pct_delta_pr_vs_pesto": 10.82,
+          "p_cluster_roc_vs_pesto": 0.65373,
+          "p_cluster_pr_vs_pesto": 0.42796,
+          "p_cluster_roc_vs_p2rank": 0.09099,
+          "p_cluster_pr_vs_p2rank": 0.17658
+        },
+        "PeSTo_Only": {
+          "roc_auc": 0.7393,
+          "roc_ci95": [
+            0.6815,
+            0.8065
+          ],
+          "pr_auc": 0.2089,
+          "pr_ci95": [
+            0.1364,
+            0.3356
+          ],
+          "delta_roc_vs_pesto": 0.0,
+          "pct_delta_pr_vs_pesto": 0.0,
+          "p_cluster_roc_vs_pesto": 1.0,
+          "p_cluster_pr_vs_pesto": 1.0,
+          "p_cluster_roc_vs_p2rank": 0.05479,
+          "p_cluster_pr_vs_p2rank": 0.13779
+        },
+        "ESM2_Cmask": {
+          "roc_auc": 0.618,
+          "roc_ci95": [
+            0.5211,
+            0.709
+          ],
+          "pr_auc": 0.1702,
+          "pr_ci95": [
+            0.1044,
+            0.2573
+          ],
+          "delta_roc_vs_pesto": -0.1213,
+          "pct_delta_pr_vs_pesto": -18.55,
+          "p_cluster_roc_vs_pesto": 0.0044,
+          "p_cluster_pr_vs_pesto": 0.26657,
+          "p_cluster_roc_vs_p2rank": 0.0002,
+          "p_cluster_pr_vs_p2rank": 0.0098
+        },
+        "P2Rank_Prob": {
+          "roc_auc": 0.8175,
+          "roc_ci95": [
+            0.7575,
+            0.8736
+          ],
+          "pr_auc": 0.328,
+          "pr_ci95": [
+            0.2085,
+            0.5121
+          ],
+          "delta_roc_vs_pesto": 0.0782,
+          "pct_delta_pr_vs_pesto": 57.01,
+          "p_cluster_roc_vs_pesto": 0.05479,
+          "p_cluster_pr_vs_pesto": 0.13779,
+          "p_cluster_roc_vs_p2rank": 1.0,
+          "p_cluster_pr_vs_p2rank": 1.0
+        },
+        "P2Rank_Prob_x_Cmask": {
+          "roc_auc": 0.8051,
+          "roc_ci95": [
+            0.7367,
+            0.8725
+          ],
+          "pr_auc": 0.3746,
+          "pr_ci95": [
+            0.231,
+            0.5497
+          ],
+          "delta_roc_vs_pesto": 0.0658,
+          "pct_delta_pr_vs_pesto": 79.3,
+          "p_cluster_roc_vs_pesto": 0.11679,
+          "p_cluster_pr_vs_pesto": 0.0474,
+          "p_cluster_roc_vs_p2rank": 0.31217,
+          "p_cluster_pr_vs_p2rank": 0.06619
+        }
+      },
+      "frozen_weights_used": {
+        "alpha_cmask": 1.1,
+        "beta_surf8A": 0.4,
+        "gamma_plddt": 0.05
+      },
+      "n_homology_clusters": 20,
+      "disjoint_unseen_subset": {
+        "n_proteins": 9,
+        "n_homology_clusters": 9,
+        "n_contacts": 150,
+        "n_total_residues": 2024,
+        "positive_prevalence_pct": 7.411,
+        "predictors": {
+          "wCFIS_Frozen_ZeroShot": {
+            "roc_auc": 0.6429,
+            "roc_ci95": [
+              0.5279,
+              0.7812
+            ],
+            "pr_auc": 0.1998,
+            "pr_ci95": [
+              0.1152,
+              0.3473
+            ],
+            "delta_roc_vs_pesto": -0.0475,
+            "pct_delta_pr_vs_pesto": -19.8,
+            "p_cluster_roc_vs_pesto": 0.28357,
+            "p_cluster_pr_vs_pesto": 0.34457,
+            "p_cluster_roc_vs_p2rank": 0.16378,
+            "p_cluster_pr_vs_p2rank": 0.51515
+          },
+          "CFIS_mask_v1": {
+            "roc_auc": 0.6452,
+            "roc_ci95": [
+              0.5388,
+              0.7747
+            ],
+            "pr_auc": 0.203,
+            "pr_ci95": [
+              0.1227,
+              0.3441
+            ],
+            "delta_roc_vs_pesto": -0.0452,
+            "pct_delta_pr_vs_pesto": -18.53,
+            "p_cluster_roc_vs_pesto": 0.17018,
+            "p_cluster_pr_vs_pesto": 0.26917,
+            "p_cluster_roc_vs_p2rank": 0.13979,
+            "p_cluster_pr_vs_p2rank": 0.52795
+          },
+          "PeSTo_x_Cmask": {
+            "roc_auc": 0.659,
+            "roc_ci95": [
+              0.5507,
+              0.7889
+            ],
+            "pr_auc": 0.2098,
+            "pr_ci95": [
+              0.1265,
+              0.3536
+            ],
+            "delta_roc_vs_pesto": -0.0315,
+            "pct_delta_pr_vs_pesto": -15.79,
+            "p_cluster_roc_vs_pesto": 0.36696,
+            "p_cluster_pr_vs_pesto": 0.37116,
+            "p_cluster_roc_vs_p2rank": 0.18698,
+            "p_cluster_pr_vs_p2rank": 0.60694
+          },
+          "PeSTo_Only": {
+            "roc_auc": 0.6904,
+            "roc_ci95": [
+              0.5972,
+              0.8108
+            ],
+            "pr_auc": 0.2491,
+            "pr_ci95": [
+              0.1396,
+              0.4312
+            ],
+            "delta_roc_vs_pesto": 0.0,
+            "pct_delta_pr_vs_pesto": 0.0,
+            "p_cluster_roc_vs_pesto": 1.0,
+            "p_cluster_pr_vs_pesto": 1.0,
+            "p_cluster_roc_vs_p2rank": 0.23438,
+            "p_cluster_pr_vs_p2rank": 0.93991
+          },
+          "ESM2_Cmask": {
+            "roc_auc": 0.514,
+            "roc_ci95": [
+              0.419,
+              0.6547
+            ],
+            "pr_auc": 0.1417,
+            "pr_ci95": [
+              0.088,
+              0.2542
+            ],
+            "delta_roc_vs_pesto": -0.1765,
+            "pct_delta_pr_vs_pesto": -43.14,
+            "p_cluster_roc_vs_pesto": 0.0088,
+            "p_cluster_pr_vs_pesto": 0.07499,
+            "p_cluster_roc_vs_p2rank": 0.0026,
+            "p_cluster_pr_vs_p2rank": 0.11099
+          },
+          "P2Rank_Prob": {
+            "roc_auc": 0.7739,
+            "roc_ci95": [
+              0.708,
+              0.8454
+            ],
+            "pr_auc": 0.2391,
+            "pr_ci95": [
+              0.1725,
+              0.3213
+            ],
+            "delta_roc_vs_pesto": 0.0834,
+            "pct_delta_pr_vs_pesto": -4.04,
+            "p_cluster_roc_vs_pesto": 0.23438,
+            "p_cluster_pr_vs_pesto": 0.93991,
+            "p_cluster_roc_vs_p2rank": 1.0,
+            "p_cluster_pr_vs_p2rank": 1.0
+          },
+          "P2Rank_Prob_x_Cmask": {
+            "roc_auc": 0.7516,
+            "roc_ci95": [
+              0.7031,
+              0.8263
+            ],
+            "pr_auc": 0.2301,
+            "pr_ci95": [
+              0.1796,
+              0.2974
+            ],
+            "delta_roc_vs_pesto": 0.0611,
+            "pct_delta_pr_vs_pesto": -7.63,
+            "p_cluster_roc_vs_pesto": 0.30757,
+            "p_cluster_pr_vs_pesto": 0.81512,
+            "p_cluster_roc_vs_p2rank": 0.31197,
+            "p_cluster_pr_vs_p2rank": 0.47335
+          }
+        }
+      }
+    },
+    "temporal_and_pdb_leakage_audit": {
+      "status": "COMPLETED",
+      "pre2021_cutoff_date": "2021-09-07",
+      "uniprot_stratified": {
+        "exact_ge_90": {
+          "n_proteins": 29,
+          "n_homology_clusters": 25,
+          "n_pos": 363,
+          "n_total": 12235,
+          "prevalence_pct": 2.967,
+          "predictors": {
+            "wCFIS_Calibrated": {
+              "roc_auc": 0.8748,
+              "roc_ci95": [
+                0.8264,
+                0.9305
+              ],
+              "pr_auc": 0.3625,
+              "pr_ci95": [
+                0.274,
+                0.478
+              ],
+              "p_pr_vs_pesto": 0.9803
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.8763,
+              "roc_ci95": [
+                0.822,
+                0.9385
+              ],
+              "pr_auc": 0.3612,
+              "pr_ci95": [
+                0.2749,
+                0.479
+              ],
+              "p_pr_vs_pesto": 0.93931
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.8642,
+              "roc_ci95": [
+                0.813,
+                0.9214
+              ],
+              "pr_auc": 0.3642,
+              "pr_ci95": [
+                0.2788,
+                0.4732
+              ],
+              "p_pr_vs_pesto": 1.0
+            },
+            "L2_Meta_Learner": {
+              "roc_auc": 0.8773,
+              "roc_ci95": [
+                0.8167,
+                0.9456
+              ],
+              "pr_auc": 0.3844,
+              "pr_ci95": [
+                0.2846,
+                0.5145
+              ],
+              "p_pr_vs_pesto": 0.38136
+            }
+          }
+        },
+        "no_exact_lt_90": {
+          "n_proteins": 28,
+          "n_homology_clusters": 15,
+          "n_pos": 582,
+          "n_total": 8839,
+          "prevalence_pct": 6.584,
+          "predictors": {
+            "wCFIS_Calibrated": {
+              "roc_auc": 0.6602,
+              "roc_ci95": [
+                0.5345,
+                0.9311
+              ],
+              "pr_auc": 0.2328,
+              "pr_ci95": [
+                0.1539,
+                0.4857
+              ],
+              "p_pr_vs_pesto": 0.92051
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.7202,
+              "roc_ci95": [
+                0.6237,
+                0.935
+              ],
+              "pr_auc": 0.2446,
+              "pr_ci95": [
+                0.1823,
+                0.4592
+              ],
+              "p_pr_vs_pesto": 0.46815
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.7088,
+              "roc_ci95": [
+                0.6199,
+                0.9151
+              ],
+              "pr_auc": 0.2279,
+              "pr_ci95": [
+                0.1681,
+                0.428
+              ],
+              "p_pr_vs_pesto": 1.0
+            },
+            "L2_Meta_Learner": {
+              "roc_auc": 0.6559,
+              "roc_ci95": [
+                0.5093,
+                0.9474
+              ],
+              "pr_auc": 0.2415,
+              "pr_ci95": [
+                0.1619,
+                0.5093
+              ],
+              "p_pr_vs_pesto": 0.63974
+            }
+          }
+        }
+      },
+      "post2021_ppi_holdout": {
+        "all": {
+          "n_proteins": 8,
+          "n_homology_clusters": 7,
+          "n_pos": 657,
+          "n_total": 2050,
+          "prevalence_pct": 32.049,
+          "predictors": {
+            "wCFIS_Calibrated": {
+              "roc_auc": 0.8146,
+              "roc_ci95": [
+                0.7419,
+                0.8965
+              ],
+              "pr_auc": 0.6668,
+              "pr_ci95": [
+                0.5632,
+                0.8002
+              ],
+              "p_pr_vs_pesto": 0.66033
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.8038,
+              "roc_ci95": [
+                0.7252,
+                0.899
+              ],
+              "pr_auc": 0.6594,
+              "pr_ci95": [
+                0.5695,
+                0.7828
+              ],
+              "p_pr_vs_pesto": 0.67593
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.8146,
+              "roc_ci95": [
+                0.745,
+                0.8953
+              ],
+              "pr_auc": 0.674,
+              "pr_ci95": [
+                0.5632,
+                0.7974
+              ],
+              "p_pr_vs_pesto": 1.0
+            },
+            "L2_Meta_Learner": {
+              "roc_auc": 0.8128,
+              "roc_ci95": [
+                0.7489,
+                0.8877
+              ],
+              "pr_auc": 0.674,
+              "pr_ci95": [
+                0.5537,
+                0.7925
+              ],
+              "p_pr_vs_pesto": 0.94231
+            }
+          }
+        },
+        "no_exact_lt_90": {
+          "n_proteins": 5,
+          "n_homology_clusters": 5,
+          "n_pos": 560,
+          "n_total": 1521,
+          "prevalence_pct": 36.818,
+          "predictors": {
+            "wCFIS_Calibrated": {
+              "roc_auc": 0.7676,
+              "roc_ci95": [
+                0.703,
+                0.8597
+              ],
+              "pr_auc": 0.6188,
+              "pr_ci95": [
+                0.5015,
+                0.7524
+              ],
+              "p_pr_vs_pesto": 0.52935
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.7568,
+              "roc_ci95": [
+                0.6805,
+                0.8747
+              ],
+              "pr_auc": 0.6218,
+              "pr_ci95": [
+                0.5256,
+                0.7436
+              ],
+              "p_pr_vs_pesto": 0.79552
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.7685,
+              "roc_ci95": [
+                0.7096,
+                0.855
+              ],
+              "pr_auc": 0.6345,
+              "pr_ci95": [
+                0.4833,
+                0.7621
+              ],
+              "p_pr_vs_pesto": 1.0
+            },
+            "L2_Meta_Learner": {
+              "roc_auc": 0.772,
+              "roc_ci95": [
+                0.7184,
+                0.8501
+              ],
+              "pr_auc": 0.6411,
+              "pr_ci95": [
+                0.4815,
+                0.7718
+              ],
+              "p_pr_vs_pesto": 0.43816
+            }
+          }
+        },
+        "strictly_unseen_lt_30": {
+          "n_proteins": 2,
+          "n_homology_clusters": 2,
+          "n_pos": 404,
+          "n_total": 890,
+          "prevalence_pct": 45.393,
+          "predictors": {
+            "wCFIS_Calibrated": {
+              "roc_auc": 0.7075,
+              "roc_ci95": [
+                0.6338,
+                0.727
+              ],
+              "pr_auc": 0.6325,
+              "pr_ci95": [
+                0.5674,
+                0.7471
+              ],
+              "p_pr_vs_pesto": 0.0002
+            },
+            "CFIS_mask_v1": {
+              "roc_auc": 0.6893,
+              "roc_ci95": [
+                0.6011,
+                0.7203
+              ],
+              "pr_auc": 0.6203,
+              "pr_ci95": [
+                0.5915,
+                0.7032
+              ],
+              "p_pr_vs_pesto": 0.51515
+            },
+            "PeSTo_Only": {
+              "roc_auc": 0.7136,
+              "roc_ci95": [
+                0.6517,
+                0.7303
+              ],
+              "pr_auc": 0.6693,
+              "pr_ci95": [
+                0.5913,
+                0.7855
+              ],
+              "p_pr_vs_pesto": 1.0
+            },
+            "L2_Meta_Learner": {
+              "roc_auc": 0.7286,
+              "roc_ci95": [
+                0.6812,
+                0.742
+              ],
+              "pr_auc": 0.683,
+              "pr_ci95": [
+                0.6066,
+                0.7981
+              ],
+              "p_pr_vs_pesto": 0.0002
+            }
+          }
+        }
+      }
+    },
+    "p2rank_direct_tests_ligand_active": {
+      "wCFIS_Calibrated_vs_P2Rank_Prob": {
+        "delta_roc": 0.047,
+        "p_roc_cluster": 0.0236,
+        "delta_pr": 0.1331,
+        "rel_pr_pct": 71.52,
+        "p_pr_cluster": 0.07159
+      },
+      "L2_Meta_Learner_vs_P2Rank_Prob": {
+        "delta_roc": 0.0485,
+        "p_roc_cluster": 0.0444,
+        "delta_pr": 0.1346,
+        "rel_pr_pct": 72.32,
+        "p_pr_cluster": 0.09959
+      },
+      "CFIS_mask_v1_vs_P2Rank_Prob": {
+        "delta_roc": 0.0521,
+        "p_roc_cluster": 0.006,
+        "delta_pr": 0.1407,
+        "rel_pr_pct": 75.59,
+        "p_pr_cluster": 0.06239
+      },
+      "PeSTo_x_Cmask_vs_P2Rank_Prob": {
+        "delta_roc": 0.0542,
+        "p_roc_cluster": 0.0058,
+        "delta_pr": 0.177,
+        "rel_pr_pct": 95.12,
+        "p_pr_cluster": 0.0384
+      },
+      "PeSTo_Only_vs_P2Rank_Prob": {
+        "delta_roc": 0.0276,
+        "p_roc_cluster": 0.28737,
+        "delta_pr": 0.0751,
+        "rel_pr_pct": 40.35,
+        "p_pr_cluster": 0.38996
+      }
+    },
+    "step_2_6_drug_discovery_metrics": {
+      "status": "COMPLETED",
+      "table_csv": "TableS_Step2_6_DrugDiscovery_EF_P10_Brier.csv",
+      "n_rows": 27,
+      "summary_rows": [
+        {
+          "Channel": "Global_3Ch_Aligned",
+          "Predictor": "pesto",
+          "n_res": 21074,
+          "n_pos": 945,
+          "prevalence_pct": 4.484,
+          "EF_1pct": 13.42,
+          "EF_5pct": 6.96,
+          "Precision_at_10_mean": 0.4,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.09898,
+          "ECE": 0.17724
+        },
+        {
+          "Channel": "Global_3Ch_Aligned",
+          "Predictor": "wcfis_cal",
+          "n_res": 21074,
+          "n_pos": 945,
+          "prevalence_pct": 4.484,
+          "EF_1pct": 12.37,
+          "EF_5pct": 7.26,
+          "Precision_at_10_mean": 0.4246,
+          "Precision_at_10_median": 0.5,
+          "Brier_Score": 0.03729,
+          "ECE": 0.00291
+        },
+        {
+          "Channel": "Global_3Ch_Aligned",
+          "Predictor": "wcfis_raw",
+          "n_res": 21074,
+          "n_pos": 945,
+          "prevalence_pct": 4.484,
+          "EF_1pct": 13.0,
+          "EF_5pct": 7.24,
+          "Precision_at_10_mean": 0.4246,
+          "Precision_at_10_median": 0.5,
+          "Brier_Score": 0.07327,
+          "ECE": 0.12974
+        },
+        {
+          "Channel": "Global_3Ch_Aligned",
+          "Predictor": "l2_meta",
+          "n_res": 21074,
+          "n_pos": 945,
+          "prevalence_pct": 4.484,
+          "EF_1pct": 14.16,
+          "EF_5pct": 7.53,
+          "Precision_at_10_mean": 0.4737,
+          "Precision_at_10_median": 0.5,
+          "Brier_Score": 0.03674,
+          "ECE": 0.00174
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "pesto",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 23.09,
+          "EF_5pct": 11.02,
+          "Precision_at_10_mean": 0.315,
+          "Precision_at_10_median": 0.25,
+          "Brier_Score": 0.07247,
+          "ECE": 0.17082
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "wcfis_cal",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 18.9,
+          "EF_5pct": 12.1,
+          "Precision_at_10_mean": 0.3675,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.01725,
+          "ECE": 0.0038
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "wcfis_raw",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 21.29,
+          "EF_5pct": 12.34,
+          "Precision_at_10_mean": 0.3675,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.0289,
+          "ECE": 0.06545
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "l2_meta",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 23.09,
+          "EF_5pct": 12.89,
+          "Precision_at_10_mean": 0.415,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.01704,
+          "ECE": 0.00445
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "p2rank_prob",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 15.3,
+          "EF_5pct": 9.27,
+          "Precision_at_10_mean": 0.285,
+          "Precision_at_10_median": 0.3,
+          "Brier_Score": 0.02169,
+          "ECE": 0.00983
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "fpocket_drug",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 2.7,
+          "EF_5pct": 4.4,
+          "Precision_at_10_mean": 0.06,
+          "Precision_at_10_median": 0.0,
+          "Brier_Score": 0.03669,
+          "ECE": 0.04013
+        },
+        {
+          "Channel": "Metal_Ion",
+          "Predictor": "pesto",
+          "n_res": 9801,
+          "n_pos": 97,
+          "prevalence_pct": 0.99,
+          "EF_1pct": 60.22,
+          "EF_5pct": 17.7,
+          "Precision_at_10_mean": 0.3762,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.04789,
+          "ECE": 0.13865
+        },
+        {
+          "Channel": "Metal_Ion",
+          "Predictor": "wcfis_cal",
+          "n_res": 9801,
+          "n_pos": 97,
+          "prevalence_pct": 0.99,
+          "EF_1pct": 59.2,
+          "EF_5pct": 16.87,
+          "Precision_at_10_mean": 0.381,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.00585,
+          "ECE": 0.0013
+        },
+        {
+          "Channel": "Metal_Ion",
+          "Predictor": "wcfis_raw",
+          "n_res": 9801,
+          "n_pos": 97,
+          "prevalence_pct": 0.99,
+          "EF_1pct": 58.18,
+          "EF_5pct": 16.87,
+          "Precision_at_10_mean": 0.381,
+          "Precision_at_10_median": 0.4,
+          "Brier_Score": 0.04295,
+          "ECE": 0.12674
+        },
+        {
+          "Channel": "DNA_Binding",
+          "Predictor": "pesto",
+          "n_res": 3313,
+          "n_pos": 520,
+          "prevalence_pct": 15.696,
+          "EF_1pct": 3.94,
+          "EF_5pct": 3.65,
+          "Precision_at_10_mean": 0.6692,
+          "Precision_at_10_median": 0.7,
+          "Brier_Score": 0.12986,
+          "ECE": 0.1119
+        },
+        {
+          "Channel": "DNA_Binding",
+          "Predictor": "wcfis_cal",
+          "n_res": 3313,
+          "n_pos": 520,
+          "prevalence_pct": 15.696,
+          "EF_1pct": 4.31,
+          "EF_5pct": 3.45,
+          "Precision_at_10_mean": 0.7462,
+          "Precision_at_10_median": 0.8,
+          "Brier_Score": 0.12002,
+          "ECE": 0.0525
+        },
+        {
+          "Channel": "DNA_Binding",
+          "Predictor": "wcfis_raw",
+          "n_res": 3313,
+          "n_pos": 520,
+          "prevalence_pct": 15.696,
+          "EF_1pct": 4.68,
+          "EF_5pct": 4.11,
+          "Precision_at_10_mean": 0.7462,
+          "Precision_at_10_median": 0.8,
+          "Brier_Score": 0.13388,
+          "ECE": 0.13194
+        },
+        {
+          "Channel": "Lipid_TM",
+          "Predictor": "pesto",
+          "n_res": 11095,
+          "n_pos": 2775,
+          "prevalence_pct": 25.011,
+          "EF_1pct": 3.39,
+          "EF_5pct": 2.98,
+          "Precision_at_10_mean": 0.75,
+          "Precision_at_10_median": 0.8,
+          "Brier_Score": 0.13248,
+          "ECE": 0.09465
+        },
+        {
+          "Channel": "Lipid_TM",
+          "Predictor": "wcfis_cal",
+          "n_res": 11095,
+          "n_pos": 2775,
+          "prevalence_pct": 25.011,
+          "EF_1pct": 3.57,
+          "EF_5pct": 3.34,
+          "Precision_at_10_mean": 0.8375,
+          "Precision_at_10_median": 0.9,
+          "Brier_Score": 0.11631,
+          "ECE": 0.00625
+        },
+        {
+          "Channel": "Lipid_TM",
+          "Predictor": "wcfis_raw",
+          "n_res": 11095,
+          "n_pos": 2775,
+          "prevalence_pct": 25.011,
+          "EF_1pct": 3.78,
+          "EF_5pct": 3.44,
+          "Precision_at_10_mean": 0.8375,
+          "Precision_at_10_median": 0.9,
+          "Brier_Score": 0.1217,
+          "ECE": 0.07066
+        },
+        {
+          "Channel": "Lipid_TM",
+          "Predictor": "l2_meta",
+          "n_res": 11095,
+          "n_pos": 2775,
+          "prevalence_pct": 25.011,
+          "EF_1pct": 3.46,
+          "EF_5pct": 3.35,
+          "Precision_at_10_mean": 0.7958,
+          "Precision_at_10_median": 0.8,
+          "Brier_Score": 0.10815,
+          "ECE": 0.01596
+        },
+        {
+          "Channel": "PPI_PDB",
+          "Predictor": "pesto",
+          "n_res": 8120,
+          "n_pos": 2114,
+          "prevalence_pct": 26.034,
+          "EF_1pct": 3.79,
+          "EF_5pct": 3.57,
+          "Precision_at_10_mean": 0.7543,
+          "Precision_at_10_median": 0.9,
+          "Brier_Score": 0.13384,
+          "ECE": 0.09619
+        },
+        {
+          "Channel": "PPI_PDB",
+          "Predictor": "wcfis_cal",
+          "n_res": 8120,
+          "n_pos": 2114,
+          "prevalence_pct": 26.034,
+          "EF_1pct": 3.7,
+          "EF_5pct": 3.54,
+          "Precision_at_10_mean": 0.7486,
+          "Precision_at_10_median": 0.9,
+          "Brier_Score": 0.12248,
+          "ECE": 0.02464
+        },
+        {
+          "Channel": "PPI_PDB",
+          "Predictor": "wcfis_raw",
+          "n_res": 8120,
+          "n_pos": 2114,
+          "prevalence_pct": 26.034,
+          "EF_1pct": 3.7,
+          "EF_5pct": 3.53,
+          "Precision_at_10_mean": 0.7486,
+          "Precision_at_10_median": 0.9,
+          "Brier_Score": 0.13287,
+          "ECE": 0.09171
+        },
+        {
+          "Channel": "PPI_PDB",
+          "Predictor": "l2_meta",
+          "n_res": 8120,
+          "n_pos": 2114,
+          "prevalence_pct": 26.034,
+          "EF_1pct": 3.75,
+          "EF_5pct": 3.6,
+          "Precision_at_10_mean": 0.7371,
+          "Precision_at_10_median": 0.9,
+          "Brier_Score": 0.12203,
+          "ECE": 0.02149
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "P2Rank_Prob",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 15.3,
+          "EF_5pct": 9.27,
+          "Precision_at_10_mean": 0.285,
+          "Precision_at_10_median": 0.3,
+          "Brier_Score": 0.02169,
+          "ECE": 0.00983
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "P2Rank_Prob_x_Cmask",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 17.1,
+          "EF_5pct": 10.96,
+          "Precision_at_10_mean": 0.3475,
+          "Precision_at_10_median": 0.35,
+          "Brier_Score": 0.01946,
+          "ECE": 0.00827
+        },
+        {
+          "Channel": "Ligand_Active",
+          "Predictor": "fpocket_Druggability",
+          "n_res": 15434,
+          "n_pos": 332,
+          "prevalence_pct": 2.151,
+          "EF_1pct": 2.7,
+          "EF_5pct": 4.4,
+          "Precision_at_10_mean": 0.06,
+          "Precision_at_10_median": 0.0,
+          "Brier_Score": 0.03669,
+          "ECE": 0.04013
+        }
+      ]
+    }
+  },
+  "phase3_smart_screening_and_biology": {
+    "status": "PENDING",
+    "step_3_1_housekeeping_filter": {
+      "excluded_from_main_targets_to_supp_positive_control": [],
+      "known_v1_housekeeping_flags": [
+        "fadD1",
+        "secY",
+        "yidC"
+      ],
+      "anti_virulence_candidate_proteins": null
+    },
+    "step_3_2_pareto_smart_screening": {
+      "axes": [
+        "calibrated_wCFIS_and_MI",
+        "continuous_human_selectivity_BLASTp_plus_Foldseek",
+        "modality_aware_druggability",
+        "anti_virulence_and_dual_pathway_priority",
+        "avglink_subpocket_compactness",
+        "intra_proteome_paralog_class"
+      ],
+      "subpocket_clustering": "AverageLinkage_10A_to_12A",
+      "pareto_frontier_patch_count": null,
+      "tiers": {
+        "Tier_1A_small_molecule_human_clean": [],
+        "Tier_1B_small_molecule_counter_screen_required": [],
+        "Tier_2_non_classical_modalities_human_clean": []
+      }
+    },
+    "step_3_3_distal_patches_table3_validation": {
+      "status": "PENDING",
+      "interpro_pfam_matches_verified": null,
+      "biolip_matches_verified": null,
+      "mucr_distance_clarification": {
+        "dna_21aa_patch_to_EAL_angstrom": 21.8,
+        "ion_9aa_core_to_EAL_angstrom": 23.6,
+        "note": "Explicitly documented in Table 2 footnote to prevent perceived discrepancy with Table 3 and Figure 5C."
+      },
+      "top_distal_patches": []
+    },
+    "step_3_4_clinical_pangenome_snp_validation": {
+      "status": "PENDING",
+      "database": "Pseudomonas Genome DB / NCBI clinical isolates",
+      "primary_test_design": "Pooled comparison of wCFIS/MI at polymorphic (SNP > 0) vs invariant (SNP = 0) sites across prioritized targets",
+      "n_clinical_strains": null,
+      "n_targets_pooled": null,
+      "n_polymorphic_sites": null,
+      "n_invariant_sites": null,
+      "mann_whitney_p_value": null,
+      "median_wcfis_polymorphic": null,
+      "median_wcfis_invariant": null,
+      "pooled_spearman_rho_wcfis_vs_snp_rate": null,
+      "pooled_spearman_p_value": null,
+      "per_target_summary": []
+    },
+    "step_3_5_biofilm_geo_rnaseq_and_canonical_recovery": {
+      "status": "PENDING",
+      "filtering_policy": "Confirm active expression in biofilm; do NOT apply upregulated-only (Log2FC > 1) exclusion filter.",
+      "geo_accessions": [],
+      "canonical_control_recovery_wcfis": {
+        "LasR_ligand": null,
+        "PqsR_MvfR": null,
+        "PqsD": null
+      },
+      "top_targets_biofilm_expression": []
+    },
+    "step_3_6_intra_proteome_paralog_audit": {
+      "status": "PENDING",
+      "tool": "MMseqs2",
+      "reference_proteome": "P_aeruginosa_PAO1",
+      "classification_tiers": [
+        "non_redundant",
+        "dual_paralog_polypharmacology",
+        "bypass_liability"
+      ],
+      "known_pairs_to_audit": [
+        "phzE1_vs_phzE2",
+        "hcpA_vs_hcp1_and_T6SS_paralogs"
+      ],
+      "summary_counts": {
+        "non_redundant": null,
+        "dual_paralog_polypharmacology": null,
+        "bypass_liability": null
+      },
+      "per_target_paralog_table": []
+    },
+    "step_3_7_in_silico_resistance_escape_mapping": {
+      "status": "PENDING",
+      "axes": {
+        "x_folding_tolerance": "delta_logP_MPNN",
+        "y_functional_tolerance": "delta_LLR_ESM2"
+      },
+      "tiers_covered": [
+        "Tier_1A",
+        "Tier_1B"
+      ],
+      "target_pocket_count_range": [
+        5,
+        8
+      ],
+      "targets_mapped": []
+    }
+  },
+  "phase4_chemistry_and_structural_validation": {
+    "status": "PENDING",
+    "selected_tier1a_leads_post_phase3": [],
+    "selected_tier1b_counter_screen_pairs": [],
+    "step_4_1_alphafold3_natural_complexes": {
+      "status": "PENDING",
+      "scope_note": "Natural cofactors, ions, and multimers only; cross-check PhzE1 against published PhzE crystal homodimer.",
+      "complexes": []
+    },
+    "step_4_2_pocket_selectivity_handles_matrix": {
+      "status": "PENDING",
+      "metrics_per_pair": [
+        "local_pocket_CA_RMSD_A",
+        "pocket_lining_seq_id_pct",
+        "delta_volume_A3",
+        "delta_hydrophobicity",
+        "delta_electrostatic_charge",
+        "selectivity_handle_residues"
+      ],
+      "pairs": []
+    },
+    "step_4_3_virtual_screening_fda": {
+      "status": "PRUNED_IN_V2_1",
+      "reason": "Replaced by quantitative pocket selectivity handles (Step 4.2) and 2D resistance-escape mapping (Step 3.7) due to Vina MW/lipophilicity bias and PhzE1 homodimer/PhzE2 paralog caveat."
+    },
+    "step_4_4_md_and_mmpbsa": {
+      "status": "PRUNED_IN_V2_1",
+      "reason": "100 ns explicit-solvent MD on 630-1,260 aa systems is impractical on free Colab T4; replaced by ProteinMPNN folding-stability decoupling (Step 1.5) and structural selectivity handles (Step 4.2)."
+    },
+    "step_4_5_optional_targeted_control_docking": {
+      "status": "OPTIONAL_NOT_COMMITTED",
+      "policy": "If executed, run strictly as targeted comparative control docking (native substrate or known inhibitor) between bacterial pocket and human homolog—never untargeted FDA library screening.",
+      "docking_engine": null,
+      "comparisons": []
+    }
+  },
+  "phase5_manuscript_and_consistency_audit": {
+    "status": "PENDING",
+    "software_versions_runtime": {
+      "python": "3.13.18",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scipy": "1.16.3",
+      "scikit_learn": "1.6.1",
+      "biopython": "1.89",
+      "matplotlib": "3.10.0",
+      "p2rank": "P2Rank 2.4.2",
+      "fpocket": "fpocket 4.0 (bioconda)",
+      "foldseek": "da3e12287c662f91caa07313f83f6731b7ced430",
+      "mmseqs2": "79655858e784fa74dbf2ceea97910208720dbdee",
+      "proteinmpnn": "dauparas/ProteinMPNN@8907e66 (v_48_020)",
+      "pesto_carbs": "LBM-EPFL/PeSTo-Carbs@782a6ea (ps-g.pt)",
+      "docking_engine_optional": null,
+      "blastp": "blastp: 2.12.0+"
+    },
+    "figure_sync_checklist": {
+      "Graphical_Abstract_10k_P2Rank_Foldseek_v2_1": false,
+      "Fig1B_protein_level_qFDR_no_pseudoreplication_stars": false,
+      "Fig2_10k_exact_match_with_Table1_P2Rank_wCFIS": false,
+      "Fig3B_anti_virulence_only_no_housekeeping": false,
+      "Fig5A_subtitle_fixed_to_flavoprotein_monooxygenase": false,
+      "Fig5D_CsrA_M1_removed": false,
+      "New_Fig_ProteinMPNN_DeltaFunc_and_PeSToCarbs_Atlas": false,
+      "New_Fig_Resistance_Escape_2D_Anchor_Map": false,
+      "New_Fig_Pocket_Selectivity_Handles_PyMOL": false
+    },
+    "table_sync_checklist": {
+      "Table1_LipidTM_prevalence_included": false,
+      "Table2_housekeeping_excluded_and_MucR_distance_note": false,
+      "Table3_InterPro_BioLiP_cross_validated": false,
+      "Table4_unified_Cmask_protein_level": false,
+      "Table5_standardized_patch_overlap_format_all_proteins": false,
+      "New_Table_Paralog_Redundancy_and_Pocket_Selectivity_Handles": false,
+      "Supp_Table_PeSToCarbs_Audit_and_ProteinMPNN_Decoupling": false
+    },
+    "cbac_submission_checklist": {
+      "abstract_word_count_range": [
+        230,
+        250
+      ],
+      "abstract_word_count_actual": null,
+      "abstract_pqsh_blastp_vs_foldseek_distinction_verified": false,
+      "highlights_max_chars_per_bullet": 85,
+      "highlights_verified": false,
+      "references_include_foldseek_bh1995_and_v2_1_tools": false,
+      "cover_letter_cbac_written": false,
+      "github_requirements_synced_and_zenodo_v3_archived": false
+    }
+  },
+  "phase3_discovery_and_translation": {
+    "status": "COMPLETED",
+    "step_3_1_avglink_subpockets": {
+      "status": "COMPLETED",
+      "cutoff_angstrom_primary": 10.0,
+      "cutoff_angstrom_sensitivity": 12.0,
+      "total_subpockets_5ch": 2879,
+      "total_subpockets_6ch": 3251,
+      "median_size_residues": 5.0,
+      "max_size_residues": 19,
+      "median_diameter_A": 10.22
+    },
+    "step_3_2_housekeeping_filter": {
+      "status": "COMPLETED",
+      "housekeeping_proteins_separated": 11,
+      "housekeeping_subpockets_separated": 227,
+      "antivirulence_proteins_retained": 163,
+      "antivirulence_novel_subpockets": 2632
+    },
+    "step_3_3_pareto_and_tiering": {
+      "status": "COMPLETED",
+      "objectives": [
+        "mean_wcfis",
+        "mean_delta_func",
+        "pocket_drug_max",
+        "continuous_human_selectivity"
+      ],
+      "pareto_rank1_count": 63,
+      "tier_counts_subpockets": {
+        "Tier_2_Secondary_Novel": 1198,
+        "Tier_3_Exploratory": 893,
+        "Tier_1B_SelectivityHandle_Candidate": 331,
+        "Tier_1A_HumanClean_Druggable": 210
+      },
+      "tier_1a_unique_proteins": 35,
+      "tier_1b_unique_proteins": 60,
+      "top_tier1a_subpockets": [
+        {
+          "subpatch_id": "Q9I1N8_carb_S1",
+          "uniprot_id": "Q9I1N8",
+          "locus_tag": "PA2231",
+          "gene_name": "pslA",
+          "channel": "carb",
+          "n_residues": 3,
+          "mean_wcfis": 0.8267,
+          "mean_delta_func": 0.7948,
+          "pocket_drug_max": 0.867,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Unique_in_PAO1",
+          "top_residues": "E374,K336,D373"
+        },
+        {
+          "subpatch_id": "Q9HXB9_protein_S3",
+          "uniprot_id": "Q9HXB9",
+          "locus_tag": "PA3894",
+          "gene_name": NaN,
+          "channel": "protein",
+          "n_residues": 5,
+          "mean_wcfis": 0.9425,
+          "mean_delta_func": 0.5689,
+          "pocket_drug_max": 0.888,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Divergent_Paralog_LowRedundancy",
+          "top_residues": "V351,L353,I355,T352,P354"
+        },
+        {
+          "subpatch_id": "Q9HYY8_protein_S6",
+          "uniprot_id": "Q9HYY8",
+          "locus_tag": "PA3252",
+          "gene_name": NaN,
+          "channel": "protein",
+          "n_residues": 4,
+          "mean_wcfis": 0.9038,
+          "mean_delta_func": 0.6089,
+          "pocket_drug_max": 0.853,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Unique_in_PAO1",
+          "top_residues": "Y216,G214,A217,A215"
+        },
+        {
+          "subpatch_id": "Q9HYS5_lipid_S4",
+          "uniprot_id": "Q9HYS5",
+          "locus_tag": "PA3320",
+          "gene_name": NaN,
+          "channel": "lipid",
+          "n_residues": 5,
+          "mean_wcfis": 0.878,
+          "mean_delta_func": 0.7429,
+          "pocket_drug_max": 0.714,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "High_Pocket_Identity_DualTarget",
+          "top_residues": "G80,Y83,G77,G76,W74"
+        },
+        {
+          "subpatch_id": "Q9I1M7_lipid_S1",
+          "uniprot_id": "Q9I1M7",
+          "locus_tag": "PA2242",
+          "gene_name": "pslL",
+          "channel": "lipid",
+          "n_residues": 3,
+          "mean_wcfis": 0.9418,
+          "mean_delta_func": 0.6085,
+          "pocket_drug_max": 0.7736,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Unique_in_PAO1",
+          "top_residues": "L283,T279,L280"
+        },
+        {
+          "subpatch_id": "Q9HI36_protein_S3",
+          "uniprot_id": "Q9HI36",
+          "locus_tag": "PA5267",
+          "gene_name": "hcpA",
+          "channel": "protein",
+          "n_residues": 3,
+          "mean_wcfis": 0.9333,
+          "mean_delta_func": 0.7806,
+          "pocket_drug_max": 0.539,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "High_Pocket_Identity_DualTarget",
+          "top_residues": "S163,D164,W166"
+        },
+        {
+          "subpatch_id": "Q9HYP5_protein_S1",
+          "uniprot_id": "Q9HYP5",
+          "locus_tag": "PA3351",
+          "gene_name": "flgM",
+          "channel": "protein",
+          "n_residues": 4,
+          "mean_wcfis": 0.9648,
+          "mean_delta_func": 0.6315,
+          "pocket_drug_max": 0.679,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Unique_in_PAO1",
+          "top_residues": "K81,V77,I80,K76"
+        },
+        {
+          "subpatch_id": "Q9I1B3_protein_S1",
+          "uniprot_id": "Q9I1B3",
+          "locus_tag": "PA2366",
+          "gene_name": NaN,
+          "channel": "protein",
+          "n_residues": 4,
+          "mean_wcfis": 0.9871,
+          "mean_delta_func": 0.4957,
+          "pocket_drug_max": 0.6912,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "High_Pocket_Identity_DualTarget",
+          "top_residues": "L117,L118,R116,N119"
+        },
+        {
+          "subpatch_id": "Q9HYY7_protein_S1",
+          "uniprot_id": "Q9HYY7",
+          "locus_tag": "PA3253",
+          "gene_name": NaN,
+          "channel": "protein",
+          "n_residues": 7,
+          "mean_wcfis": 0.9677,
+          "mean_delta_func": 0.4449,
+          "pocket_drug_max": 0.754,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Unique_in_PAO1",
+          "top_residues": "P114,I116,A112,P115,F111,V117,V113"
+        },
+        {
+          "subpatch_id": "Q9I748_protein_S8",
+          "uniprot_id": "Q9I748",
+          "locus_tag": "PA0084",
+          "gene_name": "tssC1",
+          "channel": "protein",
+          "n_residues": 6,
+          "mean_wcfis": 0.9621,
+          "mean_delta_func": 0.4952,
+          "pocket_drug_max": 0.6973,
+          "pareto_rank": 1,
+          "paralog_redundancy_flag": "Divergent_Paralog_LowRedundancy",
+          "top_residues": "V164,Y167,Y284,D166,A287,G165"
+        }
+      ],
+      "top_tier1b_subpockets": [
+        {
+          "subpatch_id": "P42257_protein_S33",
+          "uniprot_id": "P42257",
+          "locus_tag": "PA0411",
+          "gene_name": "pilJ",
+          "channel": "protein",
+          "n_residues": 5,
+          "mean_wcfis": 0.9042,
+          "mean_delta_func": 0.666,
+          "pocket_drug_max": 0.943,
+          "fs_human_acc": "Q92878",
+          "fs_alntmscore": 0.2028,
+          "pareto_rank": 1,
+          "top_residues": "V547,E546,V543,A544,V542"
+        },
+        {
+          "subpatch_id": "Q9I367_protein_S2",
+          "uniprot_id": "Q9I367",
+          "locus_tag": "PA1658",
+          "gene_name": NaN,
+          "channel": "protein",
+          "n_residues": 4,
+          "mean_wcfis": 0.9675,
+          "mean_delta_func": 0.5969,
+          "pocket_drug_max": 0.8265,
+          "fs_human_acc": "Q8IW45",
+          "fs_alntmscore": 0.2063,
+          "pareto_rank": 1,
+          "top_residues": "T285,F288,L284,C294"
+        },
+        {
+          "subpatch_id": "Q9HZE4_carb_S1",
+          "uniprot_id": "Q9HZE4",
+          "locus_tag": "PA3064",
+          "gene_name": "pelA",
+          "channel": "carb",
+          "n_residues": 3,
+          "mean_wcfis": 0.9584,
+          "mean_delta_func": 0.7885,
+          "pocket_drug_max": 0.8218,
+          "fs_human_acc": "P52849",
+          "fs_alntmscore": 0.3198,
+          "pareto_rank": 1,
+          "top_residues": "H761,D530,D528"
+        },
+        {
+          "subpatch_id": "Q7DC81_ion_S1",
+          "uniprot_id": "Q7DC81",
+          "locus_tag": "PA4214",
+          "gene_name": "phzE1",
+          "channel": "ion",
+          "n_residues": 3,
+          "mean_wcfis": 0.8777,
+          "mean_delta_func": 0.8504,
+          "pocket_drug_max": 0.835,
+          "fs_human_acc": "P27708",
+          "fs_alntmscore": 0.765,
+          "pareto_rank": 1,
+          "top_residues": "T364,E377,E374"
+        },
+        {
+          "subpatch_id": "Q9HZF0_lipid_S22",
+          "uniprot_id": "Q9HZF0",
+          "locus_tag": "PA3058",
+          "gene_name": "pelG",
+          "channel": "lipid",
+          "n_residues": 4,
+          "mean_wcfis": 0.7654,
+          "mean_delta_func": 0.8458,
+          "pocket_drug_max": 0.996,
+          "fs_human_acc": "Q86VL8",
+          "fs_alntmscore": 0.6773,
+          "pareto_rank": 1,
+          "top_residues": "M285,F288,E293,L289"
+        },
+        {
+          "subpatch_id": "Q9I6R6_carb_S1",
+          "uniprot_id": "Q9I6R6",
+          "locus_tag": "PA0222",
+          "gene_name": NaN,
+          "channel": "carb",
+          "n_residues": 3,
+          "mean_wcfis": 0.9379,
+          "mean_delta_func": 0.8354,
+          "pocket_drug_max": 0.674,
+          "fs_human_acc": "P08582",
+          "fs_alntmscore": 0.3342,
+          "pareto_rank": 1,
+          "top_residues": "R239,G218,Y236"
+        },
+        {
+          "subpatch_id": "Q9I751_protein_S4",
+          "uniprot_id": "Q9I751",
+          "locus_tag": "PA0081",
+          "gene_name": "fha1",
+          "channel": "protein",
+          "n_residues": 9,
+          "mean_wcfis": 0.9316,
+          "mean_delta_func": 0.7225,
+          "pocket_drug_max": 0.838,
+          "fs_human_acc": "B1AJZ9",
+          "fs_alntmscore": 0.2313,
+          "pareto_rank": 1,
+          "top_residues": "L339,S335,Y336,I332,R334,G338,G333,V340"
+        },
+        {
+          "subpatch_id": "Q9HXT7_carb_S2",
+          "uniprot_id": "Q9HXT7",
+          "locus_tag": "PA3704",
+          "gene_name": "wspE",
+          "channel": "carb",
+          "n_residues": 3,
+          "mean_wcfis": 0.8526,
+          "mean_delta_func": 0.8724,
+          "pocket_drug_max": 0.7608,
+          "fs_human_acc": "Q15120",
+          "fs_alntmscore": 0.4084,
+          "pareto_rank": 1,
+          "top_residues": "H351,N355,H359"
+        },
+        {
+          "subpatch_id": "Q9HYE4_ion_S2",
+          "uniprot_id": "Q9HYE4",
+          "locus_tag": "PA3462",
+          "gene_name": NaN,
+          "channel": "ion",
+          "n_residues": 6,
+          "mean_wcfis": 0.9046,
+          "mean_delta_func": 0.6682,
+          "pocket_drug_max": 0.8984,
+          "fs_human_acc": "Q16654",
+          "fs_alntmscore": 0.3674,
+          "pareto_rank": 1,
+          "top_residues": "G600,L601,N534,N530,K537,S533"
+        },
+        {
+          "subpatch_id": "Q9I3B1_ion_S1",
+          "uniprot_id": "Q9I3B1",
+          "locus_tag": "PA1611",
+          "gene_name": NaN,
+          "channel": "ion",
+          "n_residues": 5,
+          "mean_wcfis": 0.8767,
+          "mean_delta_func": 0.6576,
+          "pocket_drug_max": 0.944,
+          "fs_human_acc": "Q15119",
+          "fs_alntmscore": 0.5331,
+          "pareto_rank": 1,
+          "top_residues": "G459,N393,L460,N389,K396"
+        }
+      ]
+    },
+    "step_3_6_paralog_audit": {
+      "status": "COMPLETED",
+      "reference_proteome": "NCBI_RefSeq_PAO1_GCF_000006765.1_translated_cds (5572 chromosomal loci)",
+      "novel_subpockets_paralog_flags": {
+        "Divergent_Paralog_LowRedundancy": 1166,
+        "Unique_in_PAO1": 1023,
+        "High_Pocket_Identity_DualTarget": 443
+      }
+    },
+    "step_3_4_pangenome_conservation": {
+      "status": "COMPLETED",
+      "source": "NCBI_RefSeq_Complete_Genomes_P_aeruginosa_n100",
+      "n_targets_audited": 20,
+      "n_strains_panel": 100,
+      "min_strains_present": 90,
+      "median_strains_present": 99,
+      "median_core_prevalence_pct": 99.5,
+      "median_pocket_conservation_pct": 100.0,
+      "all174_snp_vs_invariant_validation": {
+        "status": "COMPLETED",
+        "table_csv": "TableS_Step3_4_PanGenome_All174_SNP_vs_Invariant.csv",
+        "n_strains_panel": 74,
+        "n_proteins_ge50_strains": 174,
+        "n_residues_evaluated": 64912,
+        "n_invariant_snp0": 62910,
+        "n_polymorphic_snp_gt0": 2002,
+        "hotspot_polymorphic_rate_pct": 2.59,
+        "exposed_noninterface_polymorphic_rate_pct": 4.71,
+        "metrics_comparison": [
+          {
+            "Metric": "wCFIS (Max 5-Ch)",
+            "Column": "wcfis_max_5ch",
+            "Invariant_Median_SNP0": 0.1653,
+            "Polymorphic_Median_SNPgt0": 0.1277,
+            "Pooled_Delta_Inv_minus_Poly": 0.0375,
+            "Pooled_MWU_p": 5.091544614473006e-09,
+            "ProteinPaired_n": 122,
+            "ProteinPaired_MedianDelta": 0.0237,
+            "ProteinPaired_Wilcoxon_p": 0.002235255768433852,
+            "Surface_RSA020_Paired_n": 131,
+            "Surface_RSA020_MedianDelta": 0.0571,
+            "Surface_RSA020_Wilcoxon_p": 7.539165742609827e-08,
+            "Spearman_rho_vs_MAF": -0.023
+          },
+          {
+            "Metric": "ESM-2 C_mask",
+            "Column": "masked_conservation_v2",
+            "Invariant_Median_SNP0": 0.5065,
+            "Polymorphic_Median_SNPgt0": 0.3241,
+            "Pooled_Delta_Inv_minus_Poly": 0.1824,
+            "Pooled_MWU_p": 4.511023472152123e-144,
+            "ProteinPaired_n": 122,
+            "ProteinPaired_MedianDelta": 0.1612,
+            "ProteinPaired_Wilcoxon_p": 5.523534955071201e-20,
+            "Surface_RSA020_Paired_n": 131,
+            "Surface_RSA020_MedianDelta": 0.0738,
+            "Surface_RSA020_Wilcoxon_p": 1.3681255627509876e-13,
+            "Spearman_rho_vs_MAF": -0.1005
+          },
+          {
+            "Metric": "ESM-2 MI_mask",
+            "Column": "masked_mut_intolerance_v2",
+            "Invariant_Median_SNP0": 4.512,
+            "Polymorphic_Median_SNPgt0": 2.5423,
+            "Pooled_Delta_Inv_minus_Poly": 1.9696,
+            "Pooled_MWU_p": 2.1919661926769808e-160,
+            "ProteinPaired_n": 122,
+            "ProteinPaired_MedianDelta": 1.5497,
+            "ProteinPaired_Wilcoxon_p": 4.3209281768300993e-19,
+            "Surface_RSA020_Paired_n": 131,
+            "Surface_RSA020_MedianDelta": 0.8803,
+            "Surface_RSA020_Wilcoxon_p": 6.359074689444671e-14,
+            "Spearman_rho_vs_MAF": -0.1062
+          },
+          {
+            "Metric": "Delta_func (C_mask - C_MPNN)",
+            "Column": "delta_func",
+            "Invariant_Median_SNP0": 0.1224,
+            "Polymorphic_Median_SNPgt0": 0.0585,
+            "Pooled_Delta_Inv_minus_Poly": 0.0639,
+            "Pooled_MWU_p": 2.819581740279977e-48,
+            "ProteinPaired_n": 122,
+            "ProteinPaired_MedianDelta": 0.052,
+            "ProteinPaired_Wilcoxon_p": 6.652197636512089e-10,
+            "Surface_RSA020_Paired_n": 131,
+            "Surface_RSA020_MedianDelta": 0.0393,
+            "Surface_RSA020_Wilcoxon_p": 8.138081223393843e-08,
+            "Spearman_rho_vs_MAF": -0.0574
+          }
+        ]
+      }
+    },
+    "step_3_5_geo_biofilm_expression": {
+      "status": "COMPLETED",
+      "dataset": "GSE119356 (Human CF lung in vivo chronic PAO1 infection vs matched in vitro; CPM-normalized)",
+      "columns_used": [
+        "invivo_BR",
+        "invivo_ULP",
+        "invivo_ULC",
+        "invivo_LLP",
+        "invivo_LLC"
+      ],
+      "invitro_comparator_columns": [
+        "invitro_BR",
+        "invitro_ULP",
+        "invitro_ULC",
+        "invitro_LLP",
+        "invitro_LLC"
+      ],
+      "top20_detected_in_vivo_ge3of5": 18,
+      "top20_median_invivo_cpm": 46.22,
+      "top20_median_invivo_percentile": 53.0,
+      "top20_upregulated_invivo_vs_invitro": 8,
+      "all174_detected_in_vivo_ge3of5": 169
+    },
+    "step_3_7_resistance_escape_mapping": {
+      "status": "COMPLETED",
+      "mpnn_tol_cutoff": -1.5,
+      "esm2_tol_cutoff": -3.0,
+      "n_pockets_mapped": 8,
+      "total_substitutions_evaluated": 532,
+      "pockets_summary": [
+        {
+          "subpatch_id": "Q9I1N8_carb_S1",
+          "uniprot_id": "Q9I1N8",
+          "gene_label": "pslA",
+          "locus_tag": "PA2231",
+          "channel": "carb",
+          "tier": "Tier_1A_HumanClean_Druggable",
+          "n_residues": 3,
+          "total_substitutions": 57,
+          "escape_prone_pct": 0.0,
+          "func_lock_pct": 61.4,
+          "dual_lock_pct": 38.6,
+          "n_anchor_residues": 3,
+          "anchor_residues": "K336,D373,E374"
+        },
+        {
+          "subpatch_id": "Q9I1M7_lipid_S1",
+          "uniprot_id": "Q9I1M7",
+          "gene_label": "pslL",
+          "locus_tag": "PA2242",
+          "channel": "lipid",
+          "tier": "Tier_1A_HumanClean_Druggable",
+          "n_residues": 3,
+          "total_substitutions": 57,
+          "escape_prone_pct": 7.0,
+          "func_lock_pct": 40.4,
+          "dual_lock_pct": 50.9,
+          "n_anchor_residues": 1,
+          "anchor_residues": "L280"
+        },
+        {
+          "subpatch_id": "Q9HI36_protein_S3",
+          "uniprot_id": "Q9HI36",
+          "gene_label": "hcpA",
+          "locus_tag": "PA5267",
+          "channel": "protein",
+          "tier": "Tier_1A_HumanClean_Druggable",
+          "n_residues": 3,
+          "total_substitutions": 57,
+          "escape_prone_pct": 0.0,
+          "func_lock_pct": 52.6,
+          "dual_lock_pct": 47.4,
+          "n_anchor_residues": 3,
+          "anchor_residues": "S163,D164,W166"
+        },
+        {
+          "subpatch_id": "Q9I748_protein_S8",
+          "uniprot_id": "Q9I748",
+          "gene_label": "tssC1",
+          "locus_tag": "PA0084",
+          "channel": "protein",
+          "tier": "Tier_1A_HumanClean_Druggable",
+          "n_residues": 6,
+          "total_substitutions": 114,
+          "escape_prone_pct": 3.5,
+          "func_lock_pct": 6.1,
+          "dual_lock_pct": 88.6,
+          "n_anchor_residues": 6,
+          "anchor_residues": "V164,G165,D166,Y167,Y284,A287"
+        },
+        {
+          "subpatch_id": "Q9HZE4_carb_S1",
+          "uniprot_id": "Q9HZE4",
+          "gene_label": "pelA",
+          "locus_tag": "PA3064",
+          "channel": "carb",
+          "tier": "Tier_1B_SelectivityHandle_Candidate",
+          "n_residues": 3,
+          "total_substitutions": 57,
+          "escape_prone_pct": 0.0,
+          "func_lock_pct": 26.3,
+          "dual_lock_pct": 73.7,
+          "n_anchor_residues": 3,
+          "anchor_residues": "D528,D530,H761"
+        },
+        {
+          "subpatch_id": "Q7DC81_ion_S1",
+          "uniprot_id": "Q7DC81",
+          "gene_label": "phzE1",
+          "locus_tag": "PA4214",
+          "channel": "ion",
+          "tier": "Tier_1B_SelectivityHandle_Candidate",
+          "n_residues": 3,
+          "total_substitutions": 57,
+          "escape_prone_pct": 0.0,
+          "func_lock_pct": 73.7,
+          "dual_lock_pct": 26.3,
+          "n_anchor_residues": 3,
+          "anchor_residues": "T364,E374,E377"
+        },
+        {
+          "subpatch_id": "Q9HZF0_lipid_S22",
+          "uniprot_id": "Q9HZF0",
+          "gene_label": "pelG",
+          "locus_tag": "PA3058",
+          "channel": "lipid",
+          "tier": "Tier_1B_SelectivityHandle_Candidate",
+          "n_residues": 4,
+          "total_substitutions": 76,
+          "escape_prone_pct": 0.0,
+          "func_lock_pct": 56.6,
+          "dual_lock_pct": 43.4,
+          "n_anchor_residues": 4,
+          "anchor_residues": "M285,F288,L289,E293"
+        },
+        {
+          "subpatch_id": "Q9HXT7_carb_S2",
+          "uniprot_id": "Q9HXT7",
+          "gene_label": "wspE",
+          "locus_tag": "PA3704",
+          "channel": "carb",
+          "tier": "Tier_1B_SelectivityHandle_Candidate",
+          "n_residues": 3,
+          "total_substitutions": 57,
+          "escape_prone_pct": 0.0,
+          "func_lock_pct": 82.5,
+          "dual_lock_pct": 17.5,
+          "n_anchor_residues": 3,
+          "anchor_residues": "H351,N355,H359"
+        }
+      ]
+    },
+    "step_3_3b_distal_validation_and_mucr": {
+      "status": "COMPLETED",
+      "table_csv": "TableS_Step3_3_DistalPatches_InterPro_BioLiP.csv",
+      "n_distal_subpockets": 488,
+      "n_distal_proteins": 49,
+      "mapped_to_pfam_count": 247,
+      "mapped_to_pfam_pct": 50.6,
+      "mapped_to_interpro_or_pfam_count": 374,
+      "mapped_to_interpro_or_pfam_pct": 76.6,
+      "mucr_distance_clarification": {
+        "curated_eal_residues": [
+          455,
+          469,
+          472,
+          473,
+          528,
+          533,
+          560,
+          590,
+          591,
+          614,
+          647,
+          650,
+          669
+        ],
+        "v2_1_10A_subpockets_top4": [
+          {
+            "subpatch_id": "Q9I310_ion_S1",
+            "channel": "ion",
+            "n_res": 6,
+            "res_range": "528-611",
+            "mean_wcfis": 0.934,
+            "min_CA_dist_A": 0.0,
+            "median_res_dist_A": 0.0,
+            "centroid_dist_A": 7.18
+          },
+          {
+            "subpatch_id": "Q9I310_ion_S2",
+            "channel": "ion",
+            "n_res": 4,
+            "res_range": "613-667",
+            "mean_wcfis": 0.886,
+            "min_CA_dist_A": 0.0,
+            "median_res_dist_A": 1.92,
+            "centroid_dist_A": 7.63
+          },
+          {
+            "subpatch_id": "Q9I310_lipid_S1",
+            "channel": "lipid",
+            "n_res": 5,
+            "res_range": "53-59",
+            "mean_wcfis": 0.881,
+            "min_CA_dist_A": 104.1,
+            "median_res_dist_A": 108.88,
+            "centroid_dist_A": 119.41
+          },
+          {
+            "subpatch_id": "Q9I310_protein_S1",
+            "channel": "protein",
+            "n_res": 6,
+            "res_range": "632-640",
+            "mean_wcfis": 0.878,
+            "min_CA_dist_A": 11.42,
+            "median_res_dist_A": 15.15,
+            "centroid_dist_A": 20.95
+          }
+        ],
+        "v1_8A_cc_patches": [
+          {
+            "patch_id": "Q9I310_ion_P2",
+            "channel": "ion",
+            "n_residues": 12,
+            "min_dist_to_known_A": 0.0,
+            "mean_cfis_masked": 0.828
+          },
+          {
+            "patch_id": "Q9I310_ion_P1",
+            "channel": "ion",
+            "n_residues": 9,
+            "min_dist_to_known_A": 23.61,
+            "mean_cfis_masked": 0.744
+          },
+          {
+            "patch_id": "Q9I310_dna_rna_P1",
+            "channel": "dna_rna",
+            "n_residues": 21,
+            "min_dist_to_known_A": 21.81,
+            "mean_cfis_masked": 0.6221
+          },
+          {
+            "patch_id": "Q9I310_dna_rna_P2",
+            "channel": "dna_rna",
+            "n_residues": 23,
+            "min_dist_to_known_A": 0.0,
+            "mean_cfis_masked": 0.6113
+          },
+          {
+            "patch_id": "Q9I310_lipid_P1",
+            "channel": "lipid",
+            "n_residues": 118,
+            "min_dist_to_known_A": 87.45,
+            "mean_cfis_masked": 0.5278
+          },
+          {
+            "patch_id": "Q9I310_protein_P5",
+            "channel": "protein",
+            "n_residues": 24,
+            "min_dist_to_known_A": 3.85,
+            "mean_cfis_masked": 0.5168
+          }
+        ]
+      }
+    },
+    "step_3_5_classic_controls_recovery": {
+      "status": "COMPLETED",
+      "table_csv": "TableS_Step3_5_ClassicControls_LasR_PqsR_PqsD.csv",
+      "controls": [
+        {
+          "control_name": "LasR",
+          "uniprot_id": "P25084",
+          "locus_tag": "PA1430",
+          "biological_role": "Classic QS Master Regulator (3-oxo-C12-HSL)",
+          "n_subpockets_10A": 14,
+          "top_subpatch_id": "P25084_carb_S1",
+          "top_channel": "carb",
+          "top_mean_wcfis": 0.864,
+          "top_mean_delta_func": 0.452,
+          "max_p2rank_prob": 0.888,
+          "max_fpocket_drug": 0.771,
+          "curated_known_res": 30,
+          "known_res_recovered_p07": 19,
+          "invivo_cf_cpm": 434.68,
+          "invivo_cf_pct": 92.6,
+          "invivo_regions_of_5": 5,
+          "log2fc_invivo_vs_invitro": -0.56
+        },
+        {
+          "control_name": "PqsR/MvfR",
+          "uniprot_id": "Q9I4X0",
+          "locus_tag": "PA1003",
+          "biological_role": "Classic PQS/HHQ Receptor (Anti-Virulence Benchmark)",
+          "n_subpockets_10A": 13,
+          "top_subpatch_id": "Q9I4X0_ion_S1",
+          "top_channel": "ion",
+          "top_mean_wcfis": 0.746,
+          "top_mean_delta_func": -0.117,
+          "max_p2rank_prob": 0.343,
+          "max_fpocket_drug": 0.217,
+          "curated_known_res": 20,
+          "known_res_recovered_p07": 15,
+          "invivo_cf_cpm": 36.31,
+          "invivo_cf_pct": 47.7,
+          "invivo_regions_of_5": 5,
+          "log2fc_invivo_vs_invitro": -0.5
+        },
+        {
+          "control_name": "PqsD",
+          "uniprot_id": "P20582",
+          "locus_tag": "PA0999",
+          "biological_role": "Classic HHQ Biosynthesis Synthase",
+          "n_subpockets_10A": 11,
+          "top_subpatch_id": "P20582_carb_S1",
+          "top_channel": "carb",
+          "top_mean_wcfis": 0.704,
+          "top_mean_delta_func": 0.475,
+          "max_p2rank_prob": 0.847,
+          "max_fpocket_drug": 0.957,
+          "curated_known_res": 10,
+          "known_res_recovered_p07": 0,
+          "invivo_cf_cpm": 3.3,
+          "invivo_cf_pct": 7.6,
+          "invivo_regions_of_5": 4,
+          "log2fc_invivo_vs_invitro": -0.7
+        },
+        {
+          "control_name": "PqsH",
+          "uniprot_id": "Q9I0Q0",
+          "locus_tag": "PA2587",
+          "biological_role": "FAD-Dependent HHQ Monooxygenase (Flagship)",
+          "n_subpockets_10A": 22,
+          "top_subpatch_id": "Q9I0Q0_carb_S1",
+          "top_channel": "carb",
+          "top_mean_wcfis": 0.849,
+          "top_mean_delta_func": 0.638,
+          "max_p2rank_prob": 0.979,
+          "max_fpocket_drug": 0.952,
+          "curated_known_res": 0,
+          "known_res_recovered_p07": 0,
+          "invivo_cf_cpm": 19.75,
+          "invivo_cf_pct": 34.8,
+          "invivo_regions_of_5": 5,
+          "log2fc_invivo_vs_invitro": -0.23
+        },
+        {
+          "control_name": "MucR",
+          "uniprot_id": "Q9I310",
+          "locus_tag": "PA1727",
+          "biological_role": "Bifunctional GGDEF-EAL c-di-GMP Regulator",
+          "n_subpockets_10A": 40,
+          "top_subpatch_id": "Q9I310_ion_S1",
+          "top_channel": "ion",
+          "top_mean_wcfis": 0.934,
+          "top_mean_delta_func": 0.601,
+          "max_p2rank_prob": 0.438,
+          "max_fpocket_drug": 0.943,
+          "curated_known_res": 13,
+          "known_res_recovered_p07": 9,
+          "invivo_cf_cpm": 48.8,
+          "invivo_cf_pct": 54.3,
+          "invivo_regions_of_5": 5,
+          "log2fc_invivo_vs_invitro": -0.48
+        },
+        {
+          "control_name": "CsrA/RsmA",
+          "uniprot_id": "O69078",
+          "locus_tag": "PA0905",
+          "biological_role": "Post-Transcriptional RNA-Binding Regulator",
+          "n_subpockets_10A": 12,
+          "top_subpatch_id": "O69078_dna_rna_S1",
+          "top_channel": "dna_rna",
+          "top_mean_wcfis": 0.547,
+          "top_mean_delta_func": 0.623,
+          "max_p2rank_prob": 0.022,
+          "max_fpocket_drug": 0.091,
+          "curated_known_res": 0,
+          "known_res_recovered_p07": 0,
+          "invivo_cf_cpm": 5635.37,
+          "invivo_cf_pct": 99.8,
+          "invivo_regions_of_5": 5,
+          "log2fc_invivo_vs_invitro": 0.65
+        }
+      ]
+    }
+  },
+  "phase4_structural_translation_and_pymol": {
+    "status": "COMPLETED",
+    "step_4_1_human_pocket_selectivity_handles": {
+      "status": "COMPLETED",
+      "superposition_method": "Foldseek_TMalign_plus_DomainAnchored_Iterative_Kabsch",
+      "n_tier1b_pairs_superposed": 8,
+      "pocket_shell_cutoff_A": 6.0,
+      "pairs_summary": [
+        {
+          "subpatch_id": "Q7DC81_ion_S1",
+          "gene_label": "phzE1",
+          "uniprot_id": "Q7DC81",
+          "locus_tag": "PA4214",
+          "channel": "ion",
+          "human_acc": "P27708",
+          "human_desc": "PYR1_HUMAN Multifunctional protein CAD",
+          "foldseek_tm": 0.5814,
+          "global_seq_id_pct": 7.3,
+          "domain_ca_rmsd_A": 2.16,
+          "n_domain_ca_aligned": 33,
+          "pocket_shell_rmsd_A": 2.22,
+          "core_pocket_res": 3,
+          "core_identity_pct": 0.0,
+          "shell6A_res": 15,
+          "shell6A_identity_pct": 6.7,
+          "n_core_handles": 3,
+          "n_shell_handles": 10,
+          "total_handles": 13,
+          "core_handles_list": "T364→L86; E374→-gap; E377→Q117",
+          "top_shell_handles_list": "F145→V83; V146→A85; S363→L116; P371→-gap; G373→V119; A375→R13; A376→G14; S378→P16",
+          "superposed_human_pdb": "phzE1_Q7DC81_vs_Human_P27708_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9HZF0_lipid_S22",
+          "gene_label": "pelG",
+          "uniprot_id": "Q9HZF0",
+          "locus_tag": "PA3058",
+          "channel": "lipid",
+          "human_acc": "Q86VL8",
+          "human_desc": "S47A2_HUMAN Multidrug and toxin extrusion protein 2",
+          "foldseek_tm": 0.7777,
+          "global_seq_id_pct": 9.0,
+          "domain_ca_rmsd_A": 2.17,
+          "n_domain_ca_aligned": 137,
+          "pocket_shell_rmsd_A": 3.7,
+          "core_pocket_res": 4,
+          "core_identity_pct": 25.0,
+          "shell6A_res": 15,
+          "shell6A_identity_pct": 6.7,
+          "n_core_handles": 3,
+          "n_shell_handles": 10,
+          "total_handles": 13,
+          "core_handles_list": "M285→P341; F288→L344; E293→V348",
+          "top_shell_handles_list": "G5→-gap; I282→M339; P283→I340; G284→P341; A286→-gap; V287→-gap; R291→M31; I292→G371",
+          "superposed_human_pdb": "pelG_Q9HZF0_vs_Human_Q86VL8_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9I3B1_ion_S1",
+          "gene_label": "PA1611",
+          "uniprot_id": "Q9I3B1",
+          "locus_tag": "PA1611",
+          "channel": "ion",
+          "human_acc": "Q15119",
+          "human_desc": "PDK2_HUMAN [Pyruvate dehydrogenase (acetyl-transferring",
+          "foldseek_tm": 0.6506,
+          "global_seq_id_pct": 8.7,
+          "domain_ca_rmsd_A": 1.61,
+          "n_domain_ca_aligned": 123,
+          "pocket_shell_rmsd_A": 0.74,
+          "core_pocket_res": 5,
+          "core_identity_pct": 60.0,
+          "shell6A_res": 21,
+          "shell6A_identity_pct": 47.6,
+          "n_core_handles": 1,
+          "n_shell_handles": 8,
+          "total_handles": 9,
+          "core_handles_list": "N389→E251",
+          "top_shell_handles_list": "I386→M248; V388→F250; L391→F253; G392→K254; F397→A259; L458→Y328; A461→P331; A463→S333",
+          "superposed_human_pdb": "PA1611_Q9I3B1_vs_Human_Q15119_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9HXT7_carb_S2",
+          "gene_label": "wspE",
+          "uniprot_id": "Q9HXT7",
+          "locus_tag": "PA3704",
+          "channel": "carb",
+          "human_acc": "Q15120",
+          "human_desc": "PDK3_HUMAN [Pyruvate dehydrogenase (acetyl-transferring",
+          "foldseek_tm": 0.3038,
+          "global_seq_id_pct": 0.9,
+          "domain_ca_rmsd_A": 2.5,
+          "n_domain_ca_aligned": 24,
+          "pocket_shell_rmsd_A": 2.62,
+          "core_pocket_res": 3,
+          "core_identity_pct": 0.0,
+          "shell6A_res": 13,
+          "shell6A_identity_pct": 0.0,
+          "n_core_handles": 3,
+          "n_shell_handles": 10,
+          "total_handles": 13,
+          "core_handles_list": "H351→R332; N355→Y334; H359→S239",
+          "top_shell_handles_list": "P348→-gap; L349→R336; T350→L333; L352→A335; L353→Y334; R354→Y334; A356→H240; V357→H240",
+          "superposed_human_pdb": "wspE_Q9HXT7_vs_Human_Q15120_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9HYE4_ion_S2",
+          "gene_label": "PA3462",
+          "uniprot_id": "Q9HYE4",
+          "locus_tag": "PA3462",
+          "channel": "ion",
+          "human_acc": "Q16654",
+          "human_desc": "PDK4_HUMAN [Pyruvate dehydrogenase (acetyl-transferring",
+          "foldseek_tm": 0.6462,
+          "global_seq_id_pct": 8.4,
+          "domain_ca_rmsd_A": 1.64,
+          "n_domain_ca_aligned": 125,
+          "pocket_shell_rmsd_A": 0.71,
+          "core_pocket_res": 6,
+          "core_identity_pct": 50.0,
+          "shell6A_res": 20,
+          "shell6A_identity_pct": 50.0,
+          "n_core_handles": 2,
+          "n_shell_handles": 5,
+          "total_handles": 7,
+          "core_handles_list": "N530→E254; S533→K257",
+          "top_shell_handles_list": "M529→F253; L532→F256; F538→A262; L599→Y332; A602→P335",
+          "superposed_human_pdb": "PA3462_Q9HYE4_vs_Human_Q16654_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9HZE4_carb_S1",
+          "gene_label": "pelA",
+          "uniprot_id": "Q9HZE4",
+          "locus_tag": "PA3064",
+          "channel": "carb",
+          "human_acc": "P52849",
+          "human_desc": "NDST2_HUMAN Bifunctional heparan sulfate N-deacetylase/",
+          "foldseek_tm": 0.5455,
+          "global_seq_id_pct": 6.2,
+          "domain_ca_rmsd_A": 2.54,
+          "n_domain_ca_aligned": 55,
+          "pocket_shell_rmsd_A": 3.28,
+          "core_pocket_res": 3,
+          "core_identity_pct": 0.0,
+          "shell6A_res": 12,
+          "shell6A_identity_pct": 0.0,
+          "n_core_handles": 3,
+          "n_shell_handles": 8,
+          "total_handles": 11,
+          "core_handles_list": "D528→G356; D530→-gap; H761→D318",
+          "top_shell_handles_list": "G529→-gap; G531→V322; F532→V322; S563→H388; Y760→I317; F762→D319; Y763→L529; S764→L529",
+          "superposed_human_pdb": "pelA_Q9HZE4_vs_Human_P52849_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9I6R6_carb_S1",
+          "gene_label": "PA0222",
+          "uniprot_id": "Q9I6R6",
+          "locus_tag": "PA0222",
+          "channel": "carb",
+          "human_acc": "P08582",
+          "human_desc": "TRFM_HUMAN Melanotransferrin",
+          "foldseek_tm": 0.4611,
+          "global_seq_id_pct": 3.6,
+          "domain_ca_rmsd_A": 2.29,
+          "n_domain_ca_aligned": 50,
+          "pocket_shell_rmsd_A": 3.45,
+          "core_pocket_res": 3,
+          "core_identity_pct": 0.0,
+          "shell6A_res": 14,
+          "shell6A_identity_pct": 0.0,
+          "n_core_handles": 3,
+          "n_shell_handles": 11,
+          "total_handles": 14,
+          "core_handles_list": "G218→-gap; Y236→-gap; R239→-gap",
+          "top_shell_handles_list": "S134→-gap; M135→-gap; A217→-gap; A219→-gap; Q220→-gap; A235→-gap; N237→-gap; G238→K321",
+          "superposed_human_pdb": "PA0222_Q9I6R6_vs_Human_P08582_superposed.pdb"
+        },
+        {
+          "subpatch_id": "Q9HYD1_carb_S1",
+          "gene_label": "rhlB",
+          "uniprot_id": "Q9HYD1",
+          "locus_tag": "PA3478",
+          "channel": "carb",
+          "human_acc": "O75310",
+          "human_desc": "UDB11_HUMAN UDP-glucuronosyltransferase 2B11",
+          "foldseek_tm": 0.8552,
+          "global_seq_id_pct": 11.8,
+          "domain_ca_rmsd_A": 1.96,
+          "n_domain_ca_aligned": 209,
+          "pocket_shell_rmsd_A": 1.02,
+          "core_pocket_res": 3,
+          "core_identity_pct": 66.7,
+          "shell6A_res": 12,
+          "shell6A_identity_pct": 58.3,
+          "n_core_handles": 1,
+          "n_shell_handles": 4,
+          "total_handles": 5,
+          "core_handles_list": "H345→F397",
+          "top_shell_handles_list": "S131→-gap; A344→F396; F348→P400; A351→I403",
+          "superposed_human_pdb": "rhlB_Q9HYD1_vs_Human_O75310_superposed.pdb"
+        }
+      ]
+    },
+    "figures_generated": {
+      "Fig4": "Fig4_MultiChannel_Coupling_and_Pathways_v2_1.png",
+      "Fig5": "Fig5_3D_PyMOL_Targets_v2_1.png",
+      "Fig8": "Fig8_Selectivity_Handles_3D_v2_1.png"
+    },
+    "step_4_1_natural_complexes_af3_and_exp_validation": {
+      "status": "COMPLETED",
+      "af3_batch_json": "/content/drive/MyDrive/PAO1_Biofilm_Interfaceome_v1/results/v2_1/phase4_structures/af3_natural_complexes/AF3_Server_Batch_3NaturalComplexes.json",
+      "table_csv": "TableS_Step4_1_NaturalComplexes_AF3_and_ExpPDB.csv",
+      "complexes": [
+        {
+          "target": "PqsH",
+          "uniprot_id": "Q9I0Q0",
+          "exp_pdb_id": "2X3N",
+          "pdb_homolog_source": "P. aeruginosa PqsL homolog (FAD holo)",
+          "seq_id_pct": 27.4,
+          "core_fold_ca_rmsd_A": 1.36,
+          "core_aligned_res": 130,
+          "partner_interface": "FAD_cofactor",
+          "matched_channel": "ligand",
+          "n_exp_contacts_4_5A": 34,
+          "recovered_p05": 27,
+          "recovered_p07": 25,
+          "contact_median_wcfis": 0.607,
+          "protein_median_wcfis": 0.03
+        },
+        {
+          "target": "CsrA/RsmA",
+          "uniprot_id": "O69078",
+          "exp_pdb_id": "2MF0",
+          "pdb_homolog_source": "P. protegens CsrA1/RsmA homolog (RNA holo)",
+          "seq_id_pct": 69.0,
+          "core_fold_ca_rmsd_A": 0.7,
+          "core_aligned_res": 53,
+          "partner_interface": "RNA_binding",
+          "matched_channel": "dna_rna",
+          "n_exp_contacts_4_5A": 23,
+          "recovered_p05": 23,
+          "recovered_p07": 23,
+          "contact_median_wcfis": 0.337,
+          "protein_median_wcfis": 0.269
+        },
+        {
+          "target": "CsrA/RsmA",
+          "uniprot_id": "O69078",
+          "exp_pdb_id": "2MF0",
+          "pdb_homolog_source": "P. protegens CsrA1/RsmA homolog (RNA holo)",
+          "seq_id_pct": 69.0,
+          "core_fold_ca_rmsd_A": 0.7,
+          "core_aligned_res": 53,
+          "partner_interface": "Homodimer_PPI",
+          "matched_channel": "protein",
+          "n_exp_contacts_4_5A": 38,
+          "recovered_p05": 38,
+          "recovered_p07": 37,
+          "contact_median_wcfis": 0.969,
+          "protein_median_wcfis": 0.955
+        },
+        {
+          "target": "PhzE1",
+          "uniprot_id": "Q7DC81",
+          "exp_pdb_id": "3R75",
+          "pdb_homolog_source": "B. lata PhzE domain-swapped homodimer (BEZ+PYR+MG)",
+          "seq_id_pct": 56.8,
+          "core_fold_ca_rmsd_A": 0.93,
+          "core_aligned_res": 364,
+          "partner_interface": "Mg2_catalytic_site",
+          "matched_channel": "ion",
+          "n_exp_contacts_4_5A": 11,
+          "recovered_p05": 11,
+          "recovered_p07": 8,
+          "contact_median_wcfis": 0.775,
+          "protein_median_wcfis": 0.122
+        },
+        {
+          "target": "PhzE1",
+          "uniprot_id": "Q7DC81",
+          "exp_pdb_id": "3R75",
+          "pdb_homolog_source": "B. lata PhzE domain-swapped homodimer (BEZ+PYR+MG)",
+          "seq_id_pct": 56.8,
+          "core_fold_ca_rmsd_A": 0.93,
+          "core_aligned_res": 364,
+          "partner_interface": "Benzoate_Pyruvate_site",
+          "matched_channel": "ligand",
+          "n_exp_contacts_4_5A": 20,
+          "recovered_p05": 20,
+          "recovered_p07": 20,
+          "contact_median_wcfis": 0.772,
+          "protein_median_wcfis": 0.066
+        }
+      ]
+    },
+    "step_4_5_targeted_control_docking": {
+      "status": "COMPLETED",
+      "tool": "AutoDock Vina v1.2.5 (exhaustiveness=16, 3 independent seeds, pH 7.4 OpenBabel Gasteiger)",
+      "table_csv": "TableS_Step4_5_ControlDocking_Vina_BactVsHuman.csv",
+      "results": [
+        {
+          "Target_Pair": "phzE1_vs_Human_P27708",
+          "PAO1_Gene": "phzE1",
+          "Human_Homolog": "P27708",
+          "Ligand_Probe": "Chorismate (natural substrate)",
+          "Box_Size_A": 22.0,
+          "PAO1_dG_mean_kcal": -7.33,
+          "PAO1_dG_sd": 0.01,
+          "PAO1_dG_best": -7.34,
+          "Human_dG_mean_kcal": -5.28,
+          "Human_dG_sd": 0.04,
+          "Human_dG_best": -5.32,
+          "ddG_Bact_minus_Hum_kcal": -2.06,
+          "Pose_MinDist_Core_A": 3.12,
+          "Pose_MinDist_Handles_A": 3.12
+        },
+        {
+          "Target_Pair": "pelA_vs_Human_P52849",
+          "PAO1_Gene": "pelA",
+          "Human_Homolog": "P52849",
+          "Ligand_Probe": "GalNAc (Pel matrix substrate)",
+          "Box_Size_A": 22.0,
+          "PAO1_dG_mean_kcal": -6.15,
+          "PAO1_dG_sd": 0.01,
+          "PAO1_dG_best": -6.16,
+          "Human_dG_mean_kcal": -5.2,
+          "Human_dG_sd": 0.0,
+          "Human_dG_best": -5.2,
+          "ddG_Bact_minus_Hum_kcal": -0.95,
+          "Pose_MinDist_Core_A": 2.8,
+          "Pose_MinDist_Handles_A": 2.8
+        },
+        {
+          "Target_Pair": "rhlB_vs_Human_O75310",
+          "PAO1_Gene": "rhlB",
+          "Human_Homolog": "O75310",
+          "Ligand_Probe": "dTDP-L-rhamnose (natural donor)",
+          "Box_Size_A": 24.0,
+          "PAO1_dG_mean_kcal": -10.0,
+          "PAO1_dG_sd": 0.02,
+          "PAO1_dG_best": -10.01,
+          "Human_dG_mean_kcal": -9.53,
+          "Human_dG_sd": 0.0,
+          "Human_dG_best": -9.53,
+          "ddG_Bact_minus_Hum_kcal": -0.47,
+          "Pose_MinDist_Core_A": 2.8,
+          "Pose_MinDist_Handles_A": 4.16
+        },
+        {
+          "Target_Pair": "PqsH_PositiveControl",
+          "PAO1_Gene": "PqsH",
+          "Human_Homolog": "Control_Only",
+          "Ligand_Probe": "HHQ (natural substrate)",
+          "Box_Size_A": 22.0,
+          "PAO1_dG_mean_kcal": -6.21,
+          "PAO1_dG_sd": 0.1,
+          "PAO1_dG_best": -6.3,
+          "Human_dG_mean_kcal": NaN,
+          "Human_dG_sd": NaN,
+          "Human_dG_best": NaN,
+          "ddG_Bact_minus_Hum_kcal": NaN,
+          "Pose_MinDist_Core_A": 3.51,
+          "Pose_MinDist_Handles_A": NaN
+        }
+      ],
+      "figure_s1": "FigureS1_ControlDocking_Vina_v2_1.png"
+    }
+  },
+  "phase5_final_audit_and_packaging": {
+    "status": "COMPLETED",
+    "roadmap_version": "v2.1.0",
+    "roadmap_checks_passed": 14,
+    "roadmap_checks_total": 14,
+    "n_figures_packaged_png": 9,
+    "n_tables_packaged_csv": 23,
+    "graphical_abstract": "Graphical_Abstract_v2_1.png",
+    "requirements_txt": "/content/drive/MyDrive/PAO1_Biofilm_Interfaceome_v1/results/v2_1/submission_package_v2_1/requirements.txt",
+    "submission_package_dir": "/content/drive/MyDrive/PAO1_Biofilm_Interfaceome_v1/results/v2_1/submission_package_v2_1"
+  }
+}
