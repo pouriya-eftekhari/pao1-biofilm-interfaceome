@@ -1,8 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software or dataset, please cite it as below."
+message: "If you use this software, atlas, or datasets, please cite this release."
 title: "PAO1 Biofilm Interfaceome v2.1: Multimodal Structural Interfaceome and Anti-Virulence Target Atlas of Pseudomonas aeruginosa PAO1"
 version: "2.1.0"
+doi: "10.5281/zenodo.25603594"
 date-released: "2026-12-24"
+repository-code: "https://github.com/pouriya-eftekhari/pao1-biofilm-interfaceome"
+url: "https://doi.org/10.5281/zenodo.25603594"
 authors:
   - family-names: "Eftekhari"
     given-names: "Pouriya"
